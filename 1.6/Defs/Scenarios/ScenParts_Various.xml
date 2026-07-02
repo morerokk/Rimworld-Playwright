@@ -188,4 +188,13 @@
     <selectionWeight>0.0</selectionWeight>
     <summaryPriority>1</summaryPriority>
   </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_SellItemsToFaction</defName>
+    <label>win condition: sell items to faction</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_SellItemsToFaction</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+  </ScenPartDef>
 </Defs>

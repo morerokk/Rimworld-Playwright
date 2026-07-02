@@ -38,6 +38,7 @@ namespace Rokk.Playwright.DefOfs
         public static ScenPartDef Playwright_WinCondition_RoyalTitles;
         public static ScenPartDef Playwright_WinCondition_Time;
         public static ScenPartDef Playwright_WinCondition_SellItems;
+        public static ScenPartDef Playwright_WinCondition_SellItemsToFaction;
 
         // Things that are in the base game but have not been added to a DefOf
         public static ScenPartDef Naked;

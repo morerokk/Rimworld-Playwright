@@ -40,9 +40,10 @@ namespace Rokk.Playwright.ScenParts
                 var options = new List<FloatMenuOption>();
                 foreach (ThingDef thing in PossibleThingDefs())
                 {
-                    options.Add(new FloatMenuOption(thing.LabelCap, () => Thing = thing));
+                    options.Add(new FloatMenuOption(thing.LabelCap, () => Thing = thing, thing.uiIcon, thing.uiIconColor));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
+                SoundUtils.PlayClick();
             }
 
             Widgets.IntEntry(helper.NextRect(), ref Amount, ref AmountBuffer);

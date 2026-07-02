@@ -199,4 +199,10 @@ You must have at least 1 alive colonist by that point for it to count. Does not 
  
  Example: Sell 5000x Gold over your colony's lifetime.</Playwright.ScenParts.WinCondition_SellItems.Help>
 
+ <Playwright.ScenParts.WinCondition_SellItemsToFaction>Win Condition: Sell Items To Faction</Playwright.ScenParts.WinCondition_SellItemsToFaction>
+ <Playwright.ScenParts.WinCondition_SellItemsToFaction.Summary>Sell {0}x {1} to faction {2}</Playwright.ScenParts.WinCondition_SellItemsToFaction.Summary>
+ <Playwright.ScenParts.WinCondition_SellItemsToFaction.Help>Wins the game when you have sold the specified amount, of the specified item, to traders from the specified faction, across your run.
+ 
+ Example: Sell 5000x Gold to the Shattered Empire over your colony's lifetime.</Playwright.ScenParts.WinCondition_SellItemsToFaction.Help>
+
 </LanguageData>

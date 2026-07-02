@@ -110,6 +110,7 @@
     <Compile Include="Patches\Page_CreateWorldParamsPatches.cs" />
     <Compile Include="Patches\ShipUtilityPatches.cs" />
     <Compile Include="Patches\TradeablePatches.cs" />
+    <Compile Include="Patches\TradeDealPatches.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Composer\PlaywrightBuilder.cs" />
     <Compile Include="Composer\PlaywrightStructure.cs" />
@@ -117,6 +118,7 @@
     <Compile Include="ScenParts\ReplaceXenotypeWithCustom.cs" />
     <Compile Include="ScenParts\ScenPart_WinCondition.cs" />
     <Compile Include="ScenParts\ReplaceXenotype.cs" />
+    <Compile Include="ScenParts\WinCondition_SellItemsToFaction.cs" />
     <Compile Include="ScenParts\WinCondition_SellItems.cs" />
     <Compile Include="ScenParts\WinCondition_Time.cs" />
     <Compile Include="ScenParts\WinCondition_RoyalTitles.cs" />

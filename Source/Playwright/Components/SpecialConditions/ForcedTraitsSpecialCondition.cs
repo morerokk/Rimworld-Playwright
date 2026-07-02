@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System;
@@ -76,7 +77,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     var options = new List<FloatMenuOption>();
                     foreach (PawnGenerationContext context in Enum.GetValues(typeof(PawnGenerationContext)))
                     {
-                        options.Add(new FloatMenuOption(("PawnGenerationContext_" + context.ToString()).Translate().CapitalizeFirst(), () =>
+                        options.Add(new FloatMenuOption(context.Translate(), () =>
                         {
                             trait.Context = context;
                         }));
@@ -130,7 +131,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
             public float Chance = 1f;
 
             public string TraitLabel => Trait != null ? Trait.DataAtDegree(Degree).LabelCap : "Playwright.Components.SpecialConditions.ForcedTraits.Choose".Translate().ToString();
-            public string ContextLabel => ("PawnGenerationContext_" + Context.ToString()).Translate().CapitalizeFirst();
+            public string ContextLabel => Context.Translate();
 
             public void ExposeData()
             {

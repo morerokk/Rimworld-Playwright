@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Rokk.Playwright.Components.SpecialConditions;
+using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using ScenarioPawnsAndCorpses;
@@ -88,7 +89,7 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
                     var options = new List<FloatMenuOption>();
                     foreach (PawnGenerationContext context in Enum.GetValues(typeof(PawnGenerationContext)))
                     {
-                        options.Add(new FloatMenuOption(("PawnGenerationContext_" + context.ToString()).Translate().CapitalizeFirst(), () =>
+                        options.Add(new FloatMenuOption(context.Translate(), () =>
                         {
                             backstory.Context = context;
                         }));
@@ -158,7 +159,7 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
             public float Chance = 1f;
 
             public string BackstoryLabel => Backstory != null ? Backstory.TitleCapFor(Gender.Male).ToString() : "Playwright.Components.SpecialConditions.Compat_ScenarioPawnsAndCorpses_ForcedBackstories.Choose".Translate().ToString();
-            public string ContextLabel => ("PawnGenerationContext_" + Context.ToString()).Translate().CapitalizeFirst();
+            public string ContextLabel => Context.Translate();
 
             public void ExposeData()
             {

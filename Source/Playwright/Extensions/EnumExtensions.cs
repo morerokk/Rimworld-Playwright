@@ -1,4 +1,5 @@
-﻿using Rokk.Playwright.Utilities;
+﻿using RimWorld;
+using Rokk.Playwright.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,23 @@ namespace Rokk.Playwright.Extensions
         public static string Translate(this ScatterType scatterType)
         {
             return ("Playwright.ScatterType." + scatterType.ToString()).Translate();
+        }
+
+        public static string Translate(this PawnGenerationContext pawnGenerationContext, bool capitalize = true)
+        {
+            if (capitalize)
+            {
+                return ("PawnGenerationContext_" + pawnGenerationContext.ToString()).Translate().CapitalizeFirst();
+            }
+            else
+            {
+                return ("PawnGenerationContext_" + pawnGenerationContext.ToString()).Translate();
+            }
+        }
+
+        public static string Translate(this PlayerPawnsArriveMethod playerPawnsArriveMethod)
+        {
+            return ("PlayerPawnsArriveMethod_" + playerPawnsArriveMethod.ToString()).Translate();
         }
     }
 }

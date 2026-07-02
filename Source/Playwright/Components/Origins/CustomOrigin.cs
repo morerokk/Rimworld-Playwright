@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System;
@@ -136,16 +137,6 @@ namespace Rokk.Playwright.Components.Origins
             return mutantDef.LabelCap;
         }
 
-        private string GetArrivalMethodLabel()
-        {
-            return GetArrivalMethodLabel(ArriveMethod);
-        }
-
-        private string GetArrivalMethodLabel(PlayerPawnsArriveMethod arriveMethod)
-        {
-            return ("PlayerPawnsArriveMethod_" + arriveMethod.ToString()).Translate();
-        }
-
         private string GetConfigPageTypeLabel(ConfigPageType configPageType)
         {
             return ("Playwright.Components.Origins.Custom.ConfigPageType." + configPageType.ToString()).Translate();
@@ -195,12 +186,12 @@ namespace Rokk.Playwright.Components.Origins
             }
 
             // Arrival method selector
-            if (originContentListing.ButtonTextLabeled("Playwright.Components.Origins.Custom.ArrivalMethod".Translate(), GetArrivalMethodLabel()))
+            if (originContentListing.ButtonTextLabeled("Playwright.Components.Origins.Custom.ArrivalMethod".Translate(), ArriveMethod.Translate()))
             {
                 var options = new List<FloatMenuOption>();
                 foreach (PlayerPawnsArriveMethod arriveMethod in Enum.GetValues(typeof(PlayerPawnsArriveMethod)))
                 {
-                    options.Add(new FloatMenuOption(GetArrivalMethodLabel(arriveMethod), () =>
+                    options.Add(new FloatMenuOption(arriveMethod.Translate(), () =>
                     {
                         ArriveMethod = arriveMethod;
                         originContentListing.InvalidateGroup();

@@ -97,11 +97,9 @@ namespace Rokk.Playwright.ScenParts
         /// Should be called by external patches when an item is sold to a trader.
         /// Lets this ScenPart know that something has been sold to a trader, so that we can trigger the win if necessary.
         /// </summary>
-        /// <param name="thing">The Thing that's been sold. Should at least include the def and the stack count.</param>
-        /// <param name="faction">The Faction that's been sold to.</param>
-        public virtual void NotifyThingSoldToTrader(Thing thing, Faction faction)
+        public virtual void NotifyThingSoldToTrader(ThingDef thingDef, int count, Faction faction)
         {
-            if (thing.def != this.Thing)
+            if (thingDef != this.Thing)
             {
                 return;
             }
@@ -111,7 +109,7 @@ namespace Rokk.Playwright.ScenParts
                 return;
             }
 
-            AmountSold += thing.stackCount;
+            AmountSold += count;
 
             if (!Won && AmountSold >= Amount)
             {

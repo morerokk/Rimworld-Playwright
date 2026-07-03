@@ -19,7 +19,8 @@ namespace Rokk.Playwright.Components.SpecialConditions
         private IEnumerable<GameConditionDef> GetAllowedGameConditions()
         {
             return DefDatabase<GameConditionDef>.AllDefs
-                .Where(def => def.canBePermanent);
+                .Where(def => def.canBePermanent)
+                .Where(def => !PermanentGameConditions.Contains(def));
         }
 
         public override void DoSettingsContents(Listing_AutoFitVertical specialConditionContentListing)

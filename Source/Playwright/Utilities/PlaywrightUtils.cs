@@ -55,7 +55,7 @@ namespace Rokk.Playwright.Utilities
         }
 
         /// <summary>
-        /// Opens a float menu.
+        /// Opens a selector menu.
         /// If no options are provided, adds an unselectable default option instead of throwing an error.
         /// </summary>
         public static void OpenFloatMenu(List<FloatMenuOption> options)
@@ -64,7 +64,15 @@ namespace Rokk.Playwright.Utilities
             {
                 options.Add(new FloatMenuOption("Playwright.NoFloatMenuOptions".Translate(), null));
             }
-            Find.WindowStack.Add(new FloatMenu(options));
+
+            if (Core.Settings.EnableSearchableSelectorMenus && options.Count > Core.Settings.SearchableSelectorMenuCutoff)
+            {
+                Find.WindowStack.Add(new SearchableSelectorWindow(options));
+            }
+            else
+            {
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
         }
 
         /// <summary>

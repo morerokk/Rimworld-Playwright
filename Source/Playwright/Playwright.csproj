@@ -144,6 +144,7 @@
     <Compile Include="UI\Dialog_PlaywrightList_Save.cs" />
     <Compile Include="UI\Dialog_PlaywrightList_Load.cs" />
     <Compile Include="UI\Dialog_PlaywrightFileList.cs" />
+    <Compile Include="UI\SearchableSelectorWindow.cs" />
     <Compile Include="UI\Listing_AutoFitVertical.cs" />
     <Compile Include="UI\ConfirmResetWindow.cs" />
     <Compile Include="UI\Page_ConfigureIdeo_Playwright.cs" />

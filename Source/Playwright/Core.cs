@@ -30,6 +30,27 @@ namespace Rokk.Playwright
             listingStandard.Gap();
             listingStandard.CheckboxLabeled("Playwright.Settings.CategorizeItemSelectors".Translate(), ref Settings.CategorizeItemSelectors, "Playwright.Settings.CategorizeItemSelectors.Help".Translate());
             listingStandard.Gap();
+
+            // Selector menu and cutoff
+            Rect selectorRect = listingStandard.GetRect(30f);
+            Rect checkboxRect = new Rect(selectorRect);
+            checkboxRect.width *= 0.5f;
+            Widgets.CheckboxLabeled(checkboxRect, "Playwright.Settings.EnableSearchableSelectorMenus".Translate(), ref Settings.EnableSearchableSelectorMenus, placeCheckboxNearText: true);
+            if (Mouse.IsOver(checkboxRect))
+            {
+                TooltipHandler.TipRegion(checkboxRect, "Playwright.Settings.EnableSearchableSelectorMenus.Help".Translate());
+            }
+
+            Rect cutoffRect = new Rect(selectorRect);
+            cutoffRect.width *= 0.5f;
+            cutoffRect.x += checkboxRect.width;
+            Widgets.TextFieldNumericLabeled(cutoffRect, "Playwright.Settings.SearchableSelectorMenuCutoff".Translate(), ref Settings.SearchableSelectorMenuCutoff, ref Settings.SearchableSelectorMenuCutoffBuffer);
+            if (Mouse.IsOver(cutoffRect))
+            {
+                TooltipHandler.TipRegion(cutoffRect, "Playwright.Settings.SearchableSelectorMenuCutoff.Help".Translate());
+            }
+
+            listingStandard.Gap();
             listingStandard.CheckboxLabeled("Playwright.Settings.HideReplacedFactions".Translate(), ref Settings.HideReplacedFactions, "Playwright.Settings.HideReplacedFactions.Help".Translate());
             listingStandard.Gap();
             listingStandard.CheckboxLabeled("Playwright.Settings.HideDryadsInAnimals".Translate(), ref Settings.HideReplacedFactions, "Playwright.Settings.HideDryadsInAnimals.Help".Translate());

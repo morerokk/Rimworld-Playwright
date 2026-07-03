@@ -15,6 +15,10 @@
  <Playwright.Settings.EnablePlaywrightButtonInScenarioEditor.Help>If enabled, the Playwright button is shown in the scenario edit screen. You can disable this if you only want to use the scenario parts. Default: disabled.</Playwright.Settings.EnablePlaywrightButtonInScenarioEditor.Help>
  <Playwright.Settings.CategorizeItemSelectors>Categorize item selection menus</Playwright.Settings.CategorizeItemSelectors>
  <Playwright.Settings.CategorizeItemSelectors.Help>If enabled, item selection menus in Playwright are categorized. If disabled, you will instead see the usual huge list of every item at once. Default: enabled.</Playwright.Settings.CategorizeItemSelectors.Help>
+ <Playwright.Settings.EnableSearchableSelectorMenus>Searchable selection menus</Playwright.Settings.EnableSearchableSelectorMenus>
+ <Playwright.Settings.EnableSearchableSelectorMenus.Help>If enabled, selector menus (float menus) in Playwright will use a searchable menu if there are too many options, to make huge lists of choices more usable. Only affects selectors inside the Playwright editor. Default: enabled.</Playwright.Settings.EnableSearchableSelectorMenus.Help>
+ <Playwright.Settings.SearchableSelectorMenuCutoff>Cutoff</Playwright.Settings.SearchableSelectorMenuCutoff>
+ <Playwright.Settings.SearchableSelectorMenuCutoff.Help>If the amount of options is higher than this number, the searchable selector menu will be used instead of the vanilla float menu.</Playwright.Settings.SearchableSelectorMenuCutoff.Help>
  <Playwright.Settings.HideReplacedFactions>Hide replaced factions in faction selectors</Playwright.Settings.HideReplacedFactions>
  <Playwright.Settings.HideReplacedFactions.Help>If enabled, factions that are replaced by other factions are hidden in most faction-related selection menus (such as Neanderthal Tribe replacing Fierce Tribe). Only affects the Playwright editor and Playwright's scenario parts. Default: enabled.</Playwright.Settings.HideReplacedFactions.Help>
  <Playwright.Settings.HideDryadsInAnimals>Hide Dryads in animal selectors</Playwright.Settings.HideDryadsInAnimals>
@@ -68,6 +72,7 @@ Check the log for more details.</Playwright.ErrorOpeningIdeoligionEditor>
  <Playwright.PleaseSelectFromFloatMenu>Select...</Playwright.PleaseSelectFromFloatMenu>
  <Playwright.SelectThing>Select item...</Playwright.SelectThing>
  <Playwright.days>days</Playwright.days>
+ <Playwright.Search>Search</Playwright.Search>
 
  <Playwright.ScatterType>Starting Type</Playwright.ScatterType>
  <Playwright.ScatterType.Start>Start with</Playwright.ScatterType.Start>

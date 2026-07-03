@@ -57,8 +57,6 @@ namespace Rokk.Playwright.PatchCheckers
 
         internal const string TradeCategory = "Playwright.Trade";
         internal static bool TradePatched = false;
-        internal const string TradeFactionCategory = "Playwright.TradeFaction";
-        internal static bool TradeFactionPatched = false;
 
         internal static void CheckPatchWinConditions()
         {
@@ -68,7 +66,6 @@ namespace Rokk.Playwright.PatchCheckers
             }
 
             UnpatchTrade();
-            UnpatchTradeFaction();
 
             Scenario scenario = Find.Scenario;
             if (scenario == null)
@@ -76,14 +73,9 @@ namespace Rokk.Playwright.PatchCheckers
                 return;
             }
 
-            if (scenario.AllParts.Any(p => p.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItems))
+            if (scenario.AllParts.Any(p => p.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItems || p.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction))
             {
                 PatchTrade();
-            }
-
-            if (scenario.AllParts.Any(p => p.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction))
-            {
-                PatchTradeFaction();
             }
         }
 
@@ -105,26 +97,6 @@ namespace Rokk.Playwright.PatchCheckers
             }
             Core.Harmony.UnpatchCategory(TradeCategory);
             TradePatched = false;
-        }
-
-        private static void PatchTradeFaction()
-        {
-            if (TradeFactionPatched)
-            {
-                return;
-            }
-            Core.Harmony.PatchCategory(TradeFactionCategory);
-            TradeFactionPatched = true;
-        }
-
-        private static void UnpatchTradeFaction()
-        {
-            if (!TradeFactionPatched)
-            {
-                return;
-            }
-            Core.Harmony.UnpatchCategory(TradeFactionCategory);
-            TradeFactionPatched = false;
         }
     }
 }

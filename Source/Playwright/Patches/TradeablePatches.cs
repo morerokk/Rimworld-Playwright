@@ -42,6 +42,18 @@ namespace Rokk.Playwright.Patches
                     sellItemsPart.NotifyThingSoldToTrader(thing);
                 }
             }
+
+            List<WinCondition_SellItemsToFaction> sellItemsToFactionParts = scenario.AllParts
+                .Where(part => part.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction)
+                .Cast<WinCondition_SellItemsToFaction>()
+                .ToList();
+            foreach (WinCondition_SellItemsToFaction sellItemsToFactionPart in sellItemsToFactionParts)
+            {
+                foreach (Thing thing in __instance.thingsColony)
+                {
+                    sellItemsToFactionPart.NotifyThingSoldToTrader(thing, TradeSession.trader.Faction);
+                }
+            }
         }
     }
 }

@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace Rokk.Playwright.Components.Boons
 {
@@ -58,7 +57,7 @@ namespace Rokk.Playwright.Components.Boons
                 // Count
                 Rect countRect = new Rect(rect);
                 countRect.width = colWidth;
-                Widgets.TextFieldNumericLabeled(countRect, "Playwright.Components.Boons.ExtraItems.Count".Translate(), ref item.Count, ref item.CountBuffer, 1);
+                Widgets.TextFieldNumericLabeled(countRect, "Playwright.Count".Translate(), ref item.Count, ref item.CountBuffer, 1);
 
                 // Thing
                 Rect thingRect = new Rect(rect);
@@ -179,7 +178,7 @@ namespace Rokk.Playwright.Components.Boons
             /// </summary>
             public string CountBuffer = "1";
 
-            public string ThingLabel => Thing != null ? Thing.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectThing".Translate().ToString();
+            public string ThingLabel => Thing != null ? Thing.LabelCap.ToString() : "Playwright.SelectThing".Translate().ToString();
             public string StuffLabel => Stuff != null ? Stuff.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectStuff".Translate().ToString();
             public string QualityLabel => Quality != null ? Quality.Value.GetLabel().CapitalizeFirst() : "Default".Translate().CapitalizeFirst().ToString();
 

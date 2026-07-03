@@ -412,6 +412,15 @@ namespace Rokk.Playwright.Utilities
             return part;
         }
 
+        public static WinCondition_SellItemsToFaction MakeWinConditionSellItemsToFactionPart(ThingDef thingToSell, FactionDef factionToSellTo, int amountToSell)
+        {
+            WinCondition_SellItemsToFaction part = (WinCondition_SellItemsToFaction)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction);
+            part.Thing = thingToSell;
+            part.Faction = factionToSellTo;
+            part.Amount = amountToSell;
+            return part;
+        }
+
         public static WinCondition_Time MakeWinConditionTimePart(int days)
         {
             WinCondition_Time part = (WinCondition_Time)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.Playwright_WinCondition_Time);

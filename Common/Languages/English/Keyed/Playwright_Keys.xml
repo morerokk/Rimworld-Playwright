@@ -66,6 +66,7 @@ Check the log for more details.</Playwright.ErrorOpeningIdeoligionEditor>
 {0}</Playwright.WarningComponentsUnavailable>
  <Playwright.CategoryAll>(All)</Playwright.CategoryAll>
  <Playwright.PleaseSelectFromFloatMenu>Select...</Playwright.PleaseSelectFromFloatMenu>
+ <Playwright.SelectThing>Select item...</Playwright.SelectThing>
  <Playwright.days>days</Playwright.days>
 
  <Playwright.ScatterType>Starting Type</Playwright.ScatterType>
@@ -298,6 +299,12 @@ Consider these long-term goals to strive for during your playthrough.</Playwrigh
  <Playwright.Components.WinConditions.Time.Description>Survive until the specified amount of years and days have passed. You win when you have at least 1 alive colonist after the time has elapsed.</Playwright.Components.WinConditions.Time.Description>
  <Playwright.Components.WinConditions.Time.Days>Days</Playwright.Components.WinConditions.Time.Days>
  <Playwright.Components.WinConditions.Time.YearsAndDays>{0} years, {1} days</Playwright.Components.WinConditions.Time.YearsAndDays>
+
+ <Playwright.Components.WinConditions.SellItems>Sell Items</Playwright.Components.WinConditions.SellItems>
+ <Playwright.Components.WinConditions.SellItems.DescriptionShort>Sell the required items.</Playwright.Components.WinConditions.SellItems.DescriptionShort>
+ <Playwright.Components.WinConditions.SellItems.Description>Sell the required item(s) to traders. You win when you have sold enough of at least one item type to traders across your playthrough.</Playwright.Components.WinConditions.SellItems.Description>
+ <Playwright.Components.WinConditions.SellItems.Add>Add item</Playwright.Components.WinConditions.SellItems.Add>
+ <Playwright.Components.WinConditions.SellItems.AnyFaction>Any Faction</Playwright.Components.WinConditions.SellItems.AnyFaction>
  
  <Playwright.Tabs.SpecialConditions.Welcome>Choose any special conditions to add to your scenario.</Playwright.Tabs.SpecialConditions.Welcome>
  <!-- Special conditions -->

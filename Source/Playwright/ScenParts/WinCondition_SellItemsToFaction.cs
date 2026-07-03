@@ -37,8 +37,8 @@ namespace Rokk.Playwright.ScenParts
 
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
-            var scenPartRect = listing.GetScenPartRect(this, RowHeight * 6);
-            var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 6);
+            var scenPartRect = listing.GetScenPartRect(this, RowHeight * 7);
+            var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 7);
 
             if (Widgets.ButtonText(helper.NextRect(), ThingLabel))
             {
@@ -72,6 +72,8 @@ namespace Rokk.Playwright.ScenParts
                 SoundUtils.PlayClick();
             }
 
+            helper.Skip(1);
+
             if (Widgets.ButtonText(helper.NextRect(), "?"))
             {
                 DoHelpButton();
@@ -96,6 +98,7 @@ namespace Rokk.Playwright.ScenParts
         /// Lets this ScenPart know that something has been sold to a trader, so that we can trigger the win if necessary.
         /// </summary>
         /// <param name="thing">The Thing that's been sold. Should at least include the def and the stack count.</param>
+        /// <param name="faction">The Faction that's been sold to.</param>
         public virtual void NotifyThingSoldToTrader(Thing thing, Faction faction)
         {
             if (thing.def != this.Thing)

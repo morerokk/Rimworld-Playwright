@@ -48,7 +48,8 @@ namespace Rokk.Playwright.Components.WinConditions
                 new ConquestWinCondition(),
                 new ColonyWinCondition(),
                 new RoyalCouncilWinCondition(),
-                new TimeWinCondition()
+                new TimeWinCondition(),
+                new SellItemsWinCondition()
             };
 
             foreach (WinConditionComponent winCondition in playwrightWinConditions)

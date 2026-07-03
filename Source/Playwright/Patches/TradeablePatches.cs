@@ -43,6 +43,11 @@ namespace Rokk.Playwright.Patches
                 }
             }
 
+            if (TradeSession.trader?.Faction == null)
+            {
+                return;
+            }
+
             List<WinCondition_SellItemsToFaction> sellItemsToFactionParts = scenario.AllParts
                 .Where(part => part.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction)
                 .Cast<WinCondition_SellItemsToFaction>()

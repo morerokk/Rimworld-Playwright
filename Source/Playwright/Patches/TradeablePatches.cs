@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Verse;
-using static System.Collections.Specialized.BitVector32;
 
 namespace Rokk.Playwright.Patches
 {
@@ -52,7 +51,6 @@ namespace Rokk.Playwright.Patches
                 .ToList();
             foreach (WinCondition_SellItemsToFaction sellItemsToFactionPart in sellItemsToFactionParts)
             {
-                Log.Message($"Sold {__instance.CountToTransferToDestination}x {__instance.ThingDef.LabelCap} to {TradeSession.trader.Faction.Name}.");
                 sellItemsToFactionPart.NotifyThingSoldToTrader(__instance.ThingDef, __instance.CountToTransferToDestination, TradeSession.trader.Faction);
             }
         }

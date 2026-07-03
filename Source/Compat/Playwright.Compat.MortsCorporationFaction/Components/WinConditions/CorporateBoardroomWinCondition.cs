@@ -39,6 +39,7 @@ namespace Rokk.Playwright.Compat.MortsCorporationFaction.Components.WinCondition
                 {
                     floatMenuOptions.Add(new FloatMenuOption(titleDef.LabelCap, () => Title = titleDef));
                 }
+                SoundUtils.PlayClick();
                 PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
             }
         }

@@ -36,6 +36,7 @@ namespace Rokk.Playwright.Components.WinConditions
                 {
                     floatMenuOptions.Add(new FloatMenuOption(titleDef.LabelCap, () => Title = titleDef));
                 }
+                SoundUtils.PlayClick();
                 PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
             }
         }

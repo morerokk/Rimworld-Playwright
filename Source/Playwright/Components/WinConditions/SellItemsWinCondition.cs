@@ -90,7 +90,7 @@ namespace Rokk.Playwright.Components.WinConditions
                 {
                     var options = new List<FloatMenuOption>
                     {
-                        new FloatMenuOption("Playwright.Components.WinConditions.SellItems.AnyFaction", () => item.Faction = null)
+                        new FloatMenuOption("Playwright.Components.WinConditions.SellItems.AnyFaction".Translate(), () => item.Faction = null)
                     };
 
                     foreach (var factionDef in PossibleFactionDefs())

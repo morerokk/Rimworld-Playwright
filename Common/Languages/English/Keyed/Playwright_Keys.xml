@@ -73,6 +73,7 @@ Check the log for more details.</Playwright.ErrorOpeningIdeoligionEditor>
  <Playwright.SelectThing>Select item...</Playwright.SelectThing>
  <Playwright.days>days</Playwright.days>
  <Playwright.Search>Search</Playwright.Search>
+ <Playwright.SavedXenotype>Custom xenotype saved.</Playwright.SavedXenotype>
 
  <Playwright.ScatterType>Starting Type</Playwright.ScatterType>
  <Playwright.ScatterType.Start>Start with</Playwright.ScatterType.Start>

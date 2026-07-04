@@ -80,9 +80,10 @@ namespace Rokk.Playwright.Utilities
         /// </summary>
         public static void OpenXenotypeEditorWindow()
         {
-            var dialog = new Dialog_CreateXenotype(0, () =>
+            var dialog = new Dialog_CreateXenotype_Playwright(-1, () =>
             {
                 CharacterCardUtility.cachedCustomXenotypes = null;
+                Messages.Message("Playwright.SavedXenotype".Translate(), MessageTypeDefOf.SilentInput, false);
             });
             Find.WindowStack.Add(dialog);
         }

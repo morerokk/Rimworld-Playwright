@@ -116,6 +116,9 @@ namespace Rokk.Playwright.ScenParts
         {
             base.ExposeData();
             Scribe_Defs.Look(ref FromXenotype, nameof(FromXenotype));
+            // I chose to expose it with Scribe_Deep so that the scenario continues to work as it was originally made.
+            // That way, the scenario won't break if the custom xenotype is deleted later.
+            // This does mean that the "To Custom" selection has to be re-selected if the xenotype is updated.
             Scribe_Deep.Look(ref ToCustomXenotype, nameof(ToCustomXenotype));
         }
 

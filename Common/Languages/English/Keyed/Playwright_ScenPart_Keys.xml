@@ -131,7 +131,9 @@ This scenario part may be janky, I recommend something like Xenotype Spawn Contr
 
 Example: replace all Sanguophages with your own custom version of Sanguophages. (Or something else entirely!)
 
-You may run into harmless one-time errors when trying to replace a xenotype with a non-violent one, because of various rules like faction leaders needing to be capable of violence. Those pawns may end up still being their original xenotype.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Help>
+You may run into harmless one-time errors when trying to replace a xenotype with a non-violent one, because of various rules like faction leaders needing to be capable of violence. Those pawns may end up still being their original xenotype.
+
+To prevent major issues when deleting the xenotype later, this part saves a copy of the selected custom xenotype. If you change the xenotype afterwards, this part will not automatically update. Re-select the custom "to" xenotype to update it. Use scenario amender if you want to do this in an existing savegame.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Help>
  <Playwright.ScenParts.ReplaceXenotypeWithCustom.Summary>{0} have a {1} chance for {2} xenotype to be replaced with custom xenotype {3}.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Summary>
 
  <Playwright.ScenParts.NoColonistRerolls>No colonist rerolls</Playwright.ScenParts.NoColonistRerolls>

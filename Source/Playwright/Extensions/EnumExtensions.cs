@@ -1,9 +1,11 @@
 ﻿using RimWorld;
+using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.Extensions
@@ -30,6 +32,23 @@ namespace Rokk.Playwright.Extensions
         public static string Translate(this PlayerPawnsArriveMethod playerPawnsArriveMethod)
         {
             return ("PlayerPawnsArriveMethod_" + playerPawnsArriveMethod.ToString()).Translate();
+        }
+
+        public static string Translate(this TechLevel techLevel, bool capitalize = true)
+        {
+            if (capitalize)
+            {
+                return ("TechLevel_" + techLevel.ToString()).Translate().CapitalizeFirst();
+            }
+            else
+            {
+                return ("TechLevel_" + techLevel.ToString()).Translate();
+            }
+        }
+
+        public static string Translate(this PlaywrightWindow.Tabs tab)
+        {
+            return ("Playwright.Tabs." + tab.ToString()).Translate();
         }
     }
 }

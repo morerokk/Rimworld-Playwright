@@ -94,8 +94,8 @@ namespace Rokk.Playwright.Utilities
         /// <remarks>
         /// This does some spooky stuff to make the ideoligion editor work without needing to be in the world menu.
         /// It's also a bit jank and insists on adding a harmless random default ideology (which isn't saved so shouldn't get in the way).
-        /// Do NOT use this while the game is ingame, and don't use this from any location in the main menu that's on or past the "New Colony" screen.
-        /// This is basically only safe in the main menu landing, in options or in the playwright editor.
+        /// Do NOT use this while the game is ingame, and don't use this from any location in the main menu that's past the Scenario Select screen.
+        /// This is basically only safe anywhere in the main menu landing, the scenario select/edit pages or from the playwright editor.
         /// </remarks>
         public static void OpenIdeoligionEditor()
         {
@@ -121,7 +121,8 @@ namespace Rokk.Playwright.Utilities
         /// </summary>
         /// <param name="canGoToNewColonyScreenAfterwards">
         /// Whether the player should be asked if they want to go to the new colony screen after creating their scenario.
-        /// Should be false if you're opening the designer from another window (such as Mod Options). Should probably only be true if opened directly from the main menu landing screen.
+        /// Should be false if you're opening the designer from another window (such as Mod Options).
+        /// Should probably only be true if opened from the main menu or the scenario select screen.
         /// </param>
         /// <returns>The opened window.</returns>
         public static PlaywrightWindow OpenPlaywrightWindow(bool canGoToNewColonyScreenAfterwards = false)

@@ -154,7 +154,7 @@ namespace Rokk.Playwright.Components.Origins
         /// <param name="originContentListing">The listing that the origin contents are drawing in.</param>
         public virtual void DoAdditionalContents(Listing_AutoFitVertical originContentListing)
         {
-            originContentListing.Label("Playwright.TechLevel".Translate() + " " + ("TechLevel_" + this.TechLevel.ToString()).Translate().CapitalizeFirst());
+            originContentListing.Label("Playwright.TechLevel".Translate() + " " + this.TechLevel.Translate());
 
             var defaultBoons = OriginDefaultsRegistration.GetDefaultBoons(Id)
                 .ExecuteFuncs()

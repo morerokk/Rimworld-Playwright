@@ -194,7 +194,7 @@ namespace Rokk.Playwright.UI
                     SoundUtils.PlayClick();
                 }
                 buttonRect = PlaywrightDrawHelper.RectWithMargin(buttonRect, OptionContentMargin);
-                Widgets.Label(buttonRect, ("Playwright.Tabs." + value.ToString()).Translate());
+                Widgets.Label(buttonRect, value.Translate());
                 currentY += OptionHeight + (Margin * 0.75f);
             }
         }

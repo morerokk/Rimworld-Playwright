@@ -24,10 +24,10 @@ namespace Rokk.Playwright.UI
         public const float DefaultHeight = 99999f;
         public const float MarginBottom = 10f;
 
-        public Rect? FittedRect { get; protected set; }
-        public bool AutoInvalidateOnHeightExceeded { get; set; } = true;
+        public virtual Rect? FittedRect { get; protected set; }
+        public virtual bool AutoInvalidateOnHeightExceeded { get; set; } = true;
 
-        protected Action InvalidateGroupHook;
+        protected virtual Action InvalidateGroupHook { get; set; }
 
         public Listing_AutoFitVertical() : base()
         {

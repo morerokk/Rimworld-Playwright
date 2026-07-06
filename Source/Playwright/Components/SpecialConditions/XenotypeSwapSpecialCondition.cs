@@ -29,7 +29,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
             return customXenotype != null ? customXenotype.name : "-";
         }
 
-        private List<XenotypeDef> GetSelectableFromXenotypes(XenotypeReplacement currentReplacement)
+        private IEnumerable<XenotypeDef> GetSelectableFromXenotypes(XenotypeReplacement currentReplacement)
         {
             // Only allow a xenotype to be selected if it's not already in use,
             // unless the current row is the one that's using it
@@ -38,33 +38,30 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 .Select(x => x.From)
                 .ToList();
 
-            return DefDatabase<XenotypeDef>.AllDefsListForReading
-                .Where(def => !otherReplacementTakenXenotypeDefs.Contains(def))
-                .ToList();
+            return DefDatabase<XenotypeDef>.AllDefs
+                .Where(def => !otherReplacementTakenXenotypeDefs.Contains(def));
         }
 
-        private List<XenotypeDef> GetSelectableFromXenotypes(CustomXenotypeReplacement currentReplacement)
+        private IEnumerable<XenotypeDef> GetSelectableFromXenotypes(CustomXenotypeReplacement currentReplacement)
         {
             List<XenotypeDef> otherReplacementTakenXenotypeDefs = CustomXenotypeReplacements
                 .Where(x => x != currentReplacement && x.From != null)
                 .Select(x => x.From)
                 .ToList();
 
-            return DefDatabase<XenotypeDef>.AllDefsListForReading
-                .Where(def => !otherReplacementTakenXenotypeDefs.Contains(def))
-                .ToList();
+            return DefDatabase<XenotypeDef>.AllDefs
+                .Where(def => !otherReplacementTakenXenotypeDefs.Contains(def));
         }
 
-        private List<XenotypeDef> GetSelectableToXenotypes(XenotypeReplacement currentReplacement)
+        private IEnumerable<XenotypeDef> GetSelectableToXenotypes(XenotypeReplacement currentReplacement)
         {
             // Allow all xenotypes to be selected, except the one already present in From
             if (currentReplacement.From == null)
             {
-                return DefDatabase<XenotypeDef>.AllDefsListForReading;
+                return DefDatabase<XenotypeDef>.AllDefs;
             }
             return DefDatabase<XenotypeDef>.AllDefsListForReading
-                .Where(def => def != currentReplacement.From)
-                .ToList();
+                .Where(def => def != currentReplacement.From);
         }
 
         private List<CustomXenotype> GetCustomXenotypes()

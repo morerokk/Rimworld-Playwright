@@ -118,7 +118,7 @@ namespace Rokk.Playwright.ScenParts
         {
             base.ExposeData();
             Scribe_Defs.Look(ref FromXenotype, nameof(FromXenotype));
-            Scribe_Values.Look(ref ToCustomXenotype, nameof(ToCustomXenotype));
+            Scribe_Deep.Look(ref ToCustomXenotype, nameof(ToCustomXenotype));
         }
 
         // Scenario summary description

@@ -25,14 +25,14 @@ namespace Rokk.Playwright.ScenParts
         private string FromXenotypeLabel => FromXenotype != null ? FromXenotype.LabelCap.ToString() : "-";
         private string ToCustomXenotypeLabel => ToCustomXenotype != null ? ToCustomXenotype.name : "-";
 
-        public List<XenotypeDef> GetFromXenotypes()
+        private IEnumerable<XenotypeDef> GetFromXenotypes()
         {
-            return DefDatabase<XenotypeDef>.AllDefsListForReading;
+            return DefDatabase<XenotypeDef>.AllDefs;
         }
 
-        public List<CustomXenotype> GetToXenotypes()
+        private IEnumerable<CustomXenotype> GetToXenotypes()
         {
-            return new List<CustomXenotype>();
+            return CharacterCardUtility.CustomXenotypesForReading;
         }
 
         public override void DoEditInterface(Listing_ScenEdit listing)
@@ -47,8 +47,7 @@ namespace Rokk.Playwright.ScenParts
             if (Widgets.ButtonText(helper.NextRect(), FromXenotypeLabel))
             {
                 var floatMenuOptions = new List<FloatMenuOption>();
-                List<XenotypeDef> allowedXenotypes = GetFromXenotypes();
-                foreach (XenotypeDef xenotypeDef in allowedXenotypes)
+                foreach (XenotypeDef xenotypeDef in GetFromXenotypes())
                 {
                     floatMenuOptions.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => FromXenotype = xenotypeDef, xenotypeDef.Icon, Color.white));
                 }
@@ -60,8 +59,7 @@ namespace Rokk.Playwright.ScenParts
             if (Widgets.ButtonText(helper.NextRect(), ToCustomXenotypeLabel))
             {
                 var floatMenuOptions = new List<FloatMenuOption>();
-                List<CustomXenotype> allowedXenotypes = GetToXenotypes();
-                foreach (CustomXenotype customXenotype in allowedXenotypes)
+                foreach (CustomXenotype customXenotype in GetToXenotypes())
                 {
                     floatMenuOptions.Add(new FloatMenuOption(customXenotype.name, () => ToCustomXenotype = customXenotype, customXenotype.IconDef.Icon, Color.white));
                 }

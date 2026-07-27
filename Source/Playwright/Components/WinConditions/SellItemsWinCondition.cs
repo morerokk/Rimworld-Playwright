@@ -31,7 +31,6 @@ namespace Rokk.Playwright.Components.WinConditions
             if (winConditionContentListing.ButtonText("Playwright.Components.WinConditions.SellItems.Add".Translate()))
             {
                 Items.Add(new ItemEntry());
-                winConditionContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -104,7 +103,6 @@ namespace Rokk.Playwright.Components.WinConditions
                 {
                     Items.Remove(item);
                     SoundUtils.PlayRemove();
-                    winConditionContentListing.InvalidateGroup();
                 }
             }
         }

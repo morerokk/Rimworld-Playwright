@@ -33,7 +33,6 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.Components.Boons
             if (boonContentListing.ButtonText("Playwright.Components.Boons.ExtraAnimals.Add".Translate()))
             {
                 Animals.Add(new ExtraAnimalEntry());
-                boonContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -65,8 +64,7 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.Components.Boons
                         new FloatMenuOption("RandomPet".Translate().CapitalizeFirst(), () =>
                         {
                             animal.Animal = null;
-                            boonContentListing.InvalidateGroup();
-                        })
+                                                    })
                     };
                     foreach (var animalDef in PossibleAnimals())
                     {
@@ -86,7 +84,6 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.Components.Boons
                 {
                     Animals.Remove(animal);
                     SoundUtils.PlayRemove();
-                    boonContentListing.InvalidateGroup();
                 }
             }
         }

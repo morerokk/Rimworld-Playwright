@@ -27,7 +27,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
             {
                 StatMultipliers.Add(new StatMultiplierEntry());
                 SoundUtils.PlayAdd();
-                specialConditionContentListing.InvalidateGroup();
             }
 
             DoStatMultipliersContents(specialConditionContentListing);
@@ -57,7 +56,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                         options.Add(new FloatMenuOption(statDef.LabelCap, () =>
                         {
                             statEntry.Stat = statDef;
-                            specialConditionContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -85,7 +83,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     StatMultipliers.Remove(statEntry);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
             }

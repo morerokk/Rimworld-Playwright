@@ -44,8 +44,6 @@ namespace Rokk.Playwright.UI
         public override Vector2 InitialSize => new Vector2(1200, 800);
 
         // Auto-listings and scroll positions
-        // Can't use field initializers because I cannot use a reference to InvalidateAutoListings() there,
-        // have to assign them in the constructor
         private Vector2 OriginsScrollPos = Vector2.zero;
         private Vector2 OriginContentScrollPos = Vector2.zero;
         private Listing_AutoFitVertical OriginsListing;
@@ -98,18 +96,18 @@ namespace Rokk.Playwright.UI
             this.optionalTitle = "Playwright.WindowTitle".Translate();
             this.doCloseX = true;
 
-            this.OriginsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.OriginContentListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.AvailableBoonsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.SelectedBoonsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.AllyFactionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.NeutralFactionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.EnemyFactionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.AvailableWinConditionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.SelectedWinConditionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.AvailableSpecialConditionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.SelectedSpecialConditionsListing = new Listing_AutoFitVertical(InvalidateAutoListings);
-            this.ReviewContentListing = new Listing_AutoFitVertical(InvalidateAutoListings);
+            this.OriginsListing = new Listing_AutoFitVertical();
+            this.OriginContentListing = new Listing_AutoFitVertical();
+            this.AvailableBoonsListing = new Listing_AutoFitVertical();
+            this.SelectedBoonsListing = new Listing_AutoFitVertical();
+            this.AllyFactionsListing = new Listing_AutoFitVertical();
+            this.NeutralFactionsListing = new Listing_AutoFitVertical();
+            this.EnemyFactionsListing = new Listing_AutoFitVertical();
+            this.AvailableWinConditionsListing = new Listing_AutoFitVertical();
+            this.SelectedWinConditionsListing = new Listing_AutoFitVertical();
+            this.AvailableSpecialConditionsListing = new Listing_AutoFitVertical();
+            this.SelectedSpecialConditionsListing = new Listing_AutoFitVertical();
+            this.ReviewContentListing = new Listing_AutoFitVertical();
 
             this.AvailableOriginComponents = OriginComponent.GetAvailableOrigins();
             this.AvailableBoonComponents = BoonComponent.GetAvailableBoons();
@@ -162,7 +160,6 @@ namespace Rokk.Playwright.UI
                     DrawSummaryTab(tabContentRect);
                     // We can't easily detect changes in a text input, just assume that someone visiting the Summary tab may change something
                     FormDirty = true;
-                    InvalidateAutoListings(); // Called every frame, this only works because the sidebar and the summary tab don't use any autofit listings
                     break;
                 case Tabs.ReviewAndSave:
                     DrawReviewAndSaveTab(tabContentRect);
@@ -353,8 +350,6 @@ namespace Rokk.Playwright.UI
 
             // Call origin changed hook, to let submods remove default components
             HookRegistration.CallPlaywrightOriginChanged(this.PlaywrightStructure, origin);
-
-            InvalidateAutoListings();
         }
 
         private void DrawBoonsTab(Rect contentRect)
@@ -398,7 +393,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedBoons.Add(boon);
                     SoundUtils.PlayAdd();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
                 if (Mouse.IsOver(boonRect))
@@ -432,7 +426,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedBoons.Remove(boon);
                     SoundUtils.PlayRemove();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
 
@@ -556,7 +549,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedFactions.Add(faction);
                     FormDirty = true;
-                    InvalidateAutoListings();
                 }));
             }
             PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
@@ -581,7 +573,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedFactions.Remove(faction);
                     SoundUtils.PlayRemove();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
                 factionListing.GapLine(10f);
@@ -631,7 +622,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedWinConditions.Add(winCondition);
                     SoundUtils.PlayAdd();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
                 if (Mouse.IsOver(winConditionRect))
@@ -665,7 +655,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedWinConditions.Remove(winCondition);
                     SoundUtils.PlayRemove();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
 
@@ -728,7 +717,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedSpecialConditions.Add(specialCondition);
                     SoundUtils.PlayAdd();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
                 if (Mouse.IsOver(specialConditionRect))
@@ -762,7 +750,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedSpecialConditions.Remove(specialCondition);
                     SoundUtils.PlayRemove();
-                    InvalidateAutoListings();
                     FormDirty = true;
                 }
 
@@ -926,7 +913,6 @@ namespace Rokk.Playwright.UI
                 Find.WindowStack.Add(new Dialog_PlaywrightList_Load((PlaywrightStructure loadedStructure) =>
                 {
                     this.PlaywrightStructure = loadedStructure;
-                    InvalidateAutoListings();
                     FormDirty = false;
                 }));
             }
@@ -1035,20 +1021,10 @@ namespace Rokk.Playwright.UI
         /// but changing a component also tends to affect the scenario summary text, so now that has to be recalculated too.
         /// These recalculations happen quite often but it's not a major issue, as it only happens on user interaction and is fairly cheap.
         /// </summary>
+        [Obsolete("Invalidation logic is no longer used, listings now re-measure automatically. Will be removed in RimWorld 1.7.")]
         public void InvalidateAutoListings()
         {
-            this.OriginsListing.Invalidate();
-            this.OriginContentListing.Invalidate();
-            this.AvailableBoonsListing.Invalidate();
-            this.SelectedBoonsListing.Invalidate();
-            this.AllyFactionsListing.Invalidate();
-            this.NeutralFactionsListing.Invalidate();
-            this.EnemyFactionsListing.Invalidate();
-            this.AvailableWinConditionsListing.Invalidate();
-            this.SelectedWinConditionsListing.Invalidate();
-            this.AvailableSpecialConditionsListing.Invalidate();
-            this.SelectedSpecialConditionsListing.Invalidate();
-            this.ReviewContentListing.Invalidate();
+
         }
 
         public override void Close(bool doCloseSound = true)

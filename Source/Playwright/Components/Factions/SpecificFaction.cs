@@ -65,6 +65,7 @@ namespace Rokk.Playwright.Components.Factions
                 {
                     options.Add(new FloatMenuOption(factionDef.LabelCap, () => Faction = factionDef, factionDef.FactionIcon, factionDef.DefaultColor));
                 }
+                SoundUtils.PlayClick();
                 PlaywrightUtils.OpenFloatMenu(options);
             }
             factionContentListing.Gap(5f);

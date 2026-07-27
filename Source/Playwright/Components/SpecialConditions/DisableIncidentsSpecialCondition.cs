@@ -38,7 +38,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     options.Add(new FloatMenuOption(incidentDef.LabelCap, () =>
                     {
                         DisabledIncidents.Add(incidentDef);
-                        specialConditionContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -65,7 +64,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     DisabledIncidents.Remove(incidentDef);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
             }

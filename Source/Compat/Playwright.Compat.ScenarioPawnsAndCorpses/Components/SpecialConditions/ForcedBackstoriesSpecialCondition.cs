@@ -32,7 +32,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
             {
                 Backstories.Add(new BackstoryEntry() { BackstorySlot = BackstorySlot.Childhood });
                 SoundUtils.PlayAdd();
-                specialConditionContentListing.InvalidateGroup();
             }
             DoBackstoriesContents(specialConditionContentListing, BackstorySlot.Childhood);
 
@@ -43,7 +42,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
             {
                 Backstories.Add(new BackstoryEntry() { BackstorySlot = BackstorySlot.Adulthood });
                 SoundUtils.PlayAdd();
-                specialConditionContentListing.InvalidateGroup();
             }
             DoBackstoriesContents(specialConditionContentListing, BackstorySlot.Adulthood);
         }
@@ -73,7 +71,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
                         options.Add(new FloatMenuOption(backstoryDef.TitleCapFor(Gender.Male), () =>
                         {
                             backstory.Backstory = backstoryDef;
-                            specialConditionContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -100,7 +97,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     Backstories.Remove(backstory);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 

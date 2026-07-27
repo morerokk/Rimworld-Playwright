@@ -34,7 +34,6 @@ namespace Rokk.Playwright.Components.Boons
             if (boonContentListing.ButtonText("Playwright.Components.Boons.ExtraItems.Add".Translate()))
             {
                 Items.Add(new ExtraItemEntry());
-                boonContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -138,7 +137,6 @@ namespace Rokk.Playwright.Components.Boons
                 {
                     Items.Remove(item);
                     SoundUtils.PlayRemove();
-                    boonContentListing.InvalidateGroup();
                 }
             }
         }

@@ -80,7 +80,6 @@ namespace Rokk.Playwright.Components.Origins
                     options.Add(new FloatMenuOption(scenarioDef.LabelCap, () =>
                     {
                         this.Scenario = scenarioDef;
-                        originContentListing.InvalidateGroup();
                     }));
                 }
 

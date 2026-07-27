@@ -28,7 +28,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
             {
                 Traits.Add(new TraitEntry());
                 SoundUtils.PlayAdd();
-                specialConditionContentListing.InvalidateGroup();
             }
 
             DoTraitsContents(specialConditionContentListing);
@@ -60,7 +59,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                             {
                                 trait.Trait = traitDef;
                                 trait.Degree = degreeData.degree;
-                                specialConditionContentListing.InvalidateGroup();
                             }));
                         }
                     }
@@ -91,7 +89,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     Traits.Remove(trait);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 

@@ -13,7 +13,6 @@ namespace Rokk.Playwright.UI
     /// Helper class used for scrollable listings. Intended for use with scrollviews.
     /// Makes an absurdly big Rect when Begin() is called.
     /// When End() is called, saves the currently used height to reuse next time instead, letting the rect fit to its contents.
-    /// Use Invalidate() to let the listing recalculate its size next time it begins.
     /// </summary>
     /// <remarks>
     /// You can use this the same way as a Listing_Standard.
@@ -25,8 +24,11 @@ namespace Rokk.Playwright.UI
         public const float MarginBottom = 10f;
 
         public virtual Rect? FittedRect { get; protected set; }
+
+        [Obsolete("Invalidation logic is no longer used, this listing now re-measures automatically. Will be removed in RimWorld 1.7.")]
         public virtual bool AutoInvalidateOnHeightExceeded { get; set; } = true;
 
+        [Obsolete("Invalidation logic is no longer used, this listing now re-measures automatically. Will be removed in RimWorld 1.7.")]
         protected virtual Action InvalidateGroupHook { get; set; }
 
         public Listing_AutoFitVertical() : base()
@@ -34,6 +36,7 @@ namespace Rokk.Playwright.UI
 
         }
 
+        [Obsolete("Invalidation logic is no longer used, this listing now re-measures automatically. Will be removed in RimWorld 1.7.")]
         public Listing_AutoFitVertical(Action invalidateGroupHook) : base()
         {
             InvalidateGroupHook = invalidateGroupHook;
@@ -41,7 +44,7 @@ namespace Rokk.Playwright.UI
 
         public override void Begin(Rect rect)
         {
-            if (FittedRect == null)
+            if (FittedRect == null || Event.current.type == EventType.Layout)
             {
                 FittedRect = new Rect(rect)
                 {
@@ -54,33 +57,24 @@ namespace Rokk.Playwright.UI
         public override void End()
         {
             base.End();
-            // If something inside the listing has invalidated the height (like a button), leave it for next frame
             if (FittedRect == null)
             {
+                Log.WarningOnce("[Playwright] Listing_AutoFitVertical.FittedRect was null when calling End(), the UI may look weird. This should never happen.", 595900);
                 return;
             }
             Rect rect = FittedRect.Value;
             rect.height = curY + MarginBottom;
             FittedRect = rect;
-            // We assume that an AutoFitVertical implies you just want a scrollable vertical list with a known width.
-            // If curX is greater than the column width, oops, we've made a new column! Things are almost certain to silently break and not render.
-            // In this case, we force an Invalidate.
-            // This is NOT a replacement for managing Invalidate calls yourself, as it would still look weird if the listing was never able to shrink.
-            // This is just a last chance to ensure my stupid chud son that I hate doesn't silently stop rendering content with no indication that something is wrong.
-            // (Checking curX is the only way without Harmony, as all methods that make new columns are non-virtual)
-            if (AutoInvalidateOnHeightExceeded && curX > ColumnWidth)
-            {
-                Invalidate();
-            }
         }
 
         /// <summary>
         /// Resets the calculated height to default.
         /// Useful if the contents of the listing have changed.
         /// </summary>
+        [Obsolete("Invalidation logic is no longer used, this listing now re-measures automatically. Will be removed in RimWorld 1.7.")]
         public virtual void Invalidate()
         {
-            FittedRect = null;
+
         }
 
         /// <summary>
@@ -89,16 +83,10 @@ namespace Rokk.Playwright.UI
         /// Useful for when multiple auto-listings have to be invalidated when something happens.
         /// (For instance, ExtraItemsBoon may add content to the scenario's summary elsewhere, which requires the summary to expand)
         /// </summary>
+        [Obsolete("Invalidation logic is no longer used, this listing now re-measures automatically. Will be removed in RimWorld 1.7.")]
         public virtual void InvalidateGroup()
         {
-            if (InvalidateGroupHook != null)
-            {
-                InvalidateGroupHook();
-            }
-            else
-            {
-                Invalidate();
-            }
+
         }
 
         /// <summary>

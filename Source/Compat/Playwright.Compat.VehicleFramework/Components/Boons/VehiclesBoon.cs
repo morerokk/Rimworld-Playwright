@@ -42,8 +42,7 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                     new FloatMenuOption("VF_RandomVehicle".Translate(), () =>
                     {
                         Vehicles.Add(null);
-                        boonContentListing.InvalidateGroup();
-                    })
+                                            })
                 };
 
                 foreach (VehicleDef vehicleDef in GetAllowedVehicles())
@@ -51,7 +50,6 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                     options.Add(new FloatMenuOption(vehicleDef.LabelCap, () =>
                     {
                         Vehicles.Add(vehicleDef);
-                        boonContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -78,7 +76,6 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     Vehicles.Remove(vehicleDef);
-                    boonContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
             }

@@ -95,7 +95,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
             if (specialConditionContentListing.ButtonText("Playwright.Components.SpecialConditions.XenotypeSwap.Add".Translate()))
             {
                 XenotypeReplacements.Add(new XenotypeReplacement());
-                specialConditionContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -104,7 +103,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
             if (specialConditionContentListing.ButtonText("Playwright.Components.SpecialConditions.XenotypeSwap.AddCustom".Translate()))
             {
                 CustomXenotypeReplacements.Add(new CustomXenotypeReplacement());
-                specialConditionContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -130,7 +128,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     var options = new List<FloatMenuOption>();
                     foreach (var xenotypeDef in GetSelectableFromXenotypes(replacement))
                     {
-                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => { replacement.From = xenotypeDef; specialConditionContentListing.InvalidateGroup(); }, xenotypeDef.Icon, Color.white));
+                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => replacement.From = xenotypeDef, xenotypeDef.Icon, Color.white));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
                     SoundUtils.PlayClick();
@@ -155,7 +153,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     var options = new List<FloatMenuOption>();
                     foreach (var xenotypeDef in GetSelectableToXenotypes(replacement))
                     {
-                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => { replacement.To = xenotypeDef; specialConditionContentListing.InvalidateGroup(); }, xenotypeDef.Icon, Color.white));
+                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => replacement.To = xenotypeDef, xenotypeDef.Icon, Color.white));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
                     SoundUtils.PlayClick();
@@ -170,7 +168,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 {
                     XenotypeReplacements.Remove(replacement);
                     SoundUtils.PlayRemove();
-                    specialConditionContentListing.InvalidateGroup();
                 }
 
                 if (replacement.From == replacement.To)
@@ -199,7 +196,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     var options = new List<FloatMenuOption>();
                     foreach (var xenotypeDef in GetSelectableFromXenotypes(customReplacement))
                     {
-                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => { customReplacement.From = xenotypeDef; specialConditionContentListing.InvalidateGroup(); }, xenotypeDef.Icon, Color.white));
+                        options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () => customReplacement.From = xenotypeDef, xenotypeDef.Icon, Color.white));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
                     SoundUtils.PlayClick();
@@ -224,7 +221,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     var options = new List<FloatMenuOption>();
                     foreach (var customXenotype in GetCustomXenotypes())
                     {
-                        options.Add(new FloatMenuOption(customXenotype.name, () => { customReplacement.ToCustom = customXenotype; specialConditionContentListing.InvalidateGroup(); }, customXenotype.IconDef.Icon, Color.white));
+                        options.Add(new FloatMenuOption(customXenotype.name, () => customReplacement.ToCustom = customXenotype, customXenotype.IconDef.Icon, Color.white));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
                     SoundUtils.PlayClick();
@@ -239,7 +236,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 {
                     CustomXenotypeReplacements.Remove(customReplacement);
                     SoundUtils.PlayRemove();
-                    specialConditionContentListing.InvalidateGroup();
                 }
             }
         }

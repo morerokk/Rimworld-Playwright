@@ -155,7 +155,6 @@ namespace Rokk.Playwright.Components.Origins
                     options.Add(new FloatMenuOption(scenarioDef.LabelCap, () =>
                     {
                         ImportFromScenario(scenarioDef);
-                        originContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -171,7 +170,6 @@ namespace Rokk.Playwright.Components.Origins
                     options.Add(new FloatMenuOption(playerFaction.LabelCap, () =>
                     {
                         Faction = playerFaction;
-                        originContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -187,7 +185,6 @@ namespace Rokk.Playwright.Components.Origins
                     options.Add(new FloatMenuOption(arriveMethod.Translate(), () =>
                     {
                         ArriveMethod = arriveMethod;
-                        originContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -206,7 +203,6 @@ namespace Rokk.Playwright.Components.Origins
                         options.Add(new FloatMenuOption(configPageType.Translate(), () =>
                         {
                             ConfigPage = configPageType;
-                            originContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -323,7 +319,6 @@ namespace Rokk.Playwright.Components.Origins
                         options.Add(new FloatMenuOption(xenotypeDef.LabelCap, () =>
                         {
                             xenotypeCount.xenotype = xenotypeDef;
-                            originContentListing.InvalidateGroup();
                         }, xenotypeDef.Icon, Color.white));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -334,7 +329,6 @@ namespace Rokk.Playwright.Components.Origins
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, TextureUtils.DeleteButtonTex, 0f, 0.4f))
                 {
                     PawnXenotypeCounts.Remove(xenotypeCount);
-                    originContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 
@@ -380,7 +374,6 @@ namespace Rokk.Playwright.Components.Origins
                         options.Add(new FloatMenuOption(pawnKindDef.LabelCap, () =>
                         {
                             pawnKindCount.kindDef = pawnKindDef;
-                            originContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -391,7 +384,6 @@ namespace Rokk.Playwright.Components.Origins
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, TextureUtils.DeleteButtonTex, 0f, 0.4f))
                 {
                     PawnKindCounts.Remove(pawnKindCount);
-                    originContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 
@@ -436,7 +428,6 @@ namespace Rokk.Playwright.Components.Origins
                         new FloatMenuOption("None".Translate(), () =>
                         {
                             mutantCount.mutant = null;
-                            originContentListing.Invalidate();
                         })
                     };
 
@@ -445,7 +436,6 @@ namespace Rokk.Playwright.Components.Origins
                         options.Add(new FloatMenuOption(mutantDef.LabelCap, () =>
                         {
                             mutantCount.mutant = mutantDef;
-                            originContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -456,7 +446,6 @@ namespace Rokk.Playwright.Components.Origins
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, TextureUtils.DeleteButtonTex, 0f, 0.4f))
                 {
                     PawnMutantCounts.Remove(mutantCount);
-                    originContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 
@@ -569,7 +558,6 @@ namespace Rokk.Playwright.Components.Origins
                 {
                     items.Remove(item);
                     SoundUtils.PlayRemove();
-                    originContentListing.InvalidateGroup();
                 }
             }
         }

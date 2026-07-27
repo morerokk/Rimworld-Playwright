@@ -32,7 +32,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     options.Add(new FloatMenuOption(gameConditionDef.LabelCap, () =>
                     {
                         PermanentGameConditions.Add(gameConditionDef);
-                        specialConditionContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -59,7 +58,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     PermanentGameConditions.Remove(gameConditionDef);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
             }

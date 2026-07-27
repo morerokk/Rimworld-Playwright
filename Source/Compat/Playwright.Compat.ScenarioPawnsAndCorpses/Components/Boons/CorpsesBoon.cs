@@ -30,7 +30,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.Boons
             if (boonContentListing.ButtonText("Playwright.Components.Boons.Compat_ScenarioPawnsAndCorpses_Corpses.Add".Translate()))
             {
                 Corpses.Add(new CorpseEntry());
-                boonContentListing.InvalidateGroup();
                 SoundUtils.PlayAdd();
             }
 
@@ -91,7 +90,6 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.Boons
                 {
                     Corpses.Remove(corpse);
                     SoundUtils.PlayRemove();
-                    boonContentListing.InvalidateGroup();
                 }
             }
         }

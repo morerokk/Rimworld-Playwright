@@ -25,7 +25,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
             {
                 ScheduledIncidents.Add(new ScheduledIncidentEntry());
                 SoundUtils.PlayAdd();
-                specialConditionContentListing.InvalidateGroup();
             }
 
             DoScheduledIncidentsContents(specialConditionContentListing);
@@ -57,7 +56,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                         options.Add(new FloatMenuOption(incidentDef.LabelCap, () =>
                         {
                             scheduledIncidentEntry.Incident = incidentDef;
-                            specialConditionContentListing.InvalidateGroup();
                         }));
                     }
                     PlaywrightUtils.OpenFloatMenu(options);
@@ -91,7 +89,6 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
                 {
                     ScheduledIncidents.Remove(scheduledIncidentEntry);
-                    specialConditionContentListing.InvalidateGroup();
                     SoundUtils.PlayRemove();
                 }
 

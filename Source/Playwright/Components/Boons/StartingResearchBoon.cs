@@ -72,7 +72,6 @@ namespace Rokk.Playwright.Components.Boons
                     options.Add(new FloatMenuOption(researchProjectDef.LabelCap, () =>
                     {
                         ResearchProjects.Add(researchProjectDef);
-                        boonContentListing.InvalidateGroup();
                     }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
@@ -106,7 +105,6 @@ namespace Rokk.Playwright.Components.Boons
                 {
                     ResearchProjects.Remove(researchProject);
                     SoundUtils.PlayRemove();
-                    boonContentListing.InvalidateGroup();
                 }
             }
         }

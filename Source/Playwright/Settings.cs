@@ -25,6 +25,8 @@ namespace Rokk.Playwright
             Scribe_Values.Look(ref SearchableSelectorMenuCutoff, nameof(SearchableSelectorMenuCutoff), 20);
             Scribe_Values.Look(ref HideReplacedFactions, nameof(HideReplacedFactions), true);
             Scribe_Values.Look(ref HideDryadsInAnimals, nameof(HideDryadsInAnimals), true);
+
+            SearchableSelectorMenuCutoffBuffer = SearchableSelectorMenuCutoff.ToString();
         }
 
         public void ResetToDefaults()

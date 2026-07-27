@@ -1,10 +1,8 @@
 ﻿using RimWorld;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using Verse;
 
@@ -119,7 +117,7 @@ namespace Rokk.Playwright.Components.WinConditions
                 {
                     continue;
                 }
-                
+
                 if (item.Faction != null)
                 {
                     scenarioParts.Add(ScenPartUtils.MakeWinConditionSellItemsToFactionPart(item.Thing, item.Faction, item.Count));

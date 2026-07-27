@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using UnityEngine;
 using Verse;
 
@@ -30,8 +29,7 @@ namespace Rokk.Playwright.Components.Origins
         private string PawnChoiceCountBuffer = "8";
 
         public ConfigPageType ConfigPage = ConfigPageType.Default;
-        public string ConfigPageLabel => GetConfigPageTypeLabel(ConfigPage);
-        
+
         // Default config page
         public int PawnCount = 3;
         private string PawnCountBuffer = "3";
@@ -98,7 +96,7 @@ namespace Rokk.Playwright.Components.Origins
         private IEnumerable<ThingDef> PossibleThingDefs()
         {
             return DefDatabase<ThingDef>.AllDefs
-                .Where(thingDef => 
+                .Where(thingDef =>
                     (thingDef.category == ThingCategory.Item && thingDef.scatterableOnMapGen && !thingDef.destroyOnDrop)
                     || (thingDef.category == ThingCategory.Building && thingDef.Minifiable)
                     || thingDef.defName == "ShipChunk") // Specifically ship chunks are added by the default scenarios but can't be selected normally
@@ -135,11 +133,6 @@ namespace Rokk.Playwright.Components.Origins
                 return "None".Translate();
             }
             return mutantDef.LabelCap;
-        }
-
-        private string GetConfigPageTypeLabel(ConfigPageType configPageType)
-        {
-            return ("Playwright.Components.Origins.Custom.ConfigPageType." + configPageType.ToString()).Translate();
         }
 
         public override void DoSettingsContents(Listing_AutoFitVertical originContentListing)
@@ -205,12 +198,12 @@ namespace Rokk.Playwright.Components.Origins
             var configPages = GetAllowedConfigPages();
             if (configPages.Count > 1)
             {
-                if (originContentListing.ButtonTextLabeled("Playwright.Components.Origins.Custom.ConfigPage".Translate(), ConfigPageLabel))
+                if (originContentListing.ButtonTextLabeled("Playwright.Components.Origins.Custom.ConfigPage".Translate(), ConfigPage.Translate()))
                 {
                     var options = new List<FloatMenuOption>();
                     foreach (ConfigPageType configPageType in configPages)
                     {
-                        options.Add(new FloatMenuOption(GetConfigPageTypeLabel(configPageType), () =>
+                        options.Add(new FloatMenuOption(configPageType.Translate(), () =>
                         {
                             ConfigPage = configPageType;
                             originContentListing.InvalidateGroup();

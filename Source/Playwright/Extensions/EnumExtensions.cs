@@ -1,11 +1,7 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.Extensions
@@ -49,6 +45,11 @@ namespace Rokk.Playwright.Extensions
         public static string Translate(this PlaywrightWindow.Tabs tab)
         {
             return ("Playwright.Tabs." + tab.ToString()).Translate();
+        }
+
+        public static string Translate(this CustomOrigin.ConfigPageType configPageType)
+        {
+            return ("Playwright.Components.Origins.Custom.ConfigPageType." + configPageType.ToString()).Translate();
         }
     }
 }

@@ -1,11 +1,9 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Rokk.Playwright.UI;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using Verse;
 
 namespace Rokk.Playwright.ScenParts
@@ -23,7 +21,7 @@ namespace Rokk.Playwright.ScenParts
 
             Widgets.CheckboxLabeled(helper.NextRect(), "Playwright.ScenParts.WinCondition_Conquest.AllowAllies".Translate(), ref AllowAllies);
 
-            if(Widgets.ButtonText(helper.NextRect(), "?"))
+            if (Widgets.ButtonText(helper.NextRect(), "?"))
             {
                 DoHelpButton();
             }

@@ -1,11 +1,8 @@
 ﻿using RimWorld;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.ScenParts
@@ -31,7 +28,7 @@ namespace Rokk.Playwright.ScenParts
         {
             var scenPartRect = listing.GetScenPartRect(this, RowHeight * 9);
             var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 9);
-            
+
             helper.Skip(1);
 
             // Faction selector

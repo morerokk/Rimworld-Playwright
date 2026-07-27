@@ -5,7 +5,6 @@ using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Factions;
 using Rokk.Playwright.Components.SpecialConditions;
 using Rokk.Playwright.Components.WinConditions;
-using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;

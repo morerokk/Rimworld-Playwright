@@ -44,7 +44,7 @@ This affects their starting goodwill and their current goodwill, forever. They c
 Ally: 75 or higher
 Neutral: Between -74 and 74 (inclusive)
 Hostile: -75 or lower</Playwright.ScenParts.FactionForcedGoodwill.Help>
- <Playwright.ScenParts.FactionForcedGoodwill.Summary>Goodwill of faction {0} starts at {1}.</Playwright.ScenParts.FactionForcedGoodwill.Summary>
+ <Playwright.ScenParts.FactionForcedGoodwill.Summary>Goodwill of faction {0} is permanently locked to {1}.</Playwright.ScenParts.FactionForcedGoodwill.Summary>
  
  <Playwright.ScenParts.FactionStartingGoodwill>Set faction starting goodwill</Playwright.ScenParts.FactionStartingGoodwill>
  <Playwright.ScenParts.FactionStartingGoodwill.Help>Start with a specified amount of goodwill with a faction.
@@ -133,7 +133,7 @@ Example: replace all Sanguophages with your own custom version of Sanguophages. 
 
 You may run into harmless one-time errors when trying to replace a xenotype with a non-violent one, because of various rules like faction leaders needing to be capable of violence. Those pawns may end up still being their original xenotype.
 
-To prevent major issues when deleting the xenotype later, this part saves a copy of the selected custom xenotype. If you change the xenotype afterwards, this part will not automatically update. Re-select the custom "to" xenotype to update it. Use scenario amender if you want to do this in an existing savegame.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Help>
+To prevent major issues when deleting the xenotype later, this part saves a copy of the selected custom xenotype. If you change and save the custom xenotype afterwards, this part will not automatically update. Re-select the custom "to" xenotype to update it. Use scenario amender if you want to do this in an existing savegame.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Help>
  <Playwright.ScenParts.ReplaceXenotypeWithCustom.Summary>{0} have a {1} chance for {2} xenotype to be replaced with custom xenotype {3}.</Playwright.ScenParts.ReplaceXenotypeWithCustom.Summary>
 
  <Playwright.ScenParts.NoColonistRerolls>No colonist rerolls</Playwright.ScenParts.NoColonistRerolls>

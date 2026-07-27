@@ -1,10 +1,8 @@
 ﻿using RimWorld;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using Verse;
 
@@ -99,7 +97,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
 
                 // Summary, is necessary IMO because the UI gets a bit crowded and the scenario summary is not very helpful towards the user
                 // (It doesn't say the interval or whether it repeats)
-                
+
                 if (scheduledIncidentEntry.Incident != null)
                 {
                     Rect summaryRect = specialConditionContentListing.GetRect(28f);

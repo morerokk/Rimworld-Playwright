@@ -2,8 +2,6 @@
 using Rokk.Playwright.Composer;
 using Rokk.Playwright.Utilities;
 using System;
-using System.IO;
-using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.UI

@@ -1,10 +1,4 @@
-﻿using RimWorld;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Rokk.Playwright.Components.WinConditions
+﻿namespace Rokk.Playwright.Components.WinConditions
 {
     // Placeholder since the default state is for this part to be present.
     // This represents building a ship or finding the Journey Offer.

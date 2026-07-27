@@ -2,10 +2,6 @@
 using Rokk.Playwright.Compat.MortsCorporationFaction.Components.Boons;
 using Rokk.Playwright.Compat.MortsCorporationFaction.Components.Origins;
 using Rokk.Playwright.Compat.MortsCorporationFaction.Components.WinConditions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Verse;
 
 namespace Rokk.Playwright.Compat.MortsCorporationFaction

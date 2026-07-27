@@ -2,10 +2,8 @@
 using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using Verse;
 
@@ -70,7 +68,7 @@ namespace Rokk.Playwright.Components.Boons
                     };
                     foreach (var animalDef in PossibleAnimals())
                     {
-                        options.Add(new FloatMenuOption(animalDef.LabelCap, () => animal.Animal = animalDef));
+                        options.Add(new FloatMenuOption(animalDef.LabelCap, () => animal.Animal = animalDef, animalDef.race.uiIcon, animalDef.race.uiIconColor));
                     }
                     SoundUtils.PlayClick();
                     PlaywrightUtils.OpenFloatMenu(options);

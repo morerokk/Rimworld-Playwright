@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 using Verse;
 using Verse.Sound;
 
@@ -16,7 +12,7 @@ namespace Rokk.Playwright.UI
         public Rect ScenPartRect { get; private set; }
         public float RowHeight { get; private set; }
         public int MaxRows { get; private set; }
-        
+
         public int NextRow { get; private set; } = 0;
 
         public ScenPartDrawHelper(Rect scenPartRect, float rowHeight, int maxRows)

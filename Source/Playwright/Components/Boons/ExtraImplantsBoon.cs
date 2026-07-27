@@ -3,13 +3,10 @@ using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace Rokk.Playwright.Components.Boons
 {
@@ -93,7 +90,17 @@ namespace Rokk.Playwright.Components.Boons
                     var options = new List<FloatMenuOption>();
                     foreach (HediffDef hediffDef in PossibleHediffs())
                     {
-                        options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.Hediff = hediffDef));
+                        // Add icon based on whatever is removed if uninstalled, should basically always be accurate.
+                        // In practice, this is surprisingly unhelpful as most bionics have a generic box icon.
+                        // Still helpful I guess, probably better with dedicated mods that change icons.
+                        if (hediffDef.spawnThingOnRemoved != null)
+                        {
+                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.Hediff = hediffDef, hediffDef.spawnThingOnRemoved.uiIcon, hediffDef.spawnThingOnRemoved.uiIconColor));
+                        }
+                        else
+                        {
+                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.Hediff = hediffDef));
+                        }
                     }
                     SoundUtils.PlayClick();
                     PlaywrightUtils.OpenFloatMenu(options);

@@ -1,8 +1,5 @@
 ﻿using Rokk.Playwright.Composer;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Rokk.Playwright.Exceptions
 {
@@ -15,7 +12,7 @@ namespace Rokk.Playwright.Exceptions
 
         public PlaywrightBuilderException(string message) : base(message)
         {
-            
+
         }
 
         public PlaywrightBuilderException(string message, Exception innerException) : base(message, innerException)

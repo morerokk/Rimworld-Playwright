@@ -1,9 +1,5 @@
 ﻿using RimWorld;
 using Rokk.Playwright.Components.Origins;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Rokk.Playwright.Compat.BSSapientAnimals.Components.Origins
 {

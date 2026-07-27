@@ -4,7 +4,6 @@ using Rokk.Playwright.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 using Verse;
 
@@ -50,7 +49,7 @@ namespace Rokk.Playwright.ScenParts
             Goodwill = Mathf.FloorToInt(Widgets.HorizontalSlider(helper.NextRect(), Goodwill, MinGoodwill, MaxGoodwill, true, "Playwright.ScenParts.FactionGoodwill.Goodwill".Translate(), null, null, 1f));
             Widgets.Label(helper.NextRect(), Goodwill.ToString());
 
-            if(Widgets.ButtonText(helper.NextRect(), "?"))
+            if (Widgets.ButtonText(helper.NextRect(), "?"))
             {
                 DoHelpButton();
             }

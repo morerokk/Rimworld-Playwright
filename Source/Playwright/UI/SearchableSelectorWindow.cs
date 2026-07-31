@@ -79,10 +79,7 @@ namespace Rokk.Playwright.UI
                 Texture2D iconTex = (Texture2D)iconTexInfo.GetValue(option);
                 if (iconTex != null)
                 {
-                    var oldColor = GUI.color;
-                    GUI.color = new Color(option.iconColor.r, option.iconColor.g, option.iconColor.b, option.iconColor.a * GUI.color.a);
-                    Widgets.DrawTextureFitted(iconRect, iconTex, 1f);
-                    GUI.color = oldColor;
+                    PlaywrightDrawHelper.DrawTextureWithColorFitted(iconRect, iconTex, option.iconColor, 1f);
                 }
                 // Draw label
                 Rect centeredLabelRect = PlaywrightDrawHelper.GetVerticallyCenteredLabelRect(textRect, option.Label);

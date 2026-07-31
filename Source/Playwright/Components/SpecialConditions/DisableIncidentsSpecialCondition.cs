@@ -44,29 +44,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 SoundUtils.PlayClick();
             }
 
-            DoIncidentsContents(specialConditionContentListing);
-        }
-
-        private void DoIncidentsContents(Listing_AutoFitVertical specialConditionContentListing)
-        {
-            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
-
-            foreach (IncidentDef incidentDef in DisabledIncidents.ToList())
-            {
-                Rect rowRect = specialConditionContentListing.GetRect(25f);
-                Rect incidentLabelRect = new Rect(rowRect);
-                incidentLabelRect.width *= 0.9f;
-                Widgets.Label(incidentLabelRect, incidentDef.LabelCap);
-
-                Rect deleteButtonRect = new Rect(rowRect);
-                deleteButtonRect.width *= 0.1f;
-                deleteButtonRect.x += incidentLabelRect.width;
-                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
-                {
-                    DisabledIncidents.Remove(incidentDef);
-                    SoundUtils.PlayRemove();
-                }
-            }
+            PlaywrightDrawHelper.DrawComponentSimpleItems(specialConditionContentListing, DisabledIncidents, incidentDef => incidentDef.LabelCap, incidentDef => DisabledIncidents.Remove(incidentDef));
         }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

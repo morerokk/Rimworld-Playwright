@@ -1,4 +1,8 @@
-﻿using UnityEngine;
+﻿using Rokk.Playwright.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.UI
@@ -79,6 +83,96 @@ namespace Rokk.Playwright.UI
             result.y += verticalMargin;
             result.height -= verticalMargin;
             return result;
+        }
+
+        public static void DrawTextureWithColorFitted(Rect inRect, Texture2D texture, Color color, float scale = 1f)
+        {
+            Color oldColor = GUI.color;
+            GUI.color = new Color(color.r, color.g, color.b, color.a * oldColor.a);
+
+            Widgets.DrawTextureFitted(inRect, texture, scale);
+
+            GUI.color = oldColor;
+        }
+
+        /// <summary>
+        /// Draws a list of simple removable def items for a Playwright component's settings.
+        /// </summary>
+        /// <remarks>
+        /// For example, this can be used to draw a list of selected disabled game incidents, or a list of vehicles to start with.
+        /// </remarks>
+        public static void DrawComponentSimpleItems<T>(Listing_AutoFitVertical listing, IEnumerable<T> items, Func<T, string> labelGetter, Action<T> onDeleteClicked, bool indent = false)
+        {
+            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
+
+            float oldWidth = listing.ColumnWidth;
+            if (indent)
+            {
+                listing.ColumnWidth *= 0.9f;
+            }
+
+            foreach (var item in items.ToList())
+            {
+                Rect deleteButtonRect = listing.GetRect(0f);
+                deleteButtonRect.height = 25f;
+
+                Rect rowRect = listing.GetRect(25f);
+                Widgets.Label(rowRect, labelGetter(item));
+                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
+                {
+                    onDeleteClicked(item);
+                    SoundUtils.PlayRemove();
+                }
+            }
+            listing.ColumnWidth = oldWidth;
+        }
+
+        /// <summary>
+        /// Draws a list of simple removable def items for a Playwright component's settings.
+        /// </summary>
+        /// <remarks>
+        /// For example, this can be used to draw a list of selected disabled game incidents, or a list of vehicles to start with.
+        /// </remarks>
+        public static void DrawComponentSimpleItems<T>(Listing_AutoFitVertical listing, IEnumerable<T> items, Func<T, string> labelGetter, Func<T, Texture2D> iconTexGetter, Func<T, Color> iconColorGetter, Action<T> onDeleteClicked, bool indent = false)
+        {
+            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
+
+            float oldWidth = listing.ColumnWidth;
+            if (indent)
+            {
+                listing.ColumnWidth *= 0.9f;
+            }
+
+            foreach (var item in items.ToList())
+            {
+                Rect deleteButtonRect = listing.GetRect(0f);
+                deleteButtonRect.height = 25f;
+
+                Rect rowRect = listing.GetRect(25f);
+
+                // Icon
+                Rect iconRect = new Rect(rowRect);
+                iconRect.width *= 0.1f;
+                Texture2D icon = iconTexGetter(item);
+                if (icon != null)
+                {
+                    PlaywrightDrawHelper.DrawTextureWithColorFitted(iconRect, icon, iconColorGetter(item), 1f);
+                }
+
+                // Label
+                Rect labelRect = new Rect(rowRect);
+                labelRect.width *= 0.9f;
+                labelRect.x += iconRect.width;
+                Widgets.Label(labelRect, labelGetter(item));
+
+                // Delete
+                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
+                {
+                    onDeleteClicked(item);
+                    SoundUtils.PlayRemove();
+                }
+            }
+            listing.ColumnWidth = oldWidth;
         }
     }
 }

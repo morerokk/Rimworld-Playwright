@@ -33,6 +33,24 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
             return vehicleDef.LabelCap;
         }
 
+        private Texture2D GetVehicleIcon(VehicleDef vehicleDef)
+        {
+            if (vehicleDef == null)
+            {
+                return null;
+            }
+            return vehicleDef.uiIcon;
+        }
+
+        private Color GetVehicleIconColor(VehicleDef vehicleDef)
+        {
+            if (vehicleDef == null)
+            {
+                return Color.white;
+            }
+            return vehicleDef.uiIconColor;
+        }
+
         protected override void DoSettingsContents(Listing_AutoFitVertical boonContentListing, OriginComponent origin)
         {
             if (boonContentListing.ButtonText("Playwright.Components.Boons.Compat_VehicleFramework_Vehicles.Add".Translate()))
@@ -42,7 +60,7 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                     new FloatMenuOption("VF_RandomVehicle".Translate(), () =>
                     {
                         Vehicles.Add(null);
-                                            })
+                    })
                 };
 
                 foreach (VehicleDef vehicleDef in GetAllowedVehicles())
@@ -50,35 +68,13 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                     options.Add(new FloatMenuOption(vehicleDef.LabelCap, () =>
                     {
                         Vehicles.Add(vehicleDef);
-                    }));
+                    }, vehicleDef.uiIcon, vehicleDef.uiIconColor));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
                 SoundUtils.PlayClick();
             }
 
-            DoVehiclesContents(boonContentListing);
-        }
-
-        private void DoVehiclesContents(Listing_AutoFitVertical boonContentListing)
-        {
-            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
-
-            foreach (VehicleDef vehicleDef in Vehicles.ToList())
-            {
-                Rect rowRect = boonContentListing.GetRect(25f);
-                Rect vehicleLabelRect = new Rect(rowRect);
-                vehicleLabelRect.width *= 0.9f;
-                Widgets.Label(vehicleLabelRect, GetVehicleLabel(vehicleDef));
-
-                Rect deleteButtonRect = new Rect(rowRect);
-                deleteButtonRect.width *= 0.1f;
-                deleteButtonRect.x += vehicleLabelRect.width;
-                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
-                {
-                    Vehicles.Remove(vehicleDef);
-                    SoundUtils.PlayRemove();
-                }
-            }
+            PlaywrightDrawHelper.DrawComponentSimpleItems(boonContentListing, Vehicles, vehicleDef => GetVehicleLabel(vehicleDef), vehicleDef => GetVehicleIcon(vehicleDef), vehicleDef => GetVehicleIconColor(vehicleDef), vehicleDef => Vehicles.Remove(vehicleDef));
         }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

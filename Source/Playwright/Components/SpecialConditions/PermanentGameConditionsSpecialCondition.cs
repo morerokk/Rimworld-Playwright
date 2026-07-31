@@ -38,29 +38,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 SoundUtils.PlayClick();
             }
 
-            DoGameConditionsContents(specialConditionContentListing);
-        }
-
-        private void DoGameConditionsContents(Listing_AutoFitVertical specialConditionContentListing)
-        {
-            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
-
-            foreach (var gameConditionDef in PermanentGameConditions.ToList())
-            {
-                Rect rowRect = specialConditionContentListing.GetRect(25f);
-                Rect incidentLabelRect = new Rect(rowRect);
-                incidentLabelRect.width *= 0.9f;
-                Widgets.Label(incidentLabelRect, gameConditionDef.LabelCap);
-
-                Rect deleteButtonRect = new Rect(rowRect);
-                deleteButtonRect.width *= 0.1f;
-                deleteButtonRect.x += incidentLabelRect.width;
-                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
-                {
-                    PermanentGameConditions.Remove(gameConditionDef);
-                    SoundUtils.PlayRemove();
-                }
-            }
+            PlaywrightDrawHelper.DrawComponentSimpleItems(specialConditionContentListing, PermanentGameConditions, def => def.LabelCap, def => PermanentGameConditions.Remove(def));
         }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

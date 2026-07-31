@@ -11,13 +11,14 @@ namespace Rokk.Playwright.UI
 {
     /// <summary>
     /// Helper class used for scrollable listings. Intended for use with scrollviews.
-    /// Makes an absurdly big Rect when Begin() is called.
-    /// When End() is called, saves the currently used height to reuse next time instead, letting the rect fit to its contents.
     /// </summary>
     /// <remarks>
     /// You can use this the same way as a Listing_Standard.
     /// Call <see cref="GetScrollViewInnerRect(Rect)"/> to get an inner rect to use for your scrollview.
     /// </remarks>
+    /// Makes an absurdly big Rect when Begin() is called.
+    /// When End() is called, saves the currently used height to reuse next time instead, letting the rect fit to its contents.
+    /// Height is re-measured every Layout event.
     public class Listing_AutoFitVertical : Listing_Standard
     {
         public const float DefaultHeight = 99999f;

@@ -78,35 +78,7 @@ namespace Rokk.Playwright.Components.Boons
                 SoundUtils.PlayClick();
             }
 
-            DoResearchProjects(boonContentListing, origin);
-        }
-
-        private void DoResearchProjects(Listing_AutoFitVertical boonContentListing, OriginComponent origin)
-        {
-            Texture2D deleteTex = TextureUtils.DeleteButtonTex;
-
-            foreach (var researchProject in ResearchProjects.ToList())
-            {
-                Rect rect = boonContentListing.GetRect(35f);
-                float colWidth = rect.width * 0.9f;
-
-                // Research project
-                Rect researchProjectRect = new Rect(rect);
-                researchProjectRect.width = colWidth;
-                Widgets.Label(researchProjectRect, researchProject.LabelCap);
-
-                // Delete button
-                Rect deleteButtonRect = new Rect(rect)
-                {
-                    width = rect.width * 0.1f,
-                    x = rect.x + colWidth
-                };
-                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
-                {
-                    ResearchProjects.Remove(researchProject);
-                    SoundUtils.PlayRemove();
-                }
-            }
+            PlaywrightDrawHelper.DrawComponentSimpleItems(boonContentListing, ResearchProjects, researchProjectDef => researchProjectDef.LabelCap, researchProjectDef => ResearchProjects.Remove(researchProjectDef));
         }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

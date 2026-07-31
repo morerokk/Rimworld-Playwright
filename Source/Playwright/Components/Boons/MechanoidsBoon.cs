@@ -1,11 +1,13 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.Exceptions;
+using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-
+using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.Components.Boons
@@ -14,6 +16,41 @@ namespace Rokk.Playwright.Components.Boons
     {
         public override string Id => "Boons.Mechanoids";
         public override bool IsAvailable => ModsConfig.BiotechActive;
+
+        public List<PawnKindDef> MechKinds = new List<PawnKindDef>()
+        {
+            DefOfs.PawnKindDefOf.Mech_Lifter,
+            DefOfs.PawnKindDefOf.Mech_Constructoid
+        };
+        public bool StartWithResearch = true;
+
+        private IEnumerable<PawnKindDef> GetAllowedMechs()
+        {
+            return DefDatabase<PawnKindDef>.AllDefs
+                .Where(def => def.RaceProps.IsMechanoid)
+                .Where(def => def.race.GetCompProperties<CompProperties_OverseerSubject>() != null);
+        }
+
+        protected override void DoSettingsContents(Listing_AutoFitVertical boonContentListing, OriginComponent origin)
+        {
+            boonContentListing.CheckboxLabeled("Playwright.Components.Boons.Mechanoids.StartWithResearch".Translate(), ref StartWithResearch, "Playwright.Components.Boons.Mechanoids.StartWithResearch.Help".Translate());
+
+            if (boonContentListing.ButtonText("Playwright.Components.Boons.Mechanoids.Add".Translate()))
+            {
+                var options = new List<FloatMenuOption>();
+                foreach (var mechKindDef in GetAllowedMechs())
+                {
+                    options.Add(new FloatMenuOption(mechKindDef.LabelCap, () =>
+                    {
+                        MechKinds.Add(mechKindDef);
+                    }, mechKindDef.race.uiIcon, mechKindDef.race.uiIconColor));
+                }
+                PlaywrightUtils.OpenFloatMenu(options);
+                SoundUtils.PlayClick();
+            }
+
+            PlaywrightDrawHelper.DrawComponentSimpleItems(boonContentListing, MechKinds, kindDef => kindDef.LabelCap, kindDef => kindDef.race.uiIcon, kindDef => kindDef.race.uiIconColor, kindDef => MechKinds.Remove(kindDef));
+        }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
@@ -45,14 +82,13 @@ namespace Rokk.Playwright.Components.Boons
                 throw new PlaywrightBuilderException("Playwright.Components.Boons.Mechanoids.ErrorUnsupportedConfigPage".Translate());
             }
 
-            // If a mechanitor pawnkind is already called for, add another.
-            // If none are called for yet, add one.
+            // Add mechanitor pawnkind if it doesn't exist yet.
             var mechanitorPawnKindCount = kindsConfigurePart.kindCounts
                 .FirstOrDefault(kind => kind.kindDef == DefOfs.PawnKindDefOf.Mechanitor); // The Mechanitor scenario uses Mechanitor, NOT the Mechanitor_Basic that's been built into the default defofs
-            if (mechanitorPawnKindCount != null)
+            if (mechanitorPawnKindCount != null && mechanitorPawnKindCount.count == 0)
             {
-                mechanitorPawnKindCount.count += 1;
-                mechanitorPawnKindCount.countBuffer = mechanitorPawnKindCount.count.ToString();
+                mechanitorPawnKindCount.count = 1;
+                mechanitorPawnKindCount.countBuffer = "1";
             }
             else
             {
@@ -69,55 +105,67 @@ namespace Rokk.Playwright.Components.Boons
             // Not an error if none such exist, the player will just start with an extra colonist (big whoop).
             var colonistPawnKindCount = kindsConfigurePart.kindCounts
                 .FirstOrDefault(kind => kind.kindDef == PawnKindDefOf.Colonist);
-            if (colonistPawnKindCount != null)
+            if (colonistPawnKindCount != null && colonistPawnKindCount.count > 0)
             {
                 colonistPawnKindCount.count -= 1;
                 colonistPawnKindCount.countBuffer = colonistPawnKindCount.count.ToString();
             }
 
-            // Add Lifter and Constructoid
-            scenarioParts.Add(ScenPartUtils.MakeStartingMechPart(DefOfs.PawnKindDefOf.Mech_Lifter, 1));
-            scenarioParts.Add(ScenPartUtils.MakeStartingMechPart(DefOfs.PawnKindDefOf.Mech_Constructoid, 1));
+            // Add Mechs
+            foreach (var mechKind in MechKinds)
+            {
+                scenarioParts.Add(ScenPartUtils.MakeStartingMechPart(mechKind, 1f));
+            }
 
             // Add starting research for microelectronics, batteries and basic mechtech if the scenario doesn't explicitly have it already.
-            var existingResearchParts = scenarioParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.StartingResearch)
-                .Cast<ScenPart_StartingResearch>()
-                .ToList();
-            // Thanks private access modifiers
-            bool microelectronicsFound = false;
-            bool batteriesFound = false;
-            bool basicMechtechFound = false;
-            FieldInfo projectInfo = AccessTools.Field(typeof(ScenPart_StartingResearch), "project");
-            foreach (ScenPart_StartingResearch researchPart in existingResearchParts)
+            if (StartWithResearch)
             {
-                ResearchProjectDef researchProject = (ResearchProjectDef)projectInfo.GetValue(researchPart);
-                if (researchProject == ResearchProjectDefOf.MicroelectronicsBasics)
+                var existingResearchParts = scenarioParts
+                    .Where(part => part.def == DefOfs.ScenPartDefOf.StartingResearch)
+                    .Cast<ScenPart_StartingResearch>()
+                    .ToList();
+                // Thanks private access modifiers
+                bool microelectronicsFound = false;
+                bool batteriesFound = false;
+                bool basicMechtechFound = false;
+                FieldInfo projectInfo = AccessTools.Field(typeof(ScenPart_StartingResearch), "project");
+                foreach (ScenPart_StartingResearch researchPart in existingResearchParts)
                 {
-                    microelectronicsFound = true;
+                    ResearchProjectDef researchProject = (ResearchProjectDef)projectInfo.GetValue(researchPart);
+                    if (researchProject == ResearchProjectDefOf.MicroelectronicsBasics)
+                    {
+                        microelectronicsFound = true;
+                    }
+                    if (researchProject == ResearchProjectDefOf.Batteries)
+                    {
+                        batteriesFound = true;
+                    }
+                    if (researchProject == ResearchProjectDefOf.BasicMechtech)
+                    {
+                        basicMechtechFound = true;
+                    }
                 }
-                if (researchProject == ResearchProjectDefOf.Batteries)
-                {
-                    batteriesFound = true;
-                }
-                if (researchProject == ResearchProjectDefOf.BasicMechtech)
-                {
-                    basicMechtechFound = true;
-                }
-            }
 
-            if (!microelectronicsFound)
-            {
-                scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.MicroelectronicsBasics));
+                if (!microelectronicsFound)
+                {
+                    scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.MicroelectronicsBasics));
+                }
+                if (!batteriesFound)
+                {
+                    scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.Batteries));
+                }
+                if (!basicMechtechFound)
+                {
+                    scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.BasicMechtech));
+                }
             }
-            if (!batteriesFound)
-            {
-                scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.Batteries));
-            }
-            if (!basicMechtechFound)
-            {
-                scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.BasicMechtech));
-            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref MechKinds, nameof(MechKinds), LookMode.Def);
+            Scribe_Values.Look(ref StartWithResearch, nameof(StartWithResearch), true);
         }
     }
 }

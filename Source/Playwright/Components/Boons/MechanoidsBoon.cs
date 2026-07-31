@@ -85,10 +85,13 @@ namespace Rokk.Playwright.Components.Boons
             // Add mechanitor pawnkind if it doesn't exist yet.
             var mechanitorPawnKindCount = kindsConfigurePart.kindCounts
                 .FirstOrDefault(kind => kind.kindDef == DefOfs.PawnKindDefOf.Mechanitor); // The Mechanitor scenario uses Mechanitor, NOT the Mechanitor_Basic that's been built into the default defofs
-            if (mechanitorPawnKindCount != null && mechanitorPawnKindCount.count == 0)
+            if (mechanitorPawnKindCount != null)
             {
-                mechanitorPawnKindCount.count = 1;
-                mechanitorPawnKindCount.countBuffer = "1";
+                if (mechanitorPawnKindCount.count == 0)
+                {
+                    mechanitorPawnKindCount.count = 1;
+                    mechanitorPawnKindCount.countBuffer = "1";
+                }
             }
             else
             {

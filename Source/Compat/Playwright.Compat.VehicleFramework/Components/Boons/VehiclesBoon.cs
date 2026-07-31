@@ -33,24 +33,6 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
             return vehicleDef.LabelCap;
         }
 
-        private Texture2D GetVehicleIcon(VehicleDef vehicleDef)
-        {
-            if (vehicleDef == null)
-            {
-                return null;
-            }
-            return vehicleDef.uiIcon;
-        }
-
-        private Color GetVehicleIconColor(VehicleDef vehicleDef)
-        {
-            if (vehicleDef == null)
-            {
-                return Color.white;
-            }
-            return vehicleDef.uiIconColor;
-        }
-
         protected override void DoSettingsContents(Listing_AutoFitVertical boonContentListing, OriginComponent origin)
         {
             if (boonContentListing.ButtonText("Playwright.Components.Boons.Compat_VehicleFramework_Vehicles.Add".Translate()))
@@ -68,13 +50,13 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                     options.Add(new FloatMenuOption(vehicleDef.LabelCap, () =>
                     {
                         Vehicles.Add(vehicleDef);
-                    }, vehicleDef.uiIcon, vehicleDef.uiIconColor));
+                    }));
                 }
                 PlaywrightUtils.OpenFloatMenu(options);
                 SoundUtils.PlayClick();
             }
 
-            PlaywrightDrawHelper.DrawComponentSimpleItems(boonContentListing, Vehicles, vehicleDef => GetVehicleLabel(vehicleDef), vehicleDef => GetVehicleIcon(vehicleDef), vehicleDef => GetVehicleIconColor(vehicleDef), vehicleDef => Vehicles.Remove(vehicleDef));
+            PlaywrightDrawHelper.DrawComponentSimpleItems(boonContentListing, Vehicles, vehicleDef => GetVehicleLabel(vehicleDef), vehicleDef => Vehicles.Remove(vehicleDef));
         }
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

@@ -17,7 +17,10 @@ namespace Rokk.Playwright.Compat.MortsCorporationFaction.Components.Origins
 
         public override List<BoonComponent> DefaultBoons => new List<BoonComponent>()
         {
-            new CorporateGoonsBoon(),
+            new CorporateGoonsBoon()
+            {
+                RoyalTitle = DefOfs.RoyalTitleDefOf.MF_FullTimeEmployee
+            },
             new ExtraItemsBoon()
             {
                 Items = new List<ExtraItemsBoon.ExtraItemEntry>()

@@ -195,7 +195,15 @@ When you're happy with your scenario, click "Create Scenario" to save it as a sc
 
  <Playwright.Components.Boons.Novices>Imperial Novices</Playwright.Components.Boons.Novices>
  <Playwright.Components.Boons.Novices.DescriptionShort>Start with a royal title.</Playwright.Components.Boons.Novices.DescriptionShort>
- <Playwright.Components.Boons.Novices.Description>Each starting colonist has a Novice title with the Shattered Empire, and a Level 1 Psylink.</Playwright.Components.Boons.Novices.Description>
+ <Playwright.Components.Boons.Novices.Description>Each starting colonist starts with the chosen royal title.</Playwright.Components.Boons.Novices.Description>
+ <Playwright.Components.Boons.Novices.Faction>Faction</Playwright.Components.Boons.Novices.Faction>
+ <Playwright.Components.Boons.Novices.Faction.SelectFaction>Select faction...</Playwright.Components.Boons.Novices.Faction.SelectFaction>
+ <Playwright.Components.Boons.Novices.Faction.ErrorNoFactions>ERROR: There are no available factions with royal titles! This component cannot be used.</Playwright.Components.Boons.Novices.Faction.ErrorNoFactions>
+ <Playwright.Components.Boons.Novices.RoyalTitle>Royal Title</Playwright.Components.Boons.Novices.RoyalTitle>
+ <Playwright.Components.Boons.Novices.RoyalTitle.SelectTitle>Select title...</Playwright.Components.Boons.Novices.RoyalTitle.SelectTitle>
+ <Playwright.Components.Boons.Novices.ApplyPsylinks>Start with Psylinks</Playwright.Components.Boons.Novices.ApplyPsylinks>
+ <Playwright.Components.Boons.Novices.ApplyPsylinks.Help>If enabled, colonists also start with the proper psylink levels that befit their title. Recommended to be enabled, unless you are choosing a modded faction without Psylinks.</Playwright.Components.Boons.Novices.ApplyPsylinks.Help>
+ <Playwright.Components.Boons.Novices.ErrorNoTitles>Novices boon: the selected faction has no awardable royal titles!</Playwright.Components.Boons.Novices.ErrorNoTitles>
 
  <Playwright.Components.Boons.ExtraItems>Extra Items</Playwright.Components.Boons.ExtraItems>
  <Playwright.Components.Boons.ExtraItems.DescriptionShort>Start with extra items.</Playwright.Components.Boons.ExtraItems.DescriptionShort>

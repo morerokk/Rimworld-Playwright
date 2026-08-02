@@ -89,6 +89,7 @@
     <Compile Include="Components\WinConditions\WinConditionComponent.cs" />
     <Compile Include="Core.cs" />
     <Compile Include="DefOfs\GameConditionDefOf.cs" />
+    <Compile Include="DefOfs\RoyalTitleDefOf.cs" />
     <Compile Include="DefOfs\PawnKindDefOf.cs" />
     <Compile Include="DefOfs\IncidentDefOf.cs" />
     <Compile Include="DefOfs\HediffDefOf.cs" />

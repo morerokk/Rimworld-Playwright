@@ -15,9 +15,11 @@
  <Playwright.Components.Origins.Compat_MF_Corporate.SuggestedIdeo>Corporate</Playwright.Components.Origins.Compat_MF_Corporate.SuggestedIdeo>
 
  <Playwright.Components.Boons.Compat_MF_Corporate_Goons>Corporate Goons</Playwright.Components.Boons.Compat_MF_Corporate_Goons>
- <Playwright.Components.Boons.Compat_MF_Corporate_Goons.DescriptionShort>Start with a Full-Time Employee title.</Playwright.Components.Boons.Compat_MF_Corporate_Goons.DescriptionShort>
- <Playwright.Components.Boons.Compat_MF_Corporate_Goons.Description>Each starting colonist has a Full-Time Employee corporate title with The Corporation.</Playwright.Components.Boons.Compat_MF_Corporate_Goons.Description>
- 
+ <Playwright.Components.Boons.Compat_MF_Corporate_Goons.DescriptionShort>Start with a Corporate title.</Playwright.Components.Boons.Compat_MF_Corporate_Goons.DescriptionShort>
+ <Playwright.Components.Boons.Compat_MF_Corporate_Goons.Description>Each starting colonist has the chosen title with The Corporation.</Playwright.Components.Boons.Compat_MF_Corporate_Goons.Description>
+ <Playwright.Components.Boons.Compat_MF_Corporate_Goons.RoyalTitle>Corporate Title</Playwright.Components.Boons.Compat_MF_Corporate_Goons.RoyalTitle>
+ <Playwright.Components.Boons.Compat_MF_Corporate_Goons.ErrorNoTitles>Corporate Goons boon: no corporate titles found to award!</Playwright.Components.Boons.Compat_MF_Corporate_Goons.ErrorNoTitles>
+
  <Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom>Corporate Boardroom</Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom>
  <Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom.DescriptionShort>Have a certain number of corporate colonists.</Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom.DescriptionShort>
  <Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom.Description>Have a certain number of colonists with the chosen Title with The Corporation. Temporary colonists (from quests or otherwise) are not counted. You win when the amount of permanent colonists with the specified title with The Corporation equals or exceeds the goal.</Playwright.Components.WinConditions.Compat_MF_Corporate_Boardroom.Description>

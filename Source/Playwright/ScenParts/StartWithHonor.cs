@@ -95,7 +95,7 @@ namespace Rokk.Playwright.ScenParts
                         break;
                     }
 
-                    pawn.royalty.SetTitle(faction, titleDef, true, false, false);
+                    pawn.royalty.SetTitle(faction, titleDef, true, false);
 
                     honorToApply -= titleDef.favorCost;
                 }

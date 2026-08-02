@@ -70,13 +70,15 @@ namespace Rokk.Playwright.ScenParts
             BodyPartRecord brainBodyPart = p.health.hediffSet.GetBrain();
             Hediff_Psylink hediff = (Hediff_Psylink)HediffMaker.MakeHediff(this.PsylinkHediff, p, brainBodyPart);
 
-            float level = this.SeverityRange.RandomInRange;
-            hediff.Severity = Mathf.Round(level);
-
-            FieldInfo levelInfo = AccessTools.Field(typeof(Hediff_Psylink), "level");
-            levelInfo.SetValue(hediff, Mathf.RoundToInt(level));
-
+            // If you directly add a psylink hediff of X level, the pawn will only receive 1 psycast for that specific psylink level (so only Neuroquake for instance).
+            // We have to give them a level 1 psylink, and then change the level on it
+            // (This probably explains why shit was private access lol)
+            int level = Mathf.RoundToInt(this.SeverityRange.RandomInRange);
             p.health.AddHediff(hediff, brainBodyPart, null, null);
+            if (level > 1)
+            {
+                hediff.ChangeLevel(level - 1, false);
+            }
         }
 
         public override bool CanCoexistWith(ScenPart other)

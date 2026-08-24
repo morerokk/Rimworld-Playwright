@@ -15,10 +15,41 @@ namespace Rokk.Playwright.Patches
     [HarmonyPatch(typeof(Tradeable), nameof(Tradeable.ResolveTrade))]
     public static class Tradeable_ResolveTradePatches
     {
-        [HarmonyPostfix]
-        static void Postfix(Tradeable __instance)
+        public struct SoldThing
         {
+            public ThingDef Def;
+            public int Count;
+        }
+
+        // Because ResolveTrade removes the sold Things from Tradeable.thingsColony,
+        // we have to store it in a prefix and then read it out again in the postfix when the trade actually happened.
+        [HarmonyPrefix]
+        static void Prefix(Tradeable __instance, out SoldThing __state)
+        {
+            __state = default;
+
             if (__instance.ActionToDo != TradeAction.PlayerSells)
+            {
+                return;
+            }
+
+            // Don't use HasAnyThing here: it calls AnyThing, which is the thing that logs.
+            if (__instance.FirstThingColony == null && __instance.FirstThingTrader == null)
+            {
+                return;
+            }
+
+            __state = new SoldThing
+            {
+                Def = __instance.ThingDef,
+                Count = __instance.CountToTransferToDestination
+            };
+        }
+
+        [HarmonyPostfix]
+        static void Postfix(SoldThing __state)
+        {
+            if (__state.Def == null || __state.Count <= 0)
             {
                 return;
             }
@@ -29,13 +60,9 @@ namespace Rokk.Playwright.Patches
                 return;
             }
 
-            List<WinCondition_SellItems> sellItemsParts = scenario.AllParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItems)
-                .Cast<WinCondition_SellItems>()
-                .ToList();
-            foreach (WinCondition_SellItems sellItemsPart in sellItemsParts)
+            foreach (WinCondition_SellItems part in scenario.AllParts.OfType<WinCondition_SellItems>())
             {
-                sellItemsPart.NotifyThingSoldToTrader(__instance.ThingDef, __instance.CountToTransferToDestination);
+                part.NotifyThingSoldToTrader(__state.Def, __state.Count);
             }
 
             if (TradeSession.trader?.Faction == null)
@@ -43,13 +70,9 @@ namespace Rokk.Playwright.Patches
                 return;
             }
 
-            List<WinCondition_SellItemsToFaction> sellItemsToFactionParts = scenario.AllParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction)
-                .Cast<WinCondition_SellItemsToFaction>()
-                .ToList();
-            foreach (WinCondition_SellItemsToFaction sellItemsToFactionPart in sellItemsToFactionParts)
+            foreach (WinCondition_SellItemsToFaction part in scenario.AllParts.OfType<WinCondition_SellItemsToFaction>())
             {
-                sellItemsToFactionPart.NotifyThingSoldToTrader(__instance.ThingDef, __instance.CountToTransferToDestination, TradeSession.trader.Faction);
+                part.NotifyThingSoldToTrader(__state.Def, __state.Count, TradeSession.trader.Faction);
             }
         }
     }

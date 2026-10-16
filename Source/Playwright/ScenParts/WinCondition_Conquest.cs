@@ -2,6 +2,7 @@
 using RimWorld;
 using RimWorld.Planet;
 using Rokk.Playwright.UI;
+using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -12,15 +13,27 @@ namespace Rokk.Playwright.ScenParts
     public class WinCondition_Conquest : ScenPart_WinCondition
     {
         public bool AllowAllies = true;
+        public bool IgnoreOrbitalSettlements = false;
 
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
-            var scenPartRect = listing.GetScenPartRect(this, RowHeight * 3);
-            var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 3);
+            // The orbital settlements checkbox only does something if there are any space layers (like Odyssey's orbit)
+            bool showOrbitalCheckbox = PlaywrightUtils.AnySpaceLayersExist();
+            int rows = showOrbitalCheckbox ? 4 : 3;
+            var scenPartRect = listing.GetScenPartRect(this, RowHeight * rows);
+            var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, rows);
 
             helper.Skip(1);
 
             Widgets.CheckboxLabeled(helper.NextRect(), "Playwright.ScenParts.WinCondition_Conquest.AllowAllies".Translate(), ref AllowAllies);
+            if (showOrbitalCheckbox)
+            {
+                Widgets.CheckboxLabeled(helper.NextRect(), "Playwright.ScenParts.WinCondition_Conquest.IgnoreOrbitalSettlements".Translate(), ref IgnoreOrbitalSettlements);
+            }
+            else
+            {
+                IgnoreOrbitalSettlements = false;
+            }
 
             if (Widgets.ButtonText(helper.NextRect(), "?"))
             {
@@ -56,6 +69,12 @@ namespace Rokk.Playwright.ScenParts
             if (AllowAllies)
             {
                 settlements = settlements.Where(s => s.Faction.PlayerRelationKind != FactionRelationKind.Ally);
+            }
+
+            if (IgnoreOrbitalSettlements)
+            {
+                // Settlements on space layers, such as the orbital stations from Odyssey
+                settlements = settlements.Where(s => s.Tile.LayerDef?.isSpace != true);
             }
 
             return settlements;
@@ -105,6 +124,7 @@ namespace Rokk.Playwright.ScenParts
         {
             base.ExposeData();
             Scribe_Values.Look(ref AllowAllies, nameof(AllowAllies), true);
+            Scribe_Values.Look(ref IgnoreOrbitalSettlements, nameof(IgnoreOrbitalSettlements), false);
         }
     }
 }

@@ -299,6 +299,8 @@ Consider these long-term goals to strive for during your playthrough.</Playwrigh
  <Playwright.Components.WinConditions.Conquest.Description>Destroy every other faction settlement on the planet. Factions without settlements (such as Mechanoids or Insectoids) are not counted. You win when the only remaining settlements on the map are owned by you.</Playwright.Components.WinConditions.Conquest.Description>
  <Playwright.Components.WinConditions.Conquest.AllowAllies>Can have allies</Playwright.Components.WinConditions.Conquest.AllowAllies>
  <Playwright.Components.WinConditions.Conquest.AllowAllies.Help>If enabled, you can also win by allying factions instead of destroying them. If disabled, ALL other faction settlements must be destroyed.</Playwright.Components.WinConditions.Conquest.AllowAllies.Help>
+ <Playwright.Components.WinConditions.Conquest.IgnoreOrbitalSettlements>Ignore orbital settlements</Playwright.Components.WinConditions.Conquest.IgnoreOrbitalSettlements>
+ <Playwright.Components.WinConditions.Conquest.IgnoreOrbitalSettlements.Help>If enabled, settlements in orbit or space don't need to be allied or destroyed.</Playwright.Components.WinConditions.Conquest.IgnoreOrbitalSettlements.Help>
  
  <Playwright.Components.WinConditions.Colony>Colony</Playwright.Components.WinConditions.Colony>
  <Playwright.Components.WinConditions.Colony.DescriptionShort>Have a certain number of colonists.</Playwright.Components.WinConditions.Colony.DescriptionShort>

@@ -386,10 +386,11 @@ namespace Rokk.Playwright.Utilities
             return part;
         }
 
-        public static WinCondition_Conquest MakeWinConditionConquestPart(bool allowAllies)
+        public static WinCondition_Conquest MakeWinConditionConquestPart(bool allowAllies, bool ignoreOrbitalSettlements = false)
         {
             WinCondition_Conquest part = (WinCondition_Conquest)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.Playwright_WinCondition_Conquest);
             part.AllowAllies = allowAllies;
+            part.IgnoreOrbitalSettlements = ignoreOrbitalSettlements;
             return part;
         }
 

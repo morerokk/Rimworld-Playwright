@@ -161,6 +161,7 @@ Mind the potential lag when setting this very high. Recommended maximum is 50 on
 
  <Playwright.ScenParts.WinCondition_Conquest>Win Condition: Conquest</Playwright.ScenParts.WinCondition_Conquest>
  <Playwright.ScenParts.WinCondition_Conquest.AllowAllies>Allow allying</Playwright.ScenParts.WinCondition_Conquest.AllowAllies>
+ <Playwright.ScenParts.WinCondition_Conquest.IgnoreOrbitalSettlements>Ignore orbital settlements</Playwright.ScenParts.WinCondition_Conquest.IgnoreOrbitalSettlements>
  <Playwright.ScenParts.WinCondition_Conquest.Summary>Ally with or destroy every other settlement on the planet</Playwright.ScenParts.WinCondition_Conquest.Summary>
  <Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies>Destroy every other settlement on the planet</Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies>
  <Playwright.ScenParts.WinCondition_Conquest.Progress>({0} settlements remaining)</Playwright.ScenParts.WinCondition_Conquest.Progress>
@@ -170,7 +171,9 @@ Mind the potential lag when setting this very high. Recommended maximum is 50 on
  <Playwright.ScenParts.WinCondition_Conquest.WinColonists>\n\nThese soldiers have won the battle, and the war:\n\n{0}</Playwright.ScenParts.WinCondition_Conquest.WinColonists>
  <Playwright.ScenParts.WinCondition_Conquest.Help>Wins the game when you have wiped out all other settlements except your own.
 
-If "Allow allying" is enabled, you can also ally factions. In this case, you win the game when only your own and allied settlements remain.</Playwright.ScenParts.WinCondition_Conquest.Help>
+If "Allow allying" is enabled, you can also ally factions. In this case, you win the game when only your own and allied settlements remain.
+
+If "Ignore orbital settlements" is enabled, settlements in orbit (such as the orbital stations from Odyssey) don't count.</Playwright.ScenParts.WinCondition_Conquest.Help>
 
  <Playwright.ScenParts.WinCondition_RoyalTitles>Win Condition: Royal titles</Playwright.ScenParts.WinCondition_RoyalTitles>
  <Playwright.ScenParts.WinCondition_RoyalTitles.Colonists>Colonists with title</Playwright.ScenParts.WinCondition_RoyalTitles.Colonists>

@@ -135,5 +135,14 @@ namespace Rokk.Playwright.Utilities
         {
             return ModLister.GetActiveModWithIdentifier(modIdentifier, true)?.Active == true;
         }
+
+        /// <summary>
+        /// True if any planet layers in space exist, such as Odyssey's orbit layer.
+        /// </summary>
+        /// This is maybe a bit redundant, but it's paranoia for other mods that might add space-related features without requiring Odyssey.
+        public static bool AnySpaceLayersExist()
+        {
+            return DefDatabase<PlanetLayerDef>.AllDefsListForReading.Any(def => def.isSpace);
+        }
     }
 }

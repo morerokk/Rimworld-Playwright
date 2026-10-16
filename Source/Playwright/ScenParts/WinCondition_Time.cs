@@ -41,8 +41,14 @@ namespace Rokk.Playwright.ScenParts
         {
             if (tag == SummaryTag)
             {
-                yield return "Playwright.ScenParts.WinCondition_Time.Summary".Translate(Days);
+                yield return WithProgress("Playwright.ScenParts.WinCondition_Time.Summary".Translate(Days));
             }
+        }
+
+        protected override string GetProgressText()
+        {
+            int daysPassed = Find.TickManager.TicksGame / 60000;
+            return FormatProgress(daysPassed, Days);
         }
 
         protected override void DoHelpButton()

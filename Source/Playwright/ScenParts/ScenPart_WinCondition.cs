@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 using Verse;
@@ -29,6 +30,59 @@ namespace Rokk.Playwright.ScenParts
             return ScenSummaryList.SummaryWithList(scen, SummaryTag, "Playwright.ScenParts.WinCondition.SummaryIntro".Translate());
         }
         public abstract override IEnumerable<string> GetSummaryListEntries(string tag);
+
+        /// <summary>
+        /// Whether this part is currently being played ingame.
+        /// </summary>
+        /// <remarks>
+        /// Example: true if ingame and clicking "Review Scenario", false if in the menu and just making a scenario.
+        /// </remarks>
+        /// This is used to display win condition progress.
+        protected bool IsInCurrentGame => Current.ProgramState == ProgramState.Playing && Find.Scenario?.AllParts.Contains(this) == true;
+
+        /// <summary>
+        /// Text describing how far along the player is with this win condition, like "(12/30)".
+        /// Guaranteed to only be called while <see cref="IsInCurrentGame"/> is true and the player hasn't won this part yet.
+        /// </summary>
+        /// <remarks>
+        /// Can be null if progress doesn't apply for this win condition.
+        /// </remarks>
+        protected virtual string GetProgressText()
+        {
+            return null;
+        }
+
+        /// <summary>
+        /// Formats the progress towards a target amount, like "(12/30)", for use in <see cref="GetProgressText"/>.
+        /// </summary>
+        protected static string FormatProgress(int current, int target)
+        {
+            return "Playwright.ScenParts.WinCondition.Progress".Translate(current, target);
+        }
+
+        /// <summary>
+        /// Appends the progress (or "achieved") to a summary entry while ingame.
+        /// Returns just the summary entry instead if in the menu.
+        /// </summary>
+        protected string WithProgress(string summaryEntry)
+        {
+            if (!IsInCurrentGame)
+            {
+                return summaryEntry;
+            }
+
+            if (Won)
+            {
+                return summaryEntry + " " + "Playwright.ScenParts.WinCondition.Achieved".Translate();
+            }
+
+            string progress = GetProgressText();
+            if (string.IsNullOrEmpty(progress))
+            {
+                return summaryEntry;
+            }
+            return summaryEntry + " " + progress;
+        }
 
         protected abstract void DoHelpButton();
 

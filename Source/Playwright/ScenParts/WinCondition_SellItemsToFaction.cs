@@ -82,8 +82,13 @@ namespace Rokk.Playwright.ScenParts
         {
             if (tag == SummaryTag)
             {
-                yield return "Playwright.ScenParts.WinCondition_SellItemsToFaction.Summary".Translate(Amount, ThingLabel, FactionLabel);
+                yield return WithProgress("Playwright.ScenParts.WinCondition_SellItemsToFaction.Summary".Translate(Amount, ThingLabel, FactionLabel));
             }
+        }
+
+        protected override string GetProgressText()
+        {
+            return FormatProgress(AmountSold, Amount);
         }
 
         protected override void DoHelpButton()

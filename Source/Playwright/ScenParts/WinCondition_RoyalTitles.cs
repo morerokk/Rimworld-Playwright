@@ -88,8 +88,26 @@ namespace Rokk.Playwright.ScenParts
         {
             if (tag == SummaryTag)
             {
-                yield return "Playwright.ScenParts.WinCondition_RoyalTitles.Summary".Translate(Colonists, TitleLabelText, FactionLabelText);
+                yield return WithProgress("Playwright.ScenParts.WinCondition_RoyalTitles.Summary".Translate(Colonists, TitleLabelText, FactionLabelText));
             }
+        }
+
+        protected override string GetProgressText()
+        {
+            return FormatProgress(GetQualifiedPawns().Count, Colonists);
+        }
+
+        private List<Pawn> GetQualifiedPawns()
+        {
+            if (Faction == null || Title == null)
+            {
+                return new List<Pawn>();
+            }
+
+            return PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+                .Where(p => p.royalty != null)
+                .Where(p => p.royalty.AllTitlesInEffectForReading.Any(t => t.faction.def == Faction && t.def.seniority >= Title.seniority))
+                .ToList();
         }
 
         protected override void DoHelpButton()
@@ -107,14 +125,7 @@ namespace Rokk.Playwright.ScenParts
 
             if (Find.TickManager.TicksGame % 3200 == 0)
             {
-                List<Pawn> playerPawns = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
-                    .Where(p => p.royalty != null)
-                    .ToList();
-
-                List<Pawn> qualifiedPawns = playerPawns
-                    .Where(p => p.royalty.AllTitlesInEffectForReading.Any(t => t.faction.def == Faction && t.def.seniority >= Title.seniority))
-                    .ToList();
-
+                List<Pawn> qualifiedPawns = GetQualifiedPawns();
                 if (qualifiedPawns.Count >= Colonists)
                 {
                     FadeOutAndWinGame(

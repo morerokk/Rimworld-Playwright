@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Rokk.Playwright.UI;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,13 +34,31 @@ namespace Rokk.Playwright.ScenParts
             {
                 if (AllowAllies)
                 {
-                    yield return "Playwright.ScenParts.WinCondition_Conquest.Summary".Translate();
+                    yield return WithProgress("Playwright.ScenParts.WinCondition_Conquest.Summary".Translate());
                 }
                 else
                 {
-                    yield return "Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies".Translate();
+                    yield return WithProgress("Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies".Translate());
                 }
             }
+        }
+
+        protected override string GetProgressText()
+        {
+            return "Playwright.ScenParts.WinCondition_Conquest.Progress".Translate(GetRemainingSettlements().Count());
+        }
+
+        private IEnumerable<Settlement> GetRemainingSettlements()
+        {
+            var settlements = Find.WorldObjects.Settlements
+                .Where(s => s.Faction != null && !s.Faction.IsPlayer);
+
+            if (AllowAllies)
+            {
+                settlements = settlements.Where(s => s.Faction.PlayerRelationKind != FactionRelationKind.Ally);
+            }
+
+            return settlements;
         }
 
         public override void Tick()
@@ -52,15 +71,7 @@ namespace Rokk.Playwright.ScenParts
 
             if (Find.TickManager.TicksGame % 3100 == 0)
             {
-                var settlements = Find.WorldObjects.Settlements
-                    .Where(s => s.Faction != null && !s.Faction.IsPlayer);
-
-                if (AllowAllies)
-                {
-                    settlements = settlements.Where(s => s.Faction.PlayerRelationKind != FactionRelationKind.Ally);
-                }
-
-                if (settlements.Count() == 0)
+                if (!GetRemainingSettlements().Any())
                 {
                     // Check if we should show the "you and your alliance" credits text, or just "you"
                     bool playerHasAllies = false;

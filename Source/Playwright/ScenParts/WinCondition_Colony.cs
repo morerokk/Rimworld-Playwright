@@ -39,8 +39,19 @@ namespace Rokk.Playwright.ScenParts
         {
             if (tag == SummaryTag)
             {
-                yield return "Playwright.ScenParts.WinCondition_Colony.Summary".Translate(Colonists);
+                yield return WithProgress("Playwright.ScenParts.WinCondition_Colony.Summary".Translate(Colonists));
             }
+        }
+
+        protected override string GetProgressText()
+        {
+            return FormatProgress(CountColonists(), Colonists);
+        }
+
+        private int CountColonists()
+        {
+            return PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+                .Count(p => !p.IsAnimal && !p.IsColonyMech);
         }
 
         protected override void DoHelpButton()
@@ -65,10 +76,7 @@ namespace Rokk.Playwright.ScenParts
             // If your win condition checks are even slightly laggy, this would result in noticeable lagspikes.
             if (Find.TickManager.TicksGame % 3000 == 0)
             {
-                int playerPawnCount = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
-                    .Count(p => !p.IsAnimal);
-
-                if (playerPawnCount >= Colonists)
+                if (CountColonists() >= Colonists)
                 {
                     FadeOutAndWinGame(
                         "Playwright.ScenParts.WinCondition_Colony.WinIntro",

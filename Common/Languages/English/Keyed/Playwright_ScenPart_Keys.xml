@@ -144,6 +144,8 @@ Due to technical limitations, you also cannot change their xenotypes in the prep
  
  <!-- Win Conditions -->
  <Playwright.ScenParts.WinCondition.SummaryIntro>Additional win conditions</Playwright.ScenParts.WinCondition.SummaryIntro>
+ <Playwright.ScenParts.WinCondition.Progress>({0}/{1})</Playwright.ScenParts.WinCondition.Progress>
+ <Playwright.ScenParts.WinCondition.Achieved>(achieved)</Playwright.ScenParts.WinCondition.Achieved>
  
  <Playwright.ScenParts.WinCondition_Colony>Win Condition: Colonists</Playwright.ScenParts.WinCondition_Colony>
  <Playwright.ScenParts.WinCondition_Colony.Colonists>Colonists</Playwright.ScenParts.WinCondition_Colony.Colonists>
@@ -161,6 +163,7 @@ Mind the potential lag when setting this very high. Recommended maximum is 50 on
  <Playwright.ScenParts.WinCondition_Conquest.AllowAllies>Allow allying</Playwright.ScenParts.WinCondition_Conquest.AllowAllies>
  <Playwright.ScenParts.WinCondition_Conquest.Summary>Ally with or destroy every other settlement on the planet</Playwright.ScenParts.WinCondition_Conquest.Summary>
  <Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies>Destroy every other settlement on the planet</Playwright.ScenParts.WinCondition_Conquest.SummaryNoAllies>
+ <Playwright.ScenParts.WinCondition_Conquest.Progress>({0} settlements remaining)</Playwright.ScenParts.WinCondition_Conquest.Progress>
  <Playwright.ScenParts.WinCondition_Conquest.WinIntro>You have successfully wiped out all your enemies! One by one, your enemies have fallen. You and your allies are now the sole rulers of this planet.</Playwright.ScenParts.WinCondition_Conquest.WinIntro>
  <Playwright.ScenParts.WinCondition_Conquest.WinIntroNoAllies>You have successfully wiped out all other settlements on the planet! One by one, your enemies have fallen. You are now the sole ruler of this planet.</Playwright.ScenParts.WinCondition_Conquest.WinIntroNoAllies>
  <Playwright.ScenParts.WinCondition_Conquest.WinEnding>No one is left to oppose you.</Playwright.ScenParts.WinCondition_Conquest.WinEnding>

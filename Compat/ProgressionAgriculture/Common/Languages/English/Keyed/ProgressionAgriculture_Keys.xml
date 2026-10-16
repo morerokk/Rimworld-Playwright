@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles>Seed Bundles</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles>
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.DescriptionShort>Start with seed bundles from Progression: Agriculture. Strongly recommended.</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.DescriptionShort>
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.Description>Start with seed bundles from Progression: Agriculture. Strongly recommended.</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.Description>
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.RandomSeedBundles>Random edible vegetable bundles</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.RandomSeedBundles>
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.RandomSeedBundles.Help>How many randomly-selected bundles of edible vegetables the scenario should start with. Strongly recommended to be at least 1.</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.RandomSeedBundles.Help>
+ <Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.Add>Add seed bundle...</Playwright.Components.Boons.Compat_ProgressionAgriculture_SeedBundles.Add>
+
+</LanguageData>

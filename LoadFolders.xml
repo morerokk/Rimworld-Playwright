@@ -35,5 +35,7 @@
 	<li IfModActive="Aelanna.Endling,Aelanna.Endling_steam">Compat/Endling/1.7</li>
 	<li IfModActive="kayesh.scenariopawnsandcorpses,kayesh.scenariopawnsandcorpses_steam">Compat/ScenarioPawnsAndCorpses/Common</li>
 	<li IfModActive="kayesh.scenariopawnsandcorpses,kayesh.scenariopawnsandcorpses_steam">Compat/ScenarioPawnsAndCorpses/1.7</li>
+	<li IfModActive="ferny.progressionagriculture,ferny.progressionagriculture_steam">Compat/ProgressionAgriculture/Common</li>
+	<li IfModActive="ferny.progressionagriculture,ferny.progressionagriculture_steam">Compat/ProgressionAgriculture/1.7</li>
   </v1.7>
 </loadFolders>

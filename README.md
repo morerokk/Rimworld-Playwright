@@ -18,7 +18,7 @@ Checkout the `master` branch of this git repository, and open the `Source/Playwr
 
 The `Compat` folder contains mod compatibility layers that depend on other mods and their assemblies. You can unload these projects if you don't need to touch them. By default, these projects have references that will try to look for assemblies in your Steam workshop content folder. This only works if you are subscribed to said mod(s) on the Steam workshop, and the workshop files are under the default path. If your workshop content files are under a different path or you want to use non-workshop versions of these mods, you will have to edit these paths in the References menu, or in the `.csproj` files. VS sometimes still misbehaves when finding references, so worst case, you may have to delete the References and re-add them manually.
 
-You should be able to Build/Rebuild the entire solution, and it will compile the mod. Keep in mind that each project has a post-build event defined that automatically copies the output assemblies into the mod's respective `Assemblies` folder.
+You should be able to Build/Rebuild the entire solution, and it will compile the mod.
 
 # Making addons or compatibility layers
 

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ScenPartDef>
+    <defName>Playwright_DisableShipStartup</defName>
+    <label>disable ship startup</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.DisableShipStartup</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.1</selectionWeight>
+    <summaryPriority>2</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_NoHostileFactionsExcept</defName>
+    <label>no hostile factions except</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.NoHostileFactionsExcept</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>50</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_NoNeutralFactionsExcept</defName>
+    <label>no neutral factions except</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.NoNeutralFactionsExcept</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>49</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_RemoveFaction</defName>
+    <label>deselect faction</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.RemoveFaction</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>48</summaryPriority>
+  </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_FactionForcedGoodwill</defName>
+    <label>set faction forced goodwill</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.FactionForcedGoodwill</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>45</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_FactionNaturalGoodwill</defName>
+    <label>set faction natural goodwill</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.FactionNaturalGoodwill</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>40</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_FactionStartingGoodwill</defName>
+    <label>set faction starting goodwill</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.FactionStartingGoodwill</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>35</summaryPriority>
+  </ScenPartDef>
+
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Playwright_StartWithHonor</defName>
+    <label>start with honor</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.StartWithHonor</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.1</selectionWeight>
+    <summaryPriority>459</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_StartWithNonMinifiedThing</defName>
+    <label>start with non-minified thing</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.StartWithNonMinifiedThing</scenPartClass>
+    <category>StartingItem</category>
+    <selectionWeight>0.1</selectionWeight>
+    <summaryPriority>25</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_AdditionalUnwaveringChance</defName>
+    <label>unwavering additional chance</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.AdditionalUnwaveringChance</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.1</selectionWeight>
+    <summaryPriority>20</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Playwright_ForcedPsylinkLevel</defName>
+    <label>forced psylink level</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.ForcedPsylinkLevel</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>459</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_ForcedImplant</defName>
+    <label>forced implant</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.ForcedImplant</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>459</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Playwright_ReplaceXenotype</defName>
+    <label>replace xenotype</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.ReplaceXenotype</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>2</summaryPriority>
+  </ScenPartDef>
+
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Playwright_ReplaceXenotypeWithCustom</defName>
+    <label>replace xenotype with custom</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.ReplaceXenotypeWithCustom</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>2</summaryPriority>
+  </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_NoColonistRerolls</defName>
+    <label>no colonist rerolls</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.NoColonistRerolls</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.1</selectionWeight>
+    <summaryPriority>459</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <!-- Win Conditions -->
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_Colony</defName>
+    <label>win condition: colonists</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_Colony</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_Conquest</defName>
+    <label>win condition: conquest</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_Conquest</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+  
+  <ScenPartDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>Playwright_WinCondition_RoyalTitles</defName>
+    <label>win condition: royal titles</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_RoyalTitles</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+  </ScenPartDef>
+  
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_Time</defName>
+    <label>win condition: time</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_Time</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+	  <maxUses>1</maxUses>
+  </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_SellItems</defName>
+    <label>win condition: sell items</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_SellItems</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+  </ScenPartDef>
+
+  <ScenPartDef>
+    <defName>Playwright_WinCondition_SellItemsToFaction</defName>
+    <label>win condition: sell items to faction</label>
+    <scenPartClass>Rokk.Playwright.ScenParts.WinCondition_SellItemsToFaction</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+  </ScenPartDef>
+</Defs>

@@ -8,4 +8,13 @@
     <selectionWeight>0.0</selectionWeight>
     <summaryPriority>460</summaryPriority>
   </ScenPartDef>
+  <!-- I was literally paid to do this, don't give me that look -->
+  <ScenPartDef>
+    <defName>Playwright_RV2_WinCondition_Vore</defName>
+    <label>win condition: vore</label>
+    <scenPartClass>Rokk.Playwright.Compat.RV2.ScenParts.WinCondition_Vore</scenPartClass>
+    <category>Misc</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>1</summaryPriority>
+  </ScenPartDef>
 </Defs>

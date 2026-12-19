@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-
+ <!-- I was literally paid to do this, don't give me that look -->
  <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks>Forced RV2 Quirks</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks>
  <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.DescriptionShort>Force pawns to have specific quirks from RV2.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.DescriptionShort>
  <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Description>Force pawns to have specific quirks from RV2.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Description>
@@ -13,5 +13,46 @@
  <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Choose>Choose Quirk...</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Choose>
  <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Help>Force the selected pawns to have a quirk from RV2. The quirk replaces any other quirk from the same group, unless that would conflict with the pawn's other quirks, traits or backstory. Pawns that cannot have quirks are unaffected.</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Help>
  <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Summary>{0} have a {1} chance to have the RV2 quirk {2}.</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Summary>
+
+ <Playwright.Components.WinConditions.Compat_RV2_Vore>Vore</Playwright.Components.WinConditions.Compat_RV2_Vore>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.DescriptionShort>Consume enough pawns, one way or another.</Playwright.Components.WinConditions.Compat_RV2_Vore.DescriptionShort>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Description>Have your colonists animals finish the required number of vore goals over your playthrough. You win when any one of the goals below is reached.</Playwright.Components.WinConditions.Compat_RV2_Vore.Description>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Add>Add goal</Playwright.Components.WinConditions.Compat_RV2_Vore.Add>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Goal.Help>Which vore outcome counts.</Playwright.Components.WinConditions.Compat_RV2_Vore.Goal.Help>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Predator.Help>Which of your pawns count as the predator.</Playwright.Components.WinConditions.Compat_RV2_Vore.Predator.Help>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Prey.Help>Which prey count.</Playwright.Components.WinConditions.Compat_RV2_Vore.Prey.Help>
+ <Playwright.Compat.RV2.VoreFilter.ChooseGoal>Choose outcome...</Playwright.Compat.RV2.VoreFilter.ChooseGoal>
+ <Playwright.Compat.RV2.VoreFilter.Goal.Any>Any outcome</Playwright.Compat.RV2.VoreFilter.Goal.Any>
+ <Playwright.Compat.RV2.VoreFilter.Goal.AnyFatal>Any fatal outcome</Playwright.Compat.RV2.VoreFilter.Goal.AnyFatal>
+ <Playwright.Compat.RV2.VoreFilter.Goal.AnyNonFatal>Any non-fatal outcome</Playwright.Compat.RV2.VoreFilter.Goal.AnyNonFatal>
+ <Playwright.Compat.RV2.VoreFilter.Predator.Any>Any colony predator</Playwright.Compat.RV2.VoreFilter.Predator.Any>
+ <Playwright.Compat.RV2.VoreFilter.Predator.Humanlike>Colonists only</Playwright.Compat.RV2.VoreFilter.Predator.Humanlike>
+ <Playwright.Compat.RV2.VoreFilter.Predator.Animal>Colony animals only</Playwright.Compat.RV2.VoreFilter.Predator.Animal>
+ <Playwright.Compat.RV2.VoreFilter.Prey.Any>Any prey</Playwright.Compat.RV2.VoreFilter.Prey.Any>
+ <Playwright.Compat.RV2.VoreFilter.Prey.Humanlike>Humanlike prey</Playwright.Compat.RV2.VoreFilter.Prey.Humanlike>
+ <Playwright.Compat.RV2.VoreFilter.Prey.Animal>Animal prey</Playwright.Compat.RV2.VoreFilter.Prey.Animal>
+ <Playwright.Compat.RV2.VoreFilter.ExcludeColonyPrey>Exclude colony prey</Playwright.Compat.RV2.VoreFilter.ExcludeColonyPrey>
+ <Playwright.Compat.RV2.VoreFilter.ExcludeColonyPrey.Help>If enabled, prey from your own colony (colonists, slaves, colony animals) do not count. Note that prisoners still count.</Playwright.Compat.RV2.VoreFilter.ExcludeColonyPrey.Help>
+ <Playwright.Compat.RV2.VoreFilter.PredatorSummary.Any>colony predators</Playwright.Compat.RV2.VoreFilter.PredatorSummary.Any>
+ <Playwright.Compat.RV2.VoreFilter.PredatorSummary.Humanlike>colonists</Playwright.Compat.RV2.VoreFilter.PredatorSummary.Humanlike>
+ <Playwright.Compat.RV2.VoreFilter.PredatorSummary.Animal>colony animals</Playwright.Compat.RV2.VoreFilter.PredatorSummary.Animal>
+ <Playwright.Compat.RV2.VoreFilter.PreySummary.Any>pawns</Playwright.Compat.RV2.VoreFilter.PreySummary.Any>
+ <Playwright.Compat.RV2.VoreFilter.PreySummary.Humanlike>humanlikes</Playwright.Compat.RV2.VoreFilter.PreySummary.Humanlike>
+ <Playwright.Compat.RV2.VoreFilter.PreySummary.Animal>animals</Playwright.Compat.RV2.VoreFilter.PreySummary.Animal>
+ <Playwright.Compat.RV2.VoreFilter.PreySummary.OutsideColony>{0} from outside the colony</Playwright.Compat.RV2.VoreFilter.PreySummary.OutsideColony>
+ <Playwright.Compat.RV2.VoreFilter.Summary>{0} finish {1} vore goals on {2} ({3})</Playwright.Compat.RV2.VoreFilter.Summary>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.Help>Wins the game when your colonists and/or colony animals have finished the specified number of vore goals across your run. Only instances of vore that match the selected outcome, predator and prey count.\n\nEarly-released vores (or prey struggling free) do not count.\n\nExample: Have colonists vore 25 humanlikes from outside the colony (Digest).</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.Help>
+ <!-- Win text is picked by the win condition's outcome filter, using the most specific key that exists. -->
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro>Your colony's hunger has become something of a legend.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding>Raiders may think twice before approaching your walls. Trade caravans count their crew before and after every visit. Whether they speak of your colony in whispers or in awe, many people on this distant world have at least heard rumors about what happens to those who stay too long near your colonists.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists>\n\nThese apex predators have truly made a name for themselves:\n\n{0}</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists>
+
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro.Fatal>Your colony's hunger has become something of a legend.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro.Fatal>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding.Fatal>Raiders may think twice before approaching your walls. Trade caravans count their crew before and after every visit.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding.Fatal>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists.Fatal>\n\nThese apex predators sit at the top of the food chain:\n\n{0}</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists.Fatal>
+
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro.NonFatal>Your colony has become a strange kind of sanctuary.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinIntro.NonFatal>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding.NonFatal>Stories spread of a settlement where the wounded go in and come out mended, of a resting stop with very unusual accommodations, or of a place where people go missing a lot.</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinEnding.NonFatal>
+ <Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists.NonFatal>\n\nThese gentle giants kept everyone close:\n\n{0}</Playwright.Compat.RV2.ScenParts.WinCondition_Vore.WinColonists.NonFatal>
 
 </LanguageData>

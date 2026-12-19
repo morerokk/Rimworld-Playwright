@@ -2,6 +2,7 @@ using RimVore2;
 using RimWorld;
 using Rokk.Playwright.Compat.RV2.ScenParts;
 using Rokk.Playwright.Components.SpecialConditions;
+using Rokk.Playwright.Exceptions;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -97,6 +98,14 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
                     SoundUtils.PlayRemove();
                 }
 
+                // Warn about entries that would contradict each other
+                if (GetConflictingEntry(quirk) != null)
+                {
+                    GUI.color = Color.red;
+                    specialConditionContentListing.Label("Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.ConflictWarning".Translate());
+                    GUI.color = Color.white;
+                }
+
                 // Finally, draw a chance slider on a new line
                 quirk.Chance = specialConditionContentListing.SliderLabeled("Playwright.ChancePercentage".Translate(quirk.Chance * 100f), quirk.Chance, 0f, 1f, 0.25f, "Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Chance.Help".Translate());
                 quirk.Chance = MathF.Round(quirk.Chance, 2);
@@ -105,8 +114,31 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
             specialConditionContentListing.ColumnWidth = oldWidth;
         }
 
+        /// <summary>
+        /// Another entry for the same quirk that applies to some of the same pawns, or null if there is none.
+        /// The generated scenario parts for such entries would contradict each other, and which one wins would depend on their order.
+        /// </summary>
+        private QuirkEntry GetConflictingEntry(QuirkEntry entry)
+        {
+            if (entry.Quirk == null)
+            {
+                return null;
+            }
+
+            return Quirks.FirstOrDefault(other => other != entry && other.Quirk == entry.Quirk && other.Context.OverlapsWith(entry.Context));
+        }
+
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
+            foreach (var conflictCheckEntry in Quirks)
+            {
+                var conflictingEntry = GetConflictingEntry(conflictCheckEntry);
+                if (conflictingEntry != null)
+                {
+                    throw new PlaywrightBuilderException("Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Conflict".Translate(QuirkUtils.GetQuirkLabel(conflictCheckEntry.Quirk), conflictCheckEntry.Context.Translate(), conflictingEntry.Context.Translate()));
+                }
+            }
+
             foreach (var quirkEntry in Quirks)
             {
                 if (quirkEntry.Quirk == null)

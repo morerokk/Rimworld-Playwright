@@ -107,6 +107,18 @@ namespace Rokk.Playwright.ScenParts
             return part == null || part.Thing != this.Thing;
         }
 
+        /// <summary>
+        /// Covers every setting of this part, so that the scenario editor notices when it is changed.
+        /// (Progress towards a win condition is not a setting and is left out.)
+        /// </summary>
+        public override int GetHashCode()
+        {
+            int hash = base.GetHashCode();
+            hash = Gen.HashCombine(hash, Thing);
+            hash = Gen.HashCombineInt(hash, Amount);
+            return hash;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

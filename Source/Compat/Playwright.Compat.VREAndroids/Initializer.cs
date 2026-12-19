@@ -11,12 +11,12 @@ namespace Rokk.Playwright.Compat.VREAndroids
     {
         static Initializer()
         {
-            var androidsBoon = new AndroidsBoon();
             ComponentRegistration.RegisterOrigin(new AndroidsOrigin());
-            ComponentRegistration.RegisterBoon(androidsBoon);
+            ComponentRegistration.RegisterBoon(new AndroidsBoon());
             if (PlaywrightUtils.IsModActive("MortStrudel.CorporationFaction"))
             {
-                OriginDefaultsRegistration.RegisterDefaultBoon("Origins.Compat_MF_Corporate", () => { return androidsBoon; });
+                // A new instance every time, so the default boon doesn't share its settings with every other use of it
+                OriginDefaultsRegistration.RegisterDefaultBoon("Origins.Compat_MF_Corporate", () => new AndroidsBoon());
             }
         }
     }

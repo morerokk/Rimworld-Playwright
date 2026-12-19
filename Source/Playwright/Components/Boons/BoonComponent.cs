@@ -1,4 +1,5 @@
 ﻿using Rokk.Playwright.Addons;
+using Rokk.Playwright.Utilities;
 using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.UI;
 using System.Collections.Generic;
@@ -58,11 +59,12 @@ namespace Rokk.Playwright.Components.Boons
                 }
             }
 
+            // Registered components are single shared instances, hand out a copy so that settings don't leak between editor sessions
             foreach (BoonComponent boon in ComponentRegistration.Boons)
             {
                 if (boon.IsAvailable)
                 {
-                    result.Add(boon);
+                    result.Add(ScribeUtils.DeepCopy(boon) ?? boon);
                 }
             }
 

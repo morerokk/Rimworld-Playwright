@@ -63,7 +63,7 @@ namespace Rokk.Playwright.Compat.RV2.ScenParts
         {
             if (tag == SummaryTag)
             {
-                yield return WithProgress(Filter.Describe(Amount));
+                yield return WithProgress(Filter.Describe(Amount)).CapitalizeFirst();
             }
         }
 
@@ -147,6 +147,25 @@ namespace Rokk.Playwright.Compat.RV2.ScenParts
             WinCondition_Vore copy = (WinCondition_Vore)base.CopyForEditingInner();
             copy.Filter = (Filter ?? new VoreFilter()).Copy();
             return copy;
+        }
+
+        /// <summary>
+        /// Covers every setting of this part, so that the scenario editor notices when it is changed.
+        /// (Progress towards a win condition is not a setting and is left out.)
+        /// </summary>
+        public override int GetHashCode()
+        {
+            int hash = base.GetHashCode();
+            if (Filter != null)
+            {
+                hash = Gen.HashCombineStruct(hash, Filter.GoalFilter);
+                hash = Gen.HashCombine(hash, Filter.Goal);
+                hash = Gen.HashCombineStruct(hash, Filter.PredatorFilter);
+                hash = Gen.HashCombineStruct(hash, Filter.PreyFilter);
+                hash = Gen.HashCombineStruct(hash, Filter.ExcludeColonyPrey);
+            }
+            hash = Gen.HashCombineInt(hash, Amount);
+            return hash;
         }
 
         public override void ExposeData()

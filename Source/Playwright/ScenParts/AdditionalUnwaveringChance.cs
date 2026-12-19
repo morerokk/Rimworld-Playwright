@@ -36,6 +36,16 @@ namespace Rokk.Playwright.ScenParts
             }
         }
 
+        /// <summary>
+        /// Covers every setting of this part, so that the scenario editor notices when it is changed.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            int hash = base.GetHashCode();
+            hash = Gen.HashCombineStruct(hash, Chance);
+            return hash;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

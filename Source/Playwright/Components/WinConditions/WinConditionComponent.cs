@@ -1,4 +1,5 @@
 ﻿using Rokk.Playwright.Addons;
+using Rokk.Playwright.Utilities;
 using Rokk.Playwright.UI;
 using System.Collections.Generic;
 using Verse;
@@ -57,11 +58,12 @@ namespace Rokk.Playwright.Components.WinConditions
                 }
             }
 
+            // Registered components are single shared instances, hand out a copy so that settings don't leak between editor sessions
             foreach (WinConditionComponent winCondition in ComponentRegistration.WinConditions)
             {
                 if (winCondition.IsAvailable)
                 {
-                    result.Add(winCondition);
+                    result.Add(ScribeUtils.DeepCopy(winCondition) ?? winCondition);
                 }
             }
 

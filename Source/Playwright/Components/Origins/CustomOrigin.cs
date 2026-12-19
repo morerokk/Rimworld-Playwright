@@ -93,6 +93,18 @@ namespace Rokk.Playwright.Components.Origins
             return result;
         }
 
+        /// <summary>
+        /// Falls back to the default config page if the selected one requires a DLC that isn't active (anymore).
+        /// This can happen when loading a playwright that was saved with a different set of DLCs.
+        /// </summary>
+        private void EnsureValidConfigPage()
+        {
+            if (!GetAllowedConfigPages().Contains(ConfigPage))
+            {
+                ConfigPage = ConfigPageType.Default;
+            }
+        }
+
         private IEnumerable<ThingDef> PossibleThingDefs()
         {
             return DefDatabase<ThingDef>.AllDefs
@@ -192,6 +204,7 @@ namespace Rokk.Playwright.Components.Origins
             }
 
             // Configpage selector
+            EnsureValidConfigPage();
             var configPages = GetAllowedConfigPages();
             if (configPages.Count > 1)
             {
@@ -208,10 +221,6 @@ namespace Rokk.Playwright.Components.Origins
                     PlaywrightUtils.OpenFloatMenu(options);
                     SoundUtils.PlayClick();
                 }
-            }
-            else
-            {
-                ConfigPage = configPages.FirstOrDefault();
             }
 
             originContentListing.GapLine();
@@ -570,6 +579,7 @@ namespace Rokk.Playwright.Components.Origins
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
             // Set config page
+            EnsureValidConfigPage();
             ScenPart_ConfigPage_ConfigureStartingPawnsBase configPagePart;
             if (ConfigPage == ConfigPageType.Xenotypes)
             {
@@ -779,6 +789,8 @@ namespace Rokk.Playwright.Components.Origins
                 PawnXenotypeCounts?.RemoveAll(x => x == null || x.xenotype == null);
                 PawnKindCounts?.RemoveAll(x => x == null || x.kindDef == null);
                 PawnMutantCounts?.RemoveAll(x => x == null);
+
+                EnsureValidConfigPage();
             }
         }
 

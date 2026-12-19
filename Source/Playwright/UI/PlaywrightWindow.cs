@@ -132,14 +132,24 @@ namespace Rokk.Playwright.UI
             this.SelectedSpecialConditionsListing = new Listing_AutoFitVertical();
             this.ReviewContentListing = new Listing_AutoFitVertical();
 
-            this.AvailableOriginComponents = OriginComponent.GetAvailableOrigins();
-            this.AvailableBoonComponents = BoonComponent.GetAvailableBoons();
-            this.AvailableWinConditionComponents = WinConditionComponent.GetAvailableWinConditions();
-            this.AvailableSpecialConditionComponents = SpecialConditionComponent.GetAvailableSpecialConditions();
+            RefreshAvailableComponents();
 
             this.CanGoToNewColonyScreenAfterwards = canGoToNewColonyScreenAfterwards;
 
             MarkClean();
+        }
+
+        /// <summary>
+        /// (Re)creates every selectable component, so that none of them carry over settings from before.
+        /// Selected components are the same instances as the available ones (so their settings are remembered when toggling them off and on),
+        /// so this must be done whenever the playwright is reset, or the old settings would come back.
+        /// </summary>
+        private void RefreshAvailableComponents()
+        {
+            this.AvailableOriginComponents = OriginComponent.GetAvailableOrigins();
+            this.AvailableBoonComponents = BoonComponent.GetAvailableBoons();
+            this.AvailableWinConditionComponents = WinConditionComponent.GetAvailableWinConditions();
+            this.AvailableSpecialConditionComponents = SpecialConditionComponent.GetAvailableSpecialConditions();
         }
 
         /// <summary>
@@ -381,6 +391,10 @@ namespace Rokk.Playwright.UI
 
         private void ChangeOrigin(OriginComponent origin)
         {
+            // Changing origin resets the whole playwright: start every component from scratch, including the newly chosen origin
+            RefreshAvailableComponents();
+            origin = this.AvailableOriginComponents.FirstOrDefault(o => o.Id == origin.Id) ?? origin;
+
             this.PlaywrightStructure = PlaywrightStructure.CreateDefault();
             this.PlaywrightStructure.Origin = origin;
 
@@ -592,7 +606,8 @@ namespace Rokk.Playwright.UI
             {
                 floatMenuOptions.Add(new FloatMenuOption(faction.NameTranslated, () =>
                 {
-                    selectedFactions.Add(faction);
+                    // Add a copy: registered faction components are shared instances, and a faction may be added more than once (MaxInGroup)
+                    selectedFactions.Add(ScribeUtils.DeepCopy(faction) ?? faction);
                 }));
             }
             PlaywrightUtils.OpenFloatMenu(floatMenuOptions);

@@ -65,7 +65,7 @@ namespace Rokk.Playwright.Components.Boons
             // Other types are not supported and will throw an error.
             if (regularConfigurePart != null)
             {
-                kindsConfigurePart = ScenPartUtils.ConvertConfigureStartingPawnsToKindDefs(regularConfigurePart);
+                kindsConfigurePart = ScenPartUtils.ConvertConfigureStartingPawnsToKindDefs(regularConfigurePart, ScenPartUtils.GetBasicStartingPawnKind(scenario));
                 scenarioParts.Remove(regularConfigurePart);
                 scenarioParts.Add(kindsConfigurePart);
             }
@@ -85,16 +85,20 @@ namespace Rokk.Playwright.Components.Boons
             // Add mechanitor pawnkind if it doesn't exist yet.
             var mechanitorPawnKindCount = kindsConfigurePart.kindCounts
                 .FirstOrDefault(kind => kind.kindDef == DefOfs.PawnKindDefOf.Mechanitor); // The Mechanitor scenario uses Mechanitor, NOT the Mechanitor_Basic that's been built into the default defofs
+            // Only if a mechanitor had to be added, a regular pawn makes way for them. If the scenario already starts with one, nothing changes.
+            bool addedMechanitor = false;
             if (mechanitorPawnKindCount != null)
             {
                 if (mechanitorPawnKindCount.count == 0)
                 {
                     mechanitorPawnKindCount.count = 1;
                     mechanitorPawnKindCount.countBuffer = "1";
+                    addedMechanitor = true;
                 }
             }
             else
             {
+                addedMechanitor = true;
                 kindsConfigurePart.kindCounts.Add(new PawnKindCount()
                 {
                     count = 1,
@@ -104,11 +108,13 @@ namespace Rokk.Playwright.Components.Boons
                 });
             }
 
-            // If possible, deduct 1 regular Colonist from the preparation screen.
+            // If possible, deduct 1 regular colonist (the player faction's basic pawn kind, e.g. a tribesperson for tribals) from the preparation screen.
             // Not an error if none such exist, the player will just start with an extra colonist (big whoop).
+            PawnKindDef basicPawnKind = ScenPartUtils.GetBasicStartingPawnKind(scenario);
             var colonistPawnKindCount = kindsConfigurePart.kindCounts
-                .FirstOrDefault(kind => kind.kindDef == PawnKindDefOf.Colonist);
-            if (colonistPawnKindCount != null && colonistPawnKindCount.count > 0)
+                .FirstOrDefault(kind => kind.kindDef == basicPawnKind)
+                ?? kindsConfigurePart.kindCounts.FirstOrDefault(kind => kind.kindDef == PawnKindDefOf.Colonist);
+            if (addedMechanitor && colonistPawnKindCount != null && colonistPawnKindCount.count > 0)
             {
                 colonistPawnKindCount.count -= 1;
                 colonistPawnKindCount.countBuffer = colonistPawnKindCount.count.ToString();

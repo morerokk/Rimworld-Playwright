@@ -281,11 +281,12 @@ namespace Rokk.Playwright.Components.Origins
             }
 
             // Stuff from addons
+            // Registered components are single shared instances, hand out a copy so that settings don't leak between editor sessions
             foreach (OriginComponent origin in ComponentRegistration.Origins)
             {
                 if (origin.IsAvailable)
                 {
-                    result.Add(origin);
+                    result.Add(ScribeUtils.DeepCopy(origin) ?? origin);
                 }
             }
 

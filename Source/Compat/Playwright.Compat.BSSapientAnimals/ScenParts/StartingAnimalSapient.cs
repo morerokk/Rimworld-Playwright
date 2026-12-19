@@ -136,6 +136,17 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.ScenParts
             return base.HasNullDefs();
         }
 
+        /// <summary>
+        /// Covers every setting of this part, so that the scenario editor notices when it is changed.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            int hash = base.GetHashCode();
+            hash = Gen.HashCombine(hash, AnimalKind);
+            hash = Gen.HashCombineInt(hash, Count);
+            return hash;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

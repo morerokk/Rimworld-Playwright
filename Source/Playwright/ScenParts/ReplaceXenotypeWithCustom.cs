@@ -109,6 +109,29 @@ namespace Rokk.Playwright.ScenParts
             }
         }
 
+        /// <summary>
+        /// Covers every setting of this part, so that the scenario editor notices when it is changed.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            int hash = base.GetHashCode();
+            hash = Gen.HashCombine(hash, FromXenotype);
+            if (ToCustomXenotype != null)
+            {
+                hash = Gen.HashCombine(hash, ToCustomXenotype.name);
+                hash = Gen.HashCombineStruct(hash, ToCustomXenotype.inheritable);
+                hash = Gen.HashCombine(hash, ToCustomXenotype.iconDef);
+                if (ToCustomXenotype.genes != null)
+                {
+                    foreach (GeneDef gene in ToCustomXenotype.genes)
+                    {
+                        hash = Gen.HashCombine(hash, gene);
+                    }
+                }
+            }
+            return hash;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

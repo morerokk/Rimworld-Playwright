@@ -52,7 +52,7 @@ namespace Rokk.Playwright.Compat.VREAndroids.Components.Boons
                 if (regularConfigurePart != null)
                 {
                     // Configpage is default, convert to kind defs
-                    kindsConfigurePart = ScenPartUtils.ConvertConfigureStartingPawnsToKindDefs(regularConfigurePart);
+                    kindsConfigurePart = ScenPartUtils.ConvertConfigureStartingPawnsToKindDefs(regularConfigurePart, ScenPartUtils.GetBasicStartingPawnKind(scenario));
                     scenarioParts.Remove(regularConfigurePart);
                     scenarioParts.Add(kindsConfigurePart);
                 }

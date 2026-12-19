@@ -2,6 +2,7 @@ using RimVore2;
 using RimWorld;
 using Rokk.Playwright.Compat.RV2.ScenParts;
 using Rokk.Playwright.Components.SpecialConditions;
+using Rokk.Playwright.Exceptions;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -99,6 +100,14 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
                     SoundUtils.PlayRemove();
                 }
 
+                // Warn about entries that would contradict each other
+                if (GetConflictingEntry(entry) != null)
+                {
+                    GUI.color = Color.red;
+                    specialConditionContentListing.Label("Playwright.Components.SpecialConditions.Compat_RV2_ForcedDesignations.ConflictWarning".Translate());
+                    GUI.color = Color.white;
+                }
+
                 // Finally, draw a chance slider on a new line
                 entry.Chance = specialConditionContentListing.SliderLabeled("Playwright.ChancePercentage".Translate(entry.Chance * 100f), entry.Chance, 0f, 1f, 0.25f, "Playwright.Components.SpecialConditions.Compat_RV2_ForcedDesignations.Chance.Help".Translate());
                 entry.Chance = MathF.Round(entry.Chance, 2);
@@ -107,8 +116,31 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
             specialConditionContentListing.ColumnWidth = oldWidth;
         }
 
+        /// <summary>
+        /// Another entry for the same designation that applies to some of the same pawns, or null if there is none.
+        /// The generated scenario parts for such entries would contradict each other, and which one wins would depend on their order.
+        /// </summary>
+        private DesignationEntry GetConflictingEntry(DesignationEntry entry)
+        {
+            if (entry.Designation == null)
+            {
+                return null;
+            }
+
+            return Designations.FirstOrDefault(other => other != entry && other.Designation == entry.Designation && other.Context.OverlapsWith(entry.Context));
+        }
+
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
+            foreach (var conflictCheckEntry in Designations)
+            {
+                var conflictingEntry = GetConflictingEntry(conflictCheckEntry);
+                if (conflictingEntry != null)
+                {
+                    throw new PlaywrightBuilderException("Playwright.Components.SpecialConditions.Compat_RV2_ForcedDesignations.Conflict".Translate(DesignationUtils.GetDesignationLabel(conflictCheckEntry.Designation), conflictCheckEntry.Context.Translate(), conflictingEntry.Context.Translate()));
+                }
+            }
+
             foreach (var entry in Designations)
             {
                 if (entry.Designation == null)

@@ -456,7 +456,11 @@ namespace Rokk.Playwright.Utilities
         /// You can add new entries to kindCounts at will.
         /// Requires Biotech, will throw an error otherwise.
         /// </summary>
-        public static ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs ConvertConfigureStartingPawnsToKindDefs(ScenPart_ConfigPage_ConfigureStartingPawns originalPart)
+        /// <param name="pawnKind">
+        /// The pawn kind of the original starting pawns. The regular config page uses the player faction's basic member kind,
+        /// see <see cref="GetBasicStartingPawnKind(Scenario)"/>. Defaults to Colonist.
+        /// </param>
+        public static ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs ConvertConfigureStartingPawnsToKindDefs(ScenPart_ConfigPage_ConfigureStartingPawns originalPart, PawnKindDef pawnKind = null)
         {
             ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs part = (ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.ConfigurePawnsKindDefs);
             part.pawnChoiceCount = originalPart.pawnChoiceCount;
@@ -464,10 +468,38 @@ namespace Rokk.Playwright.Utilities
             {
                 count = originalPart.pawnCount,
                 countBuffer = originalPart.pawnCount.ToString(),
-                kindDef = PawnKindDefOf.Colonist
+                kindDef = pawnKind ?? PawnKindDefOf.Colonist
             });
 
             return part;
+        }
+
+        /// <summary>
+        /// The player faction set on a scenario, or null if none is set.
+        /// </summary>
+        public static FactionDef GetPlayerFactionDef(Scenario scenario)
+        {
+            if (scenario == null)
+            {
+                return null;
+            }
+
+            // Both the field and the factionDef on it are internal
+            ScenPart_PlayerFaction playerFactionPart = AccessTools.Field(typeof(Scenario), "playerFaction").GetValue(scenario) as ScenPart_PlayerFaction;
+            if (playerFactionPart == null)
+            {
+                return null;
+            }
+            return AccessTools.Field(typeof(ScenPart_PlayerFaction), "factionDef").GetValue(playerFactionPart) as FactionDef;
+        }
+
+        /// <summary>
+        /// The pawn kind that the regular (non-pawnkind) starting pawns config page generates for a scenario:
+        /// the player faction's basic member kind, e.g. Tribesperson for tribal starts. Falls back to Colonist.
+        /// </summary>
+        public static PawnKindDef GetBasicStartingPawnKind(Scenario scenario)
+        {
+            return GetPlayerFactionDef(scenario)?.basicMemberKind ?? PawnKindDefOf.Colonist;
         }
 
         public static ScenPart_ConfigPage_ConfigureStartingPawnsBase GetConfigureStartingPawnsPart(Scenario scenario)

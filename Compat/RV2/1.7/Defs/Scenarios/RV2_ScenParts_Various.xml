@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ScenPartDef>
+    <defName>Playwright_RV2_ForcedQuirk</defName>
+    <label>forced quirk</label>
+    <scenPartClass>Rokk.Playwright.Compat.RV2.ScenParts.ForcedQuirk</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>460</summaryPriority>
+  </ScenPartDef>
+</Defs>

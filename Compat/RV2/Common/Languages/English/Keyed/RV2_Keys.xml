@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks>Forced RV2 Quirks</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.DescriptionShort>Force pawns to have specific quirks from RV2.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Description>Force pawns to have specific quirks from RV2.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Description>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Help>A forced quirk replaces any other quirk from the same group, unless that would conflict with the pawn's other quirks, traits or backstory.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Help>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Add>Add Quirk</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Add>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Choose>Choose Quirk...</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Choose>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Chance.Help>The chance that a pawn will have this quirk.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.Chance.Help>
+ <Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.QuirksDisabled>Note: quirks are currently disabled in the RV2 mod settings. Forced quirks will have no effect.</Playwright.Components.SpecialConditions.Compat_RV2_ForcedQuirks.QuirksDisabled>
+
+ <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Choose>Choose Quirk...</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Choose>
+ <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Help>Force the selected pawns to have a quirk from RV2. The quirk replaces any other quirk from the same group, unless that would conflict with the pawn's other quirks, traits or backstory. Pawns that cannot have quirks are unaffected.</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Help>
+ <Playwright.Compat.RV2.ScenParts.ForcedQuirk.Summary>{0} have a {1} chance to have the RV2 quirk {2}.</Playwright.Compat.RV2.ScenParts.ForcedQuirk.Summary>
+
+</LanguageData>

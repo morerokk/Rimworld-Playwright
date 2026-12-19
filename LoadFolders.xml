@@ -37,5 +37,7 @@
 	<li IfModActive="kayesh.scenariopawnsandcorpses,kayesh.scenariopawnsandcorpses_steam">Compat/ScenarioPawnsAndCorpses/1.7</li>
 	<li IfModActive="ferny.progressionagriculture,ferny.progressionagriculture_steam">Compat/ProgressionAgriculture/Common</li>
 	<li IfModActive="ferny.progressionagriculture,ferny.progressionagriculture_steam">Compat/ProgressionAgriculture/1.7</li>
+	<li IfModActive="Nabber.RimVore2">Compat/RV2/Common</li>
+	<li IfModActive="Nabber.RimVore2">Compat/RV2/1.7</li>
   </v1.7>
 </loadFolders>

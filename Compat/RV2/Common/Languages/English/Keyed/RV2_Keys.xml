@@ -37,7 +37,7 @@
 
  <Playwright.Components.WinConditions.Compat_RV2_Vore>Vore</Playwright.Components.WinConditions.Compat_RV2_Vore>
  <Playwright.Components.WinConditions.Compat_RV2_Vore.DescriptionShort>Consume enough pawns, one way or another.</Playwright.Components.WinConditions.Compat_RV2_Vore.DescriptionShort>
- <Playwright.Components.WinConditions.Compat_RV2_Vore.Description>Have your colonists animals finish the required number of vore goals over your playthrough. You win when any one of the goals below is reached.</Playwright.Components.WinConditions.Compat_RV2_Vore.Description>
+ <Playwright.Components.WinConditions.Compat_RV2_Vore.Description>Have your colony finish the required number of vore goals over your playthrough. You win when any one of the goals below is reached.</Playwright.Components.WinConditions.Compat_RV2_Vore.Description>
  <Playwright.Components.WinConditions.Compat_RV2_Vore.Add>Add goal</Playwright.Components.WinConditions.Compat_RV2_Vore.Add>
  <Playwright.Components.WinConditions.Compat_RV2_Vore.Goal.Help>Which vore outcome counts.</Playwright.Components.WinConditions.Compat_RV2_Vore.Goal.Help>
  <Playwright.Components.WinConditions.Compat_RV2_Vore.Predator.Help>Which of your pawns count as the predator.</Playwright.Components.WinConditions.Compat_RV2_Vore.Predator.Help>

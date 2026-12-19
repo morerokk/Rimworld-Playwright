@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+  <!-- I was literally paid to do this, don't give me that look -->
+  <!-- Please note that this submod does literally nothing without RV2, in case you're afraid of "non-family friendly" content. -->
   <ScenPartDef>
     <defName>Playwright_RV2_ForcedQuirk</defName>
     <label>forced quirk</label>
@@ -8,7 +10,16 @@
     <selectionWeight>0.0</selectionWeight>
     <summaryPriority>460</summaryPriority>
   </ScenPartDef>
-  <!-- I was literally paid to do this, don't give me that look -->
+  
+  <ScenPartDef>
+    <defName>Playwright_RV2_ForcedDesignation</defName>
+    <label>forced designation</label>
+    <scenPartClass>Rokk.Playwright.Compat.RV2.ScenParts.ForcedDesignation</scenPartClass>
+    <category>PlayerPawnModifier</category>
+    <selectionWeight>0.0</selectionWeight>
+    <summaryPriority>461</summaryPriority>
+  </ScenPartDef>
+
   <ScenPartDef>
     <defName>Playwright_RV2_WinCondition_Vore</defName>
     <label>win condition: vore</label>

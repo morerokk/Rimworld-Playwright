@@ -16,6 +16,7 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
     public class ForcedQuirksSpecialCondition : SpecialConditionComponent
     {
         public override string Id => "SpecialConditions.Compat_RV2_ForcedQuirks";
+        public override bool HasHelp => true;
 
         public List<QuirkEntry> Quirks = new List<QuirkEntry>();
 

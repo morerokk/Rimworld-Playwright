@@ -65,10 +65,26 @@ namespace Rokk.Playwright.ScenParts
             }
         }
 
+        protected override ScenPart CopyForEditingInner()
+        {
+            // The default copy is shallow, which would make the copy share its list with the original:
+            // editing the copy in the scenario editor would then also change the original scenario.
+            NoFactionsExcept copy = (NoFactionsExcept)base.CopyForEditingInner();
+            copy.ExceptFactions = new List<FactionDef>(ExceptFactions ?? new List<FactionDef>());
+            return copy;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Collections.Look(ref ExceptFactions, nameof(ExceptFactions), LookMode.Def);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Defs from mods that are no longer loaded come back as null
+                ExceptFactions = ExceptFactions ?? new List<FactionDef>();
+                ExceptFactions.RemoveAll(def => def == null);
+            }
         }
 
         public override string Summary(Scenario scen)

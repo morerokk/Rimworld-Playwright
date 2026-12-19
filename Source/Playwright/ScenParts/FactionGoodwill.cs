@@ -66,9 +66,36 @@ namespace Rokk.Playwright.ScenParts
 
             foreach (var faction in factions)
             {
-                int currentPlayerGoodwill = faction.GoodwillWith(Faction.OfPlayer);
-                int differenceToReachTarget = Goodwill - currentPlayerGoodwill;
-                faction.TryAffectGoodwillWith(Faction.OfPlayer, differenceToReachTarget, false, false);
+                SetBaseGoodwillTo(faction, targetGoodwill);
+            }
+        }
+
+        /// <summary>
+        /// Sets the faction's base goodwill with the player to exactly <paramref name="targetGoodwill"/>.
+        /// </summary>
+        /// <remarks>
+        /// TryAffectGoodwillWith adds a 25% bonus to changes that move goodwill towards the faction's natural goodwill,
+        /// so a single call can overshoot the target. The correction that follows either moves away from natural goodwill (no bonus, so exact),
+        /// or is so small that the bonus rounds to almost nothing, so this converges within a couple of steps.
+        /// We go through TryAffectGoodwillWith rather than setting the value directly, so that relation kinds (hostile/neutral/ally) get updated properly.
+        /// Base goodwill is used rather than GoodwillWith, because the latter is capped by goodwill situations (e.g. ideology) and may never reach the target.
+        /// </remarks>
+        protected static void SetBaseGoodwillTo(Faction faction, int targetGoodwill)
+        {
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                int difference = targetGoodwill - faction.BaseGoodwillWith(Faction.OfPlayer);
+                if (difference == 0)
+                {
+                    return;
+                }
+
+                int before = faction.BaseGoodwillWith(Faction.OfPlayer);
+                if (!faction.TryAffectGoodwillWith(Faction.OfPlayer, difference, false, false) || faction.BaseGoodwillWith(Faction.OfPlayer) == before)
+                {
+                    // Goodwill can't be changed for this faction (e.g. permanent enemy, or locked by a quest)
+                    return;
+                }
             }
         }
 

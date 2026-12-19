@@ -66,7 +66,7 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.Things
         {
             base.ExposeData();
             Scribe_Defs.Look(ref AnimalKind, nameof(AnimalKind));
-            Scribe_Values.Look(ref SpawnedAnimal, nameof(SpawnedAnimal));
+            Scribe_References.Look(ref SpawnedAnimal, nameof(SpawnedAnimal));
         }
     }
 }

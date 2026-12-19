@@ -50,7 +50,7 @@ namespace Rokk.Playwright.ScenParts
 
         private int CountColonists()
         {
-            return PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+            return PermanentPlayerPawns
                 .Count(p => !p.IsAnimal && !p.IsColonyMech);
         }
 

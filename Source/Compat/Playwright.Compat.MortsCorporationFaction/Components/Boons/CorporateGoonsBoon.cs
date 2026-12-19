@@ -34,6 +34,7 @@ namespace Rokk.Playwright.Compat.MortsCorporationFaction.Components.Boons
                 {
                     options.Add(new FloatMenuOption(royalTitleDef.LabelCap, () => RoyalTitle = royalTitleDef));
                 }
+                PlaywrightUtils.OpenFloatMenu(options);
             }
         }
 

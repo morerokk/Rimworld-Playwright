@@ -25,7 +25,8 @@ namespace Rokk.Playwright.ScenParts
         protected virtual IEnumerable<ThingDef> PossibleThingDefs()
         {
             return DefDatabase<ThingDef>.AllDefs
-                .Where((ThingDef d) => d.category == ThingCategory.Item || d.category == ThingCategory.Pawn);
+                .Where((ThingDef d) => SellItemsUtils.IsSellable(d))
+                .OrderBy((ThingDef d) => d.label);
         }
 
         protected virtual IEnumerable<FactionDef> PossibleFactionDefs()

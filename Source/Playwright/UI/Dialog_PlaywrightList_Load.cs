@@ -62,13 +62,23 @@ namespace Rokk.Playwright.UI
             if (Playwright != null)
             {
                 List<PlaywrightComponent> unavailableComponents = Playwright.GetUnavailableComponents();
-                if (unavailableComponents.Count > 0)
+                if (unavailableComponents.Count > 0 || Playwright.MissingComponentsOnLoad > 0)
                 {
-                    string unavailableSummary = string.Join(',', unavailableComponents.Select(c => c.Id));
-                    Log.Warning($"[Playwright] One or more components are currently unavailable after loading saved Playwright {filePath} and have been removed: {unavailableSummary}");
-                    Playwright.ClearUnavailableComponents();
+                    List<string> unavailableLines = unavailableComponents.Select(c => $"{c.NameTranslated} ({c.Id})").ToList();
+                    if (unavailableComponents.Count > 0)
+                    {
+                        string unavailableSummary = string.Join(',', unavailableComponents.Select(c => c.Id));
+                        Log.Warning($"[Playwright] One or more components are currently unavailable after loading saved Playwright {filePath} and have been removed: {unavailableSummary}");
+                        Playwright.ClearUnavailableComponents();
+                    }
 
-                    string unavailableSummaryReadable = string.Join("\r\n", unavailableComponents.Select(c => $"{c.NameTranslated} ({c.Id})"));
+                    // Components from mods that aren't loaded anymore were already stripped during loading, we only know how many there were.
+                    if (Playwright.MissingComponentsOnLoad > 0)
+                    {
+                        unavailableLines.Add("Playwright.WarningComponentsMissingMods".Translate(Playwright.MissingComponentsOnLoad));
+                    }
+
+                    string unavailableSummaryReadable = string.Join("\r\n", unavailableLines);
                     Find.WindowStack.Add(new InfoPopupWindow("Playwright.WarningComponentsUnavailable".Translate(unavailableSummaryReadable)));
                 }
             }

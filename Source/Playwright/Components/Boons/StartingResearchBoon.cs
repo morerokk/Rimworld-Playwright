@@ -98,6 +98,13 @@ namespace Rokk.Playwright.Components.Boons
         {
             base.ExposeData();
             Scribe_Collections.Look(ref ResearchProjects, nameof(ResearchProjects), LookMode.Def);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Defs from mods that are no longer loaded come back as null
+                ResearchProjects = ResearchProjects ?? new List<ResearchProjectDef>();
+                ResearchProjects.RemoveAll(def => def == null);
+            }
         }
     }
 }

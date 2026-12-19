@@ -24,7 +24,21 @@ namespace Rokk.Playwright.UI
     {
         private PlaywrightStructure PlaywrightStructure = PlaywrightStructure.CreateDefault();
         public Tabs ActiveTab { get; private set; } = Tabs.Intro;
-        public bool FormDirty { get; private set; } = false;
+        /// <summary>
+        /// Whether the playwright has changed since it was last saved, loaded or reset.
+        /// Works by comparing a serialized snapshot of the playwright, so it catches every change
+        /// (text fields, component settings, custom ScenParts) without every UI element having to report it.
+        /// Serializing is not free, so only check this on demand (closing, resetting), never every frame.
+        /// </summary>
+        public bool FormDirty
+        {
+            get
+            {
+                string snapshot = TakeSnapshot();
+                return snapshot.NullOrEmpty() || snapshot != CleanSnapshot;
+            }
+        }
+        private string CleanSnapshot;
         /// <summary>
         /// Used to track whether an error has occurred the last time the player tried to open the Ideoligion Editor.
         /// This usually works in vanilla, but it's necessarily janky due to having to generate a hidden throwaway world.
@@ -124,6 +138,29 @@ namespace Rokk.Playwright.UI
             this.AvailableSpecialConditionComponents = SpecialConditionComponent.GetAvailableSpecialConditions();
 
             this.CanGoToNewColonyScreenAfterwards = canGoToNewColonyScreenAfterwards;
+
+            MarkClean();
+        }
+
+        /// <summary>
+        /// Serializes the current playwright to a string. Returns an empty string if that fails.
+        /// </summary>
+        private string TakeSnapshot()
+        {
+            if (Scribe.mode != LoadSaveMode.Inactive)
+            {
+                return string.Empty;
+            }
+
+            return Scribe.saver.DebugOutputFor(this.PlaywrightStructure);
+        }
+
+        /// <summary>
+        /// Marks the current state of the playwright as "no unsaved changes".
+        /// </summary>
+        private void MarkClean()
+        {
+            CleanSnapshot = TakeSnapshot();
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -167,13 +204,9 @@ namespace Rokk.Playwright.UI
                     break;
                 case Tabs.CustomScenParts:
                     DrawCustomScenPartsTab(tabContentRect);
-                    // ScenParts can change their own settings, just assume that someone visiting the Custom tab may change something
-                    FormDirty = true;
                     break;
                 case Tabs.Summary:
                     DrawSummaryTab(tabContentRect);
-                    // We can't easily detect changes in a text input, just assume that someone visiting the Summary tab may change something
-                    FormDirty = true;
                     break;
                 case Tabs.ReviewAndSave:
                     DrawReviewAndSaveTab(tabContentRect);
@@ -407,7 +440,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedBoons.Add(boon);
                     SoundUtils.PlayAdd();
-                    FormDirty = true;
                 }
                 if (Mouse.IsOver(boonRect))
                 {
@@ -440,7 +472,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedBoons.Remove(boon);
                     SoundUtils.PlayRemove();
-                    FormDirty = true;
                 }
 
                 if (boon.HasHelp)
@@ -562,7 +593,6 @@ namespace Rokk.Playwright.UI
                 floatMenuOptions.Add(new FloatMenuOption(faction.NameTranslated, () =>
                 {
                     selectedFactions.Add(faction);
-                    FormDirty = true;
                 }));
             }
             PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
@@ -587,7 +617,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedFactions.Remove(faction);
                     SoundUtils.PlayRemove();
-                    FormDirty = true;
                 }
                 factionListing.GapLine(10f);
             }
@@ -636,7 +665,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedWinConditions.Add(winCondition);
                     SoundUtils.PlayAdd();
-                    FormDirty = true;
                 }
                 if (Mouse.IsOver(winConditionRect))
                 {
@@ -669,7 +697,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedWinConditions.Remove(winCondition);
                     SoundUtils.PlayRemove();
-                    FormDirty = true;
                 }
 
                 if (winCondition.HasHelp)
@@ -731,7 +758,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedSpecialConditions.Add(specialCondition);
                     SoundUtils.PlayAdd();
-                    FormDirty = true;
                 }
                 if (Mouse.IsOver(specialConditionRect))
                 {
@@ -764,7 +790,6 @@ namespace Rokk.Playwright.UI
                 {
                     selectedSpecialConditions.Remove(specialCondition);
                     SoundUtils.PlayRemove();
-                    FormDirty = true;
                 }
 
                 if (specialCondition.HasHelp)
@@ -855,7 +880,6 @@ namespace Rokk.Playwright.UI
                 {
                     PlaywrightStructure.CustomScenParts.Add(CustomScenPartUtils.MakeCustomScenPart(def, existingParts));
                     SoundUtils.PlayAdd();
-                    FormDirty = true;
                 }))
                 .ToList();
             PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
@@ -1012,8 +1036,8 @@ namespace Rokk.Playwright.UI
             Rect saveRect = new Rect(leftX, buttonY, ButtonWidth, ButtonHeight);
             if (Widgets.ButtonText(saveRect, "Save".Translate()))
             {
-                Find.WindowStack.Add(new Dialog_PlaywrightList_Save(this.PlaywrightStructure));
-                FormDirty = false;
+                // Only counts as saved once the file was actually written, not if the player cancels the save dialog
+                Find.WindowStack.Add(new Dialog_PlaywrightList_Save(this.PlaywrightStructure, MarkClean));
             }
 
             Rect loadRect = new Rect(saveRect.xMax + ButtonMargin, buttonY, ButtonWidth, ButtonHeight);
@@ -1022,7 +1046,7 @@ namespace Rokk.Playwright.UI
                 Find.WindowStack.Add(new Dialog_PlaywrightList_Load((PlaywrightStructure loadedStructure) =>
                 {
                     this.PlaywrightStructure = loadedStructure;
-                    FormDirty = false;
+                    MarkClean();
                 }));
             }
 
@@ -1066,7 +1090,7 @@ namespace Rokk.Playwright.UI
                 Scenario scenario = builder.MakeScenario(this.PlaywrightStructure, false);
                 Find.WindowStack.Add(new Dialog_ScenarioList_Save(scenario, () =>
                 {
-                    FormDirty = false;
+                    MarkClean();
                     if (!CanGoToNewColonyScreenAfterwards)
                     {
                         return;
@@ -1112,14 +1136,16 @@ namespace Rokk.Playwright.UI
         {
             if (!FormDirty)
             {
+                // Nothing was lost, so the new state (e.g. a freshly selected origin) counts as unchanged too
                 onConfirmed();
+                MarkClean();
                 return;
             }
 
             Find.WindowStack.Add(new ConfirmResetWindow(() =>
             {
                 onConfirmed();
-                FormDirty = false;
+                MarkClean();
             }));
         }
 

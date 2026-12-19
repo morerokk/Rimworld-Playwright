@@ -41,6 +41,13 @@ namespace Rokk.Playwright.ScenParts
         protected bool IsInCurrentGame => Current.ProgramState == ProgramState.Playing && Find.Scenario?.AllParts.Contains(this) == true;
 
         /// <summary>
+        /// All alive pawns of the player faction that count as permanent members of the colony:
+        /// excludes temporary quest lodgers and pawns in cryptosleep. Still includes animals and mechs, callers filter those as needed.
+        /// </summary>
+        protected static IEnumerable<Pawn> PermanentPlayerPawns => PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction_NoCryptosleep
+            .Where(p => !p.IsQuestLodger());
+
+        /// <summary>
         /// Text describing how far along the player is with this win condition, like "(12/30)".
         /// Guaranteed to only be called while <see cref="IsInCurrentGame"/> is true and the player hasn't won this part yet.
         /// </summary>

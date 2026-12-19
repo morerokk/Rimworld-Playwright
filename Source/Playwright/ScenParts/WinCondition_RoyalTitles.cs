@@ -104,7 +104,7 @@ namespace Rokk.Playwright.ScenParts
                 return new List<Pawn>();
             }
 
-            return PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+            return PermanentPlayerPawns
                 .Where(p => p.royalty != null)
                 .Where(p => p.royalty.AllTitlesInEffectForReading.Any(t => t.faction.def == Faction && t.def.seniority >= Title.seniority))
                 .ToList();

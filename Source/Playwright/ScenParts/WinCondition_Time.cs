@@ -70,7 +70,7 @@ namespace Rokk.Playwright.ScenParts
                 float daysPassed = (float)Find.TickManager.TicksGame / 60000f;
                 if (daysPassed >= Days)
                 {
-                    int aliveColonists = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+                    int aliveColonists = PermanentPlayerPawns
                         .Count(p => !p.IsAnimal);
                     if (aliveColonists > 0)
                     {

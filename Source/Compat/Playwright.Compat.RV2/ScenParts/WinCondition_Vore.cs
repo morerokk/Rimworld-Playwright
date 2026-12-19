@@ -140,6 +140,15 @@ namespace Rokk.Playwright.Compat.RV2.ScenParts
             return base.HasNullDefs() || Filter.HasNullDefs;
         }
 
+        protected override ScenPart CopyForEditingInner()
+        {
+            // The default copy is shallow, which would make the copy share its filter with the original:
+            // editing the copy in the scenario editor would then also change the original scenario.
+            WinCondition_Vore copy = (WinCondition_Vore)base.CopyForEditingInner();
+            copy.Filter = (Filter ?? new VoreFilter()).Copy();
+            return copy;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

@@ -132,7 +132,8 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.ScenParts
 
         public override bool HasNullDefs()
         {
-            return this.AnimalKind == null;
+            // A null AnimalKind is valid: it means "random pet".
+            return base.HasNullDefs();
         }
 
         public override void ExposeData()

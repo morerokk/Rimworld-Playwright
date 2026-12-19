@@ -67,17 +67,30 @@ namespace Rokk.Playwright.ScenParts
 
         protected virtual void AddHediff(Pawn p)
         {
-            BodyPartRecord brainBodyPart = p.health.hediffSet.GetBrain();
-            Hediff_Psylink hediff = (Hediff_Psylink)HediffMaker.MakeHediff(this.PsylinkHediff, p, brainBodyPart);
+            // Roll a whole level, every level in the range being equally likely.
+            // (Rounding a random float would give the two outermost levels only half the chance of the others.)
+            int minLevel = Mathf.Max(1, Mathf.RoundToInt(this.SeverityRange.min));
+            int maxLevel = Mathf.Clamp(Mathf.RoundToInt(this.SeverityRange.max), minLevel, Mathf.RoundToInt(this.MaxSeverity));
+            int targetLevel = Rand.RangeInclusive(minLevel, maxLevel);
 
-            // If you directly add a psylink hediff of X level, the pawn will only receive 1 psycast for that specific psylink level (so only Neuroquake for instance).
-            // We have to give them a level 1 psylink, and then change the level on it
-            // (This probably explains why shit was private access lol)
-            int level = Mathf.RoundToInt(this.SeverityRange.RandomInRange);
-            p.health.AddHediff(hediff, brainBodyPart, null, null);
-            if (level > 1)
+            // The pawn may already have a psylink, e.g. from a royal title that was assigned during generation.
+            // Adding a second psylink hediff would just get merged into the existing one, so upgrade the existing one instead.
+            // If the pawn's own psylink is already at or above the forced level, leave it alone (levels don't stack).
+            Hediff_Psylink hediff = p.GetMainPsylinkSource();
+            if (hediff == null)
             {
-                hediff.ChangeLevel(level - 1, false);
+                // If you directly add a psylink hediff of X level, the pawn will only receive 1 psycast for that specific psylink level (so only Neuroquake for instance).
+                // We have to give them a level 1 psylink, and then change the level on it
+                // (This probably explains why shit was private access lol)
+                BodyPartRecord brainBodyPart = p.health.hediffSet.GetBrain();
+                hediff = (Hediff_Psylink)HediffMaker.MakeHediff(this.PsylinkHediff, p, brainBodyPart);
+                p.health.AddHediff(hediff, brainBodyPart, null, null);
+            }
+
+            if (hediff.level < targetLevel)
+            {
+                // ChangeLevel grants the psycasts of every level in between, not just the final one
+                hediff.ChangeLevel(targetLevel - hediff.level, false);
             }
         }
 

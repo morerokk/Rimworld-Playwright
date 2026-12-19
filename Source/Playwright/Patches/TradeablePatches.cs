@@ -9,8 +9,7 @@ using Verse;
 namespace Rokk.Playwright.Patches
 {
     // When an item is sold to a trader, if there are any "Win condition: sell items" parts, notify those scenparts of the trade occurring.
-    // TODO: This only handles items, because pawns (prisoners, slaves) have their own implementation of ResolveTrade instead.
-    // Do we also have to handle prisoners/slaves? Could be fun tbh
+    // Pawns (prisoners, slaves, animals) have their own override of ResolveTrade, see Tradeable_Pawn_ResolveTradePatches below.
     [HarmonyPatchCategory(WinConditionPatchChecker.TradeCategory)]
     [HarmonyPatch(typeof(Tradeable), nameof(Tradeable.ResolveTrade))]
     public static class Tradeable_ResolveTradePatches
@@ -24,11 +23,17 @@ namespace Rokk.Playwright.Patches
         // Because ResolveTrade removes the sold Things from Tradeable.thingsColony,
         // we have to store it in a prefix and then read it out again in the postfix when the trade actually happened.
         [HarmonyPrefix]
-        static void Prefix(Tradeable __instance, out SoldThing __state)
+        internal static void Prefix(Tradeable __instance, out SoldThing __state)
         {
             __state = default;
 
             if (__instance.ActionToDo != TradeAction.PlayerSells)
+            {
+                return;
+            }
+
+            // Currency (silver) moving to the trader is the player paying for something they bought, not something being sold
+            if (__instance.IsCurrency || __instance.IsFavor)
             {
                 return;
             }
@@ -47,7 +52,7 @@ namespace Rokk.Playwright.Patches
         }
 
         [HarmonyPostfix]
-        static void Postfix(SoldThing __state)
+        internal static void Postfix(SoldThing __state)
         {
             if (__state.Def == null || __state.Count <= 0)
             {
@@ -74,6 +79,25 @@ namespace Rokk.Playwright.Patches
             {
                 part.NotifyThingSoldToTrader(__state.Def, __state.Count, TradeSession.trader.Faction);
             }
+        }
+    }
+
+    // Tradeable_Pawn overrides ResolveTrade without calling base, so it needs its own patch to count sold prisoners, slaves and animals.
+    // The pawn's race def (e.g. Human) is what counts as the "item" sold.
+    [HarmonyPatchCategory(WinConditionPatchChecker.TradeCategory)]
+    [HarmonyPatch(typeof(Tradeable_Pawn), nameof(Tradeable_Pawn.ResolveTrade))]
+    public static class Tradeable_Pawn_ResolveTradePatches
+    {
+        [HarmonyPrefix]
+        static void Prefix(Tradeable_Pawn __instance, out Tradeable_ResolveTradePatches.SoldThing __state)
+        {
+            Tradeable_ResolveTradePatches.Prefix(__instance, out __state);
+        }
+
+        [HarmonyPostfix]
+        static void Postfix(Tradeable_ResolveTradePatches.SoldThing __state)
+        {
+            Tradeable_ResolveTradePatches.Postfix(__state);
         }
     }
 }

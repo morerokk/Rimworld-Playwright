@@ -63,6 +63,13 @@ namespace Rokk.Playwright.Components.SpecialConditions
         {
             base.ExposeData();
             Scribe_Collections.Look(ref DisabledIncidents, nameof(DisabledIncidents), LookMode.Def);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Defs from mods that are no longer loaded come back as null
+                DisabledIncidents = DisabledIncidents ?? new List<IncidentDef>();
+                DisabledIncidents.RemoveAll(def => def == null);
+            }
         }
     }
 }

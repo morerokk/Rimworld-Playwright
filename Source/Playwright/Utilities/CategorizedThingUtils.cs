@@ -12,50 +12,54 @@ namespace Rokk.Playwright.Utilities
     /// </summary>
     public static class CategorizedThingUtils
     {
-        public static IEnumerable<ThingDef> GetItems()
+        /// <param name="filter">Optional extra condition that a thing must also meet, on top of being allowed in scenarios.</param>
+        public static IEnumerable<ThingDef> GetItems(Func<ThingDef, bool> filter = null)
         {
             return DefDatabase<ThingDef>.AllDefs
-                .Where(thing => IsThingAllowedInScenarios(thing));
+                .Where(thing => IsAllowed(thing, filter));
         }
 
-        public static IEnumerable<ThingCategoryDef> GetRootCategories()
+        /// <param name="filter">Optional extra condition that a thing must also meet, on top of being allowed in scenarios.</param>
+        public static IEnumerable<ThingCategoryDef> GetRootCategories(Func<ThingDef, bool> filter = null)
         {
             return DefDatabase<ThingCategoryDef>.AllDefs
                 .Where(category => category.parent != null && category.parent.defName == "Root")
-                .Where(category => category.DescendantThingDefs.Any(thing => IsThingAllowedInScenarios(thing)));
+                .Where(category => category.DescendantThingDefs.Any(thing => IsAllowed(thing, filter)));
         }
 
-        public static IEnumerable<ThingDef> GetThingDefsByCategory(ThingCategoryDef thingCategoryDef)
+        /// <param name="filter">Optional extra condition that a thing must also meet, on top of being allowed in scenarios.</param>
+        public static IEnumerable<ThingDef> GetThingDefsByCategory(ThingCategoryDef thingCategoryDef, Func<ThingDef, bool> filter = null)
         {
             return thingCategoryDef.DescendantThingDefs
-                .Where(thing => IsThingAllowedInScenarios(thing));
+                .Where(thing => IsAllowed(thing, filter));
         }
 
-        public static List<FloatMenuOption> GetItemCategoryOptions(Action<ThingDef> onSelected)
+        /// <param name="filter">Optional extra condition that a thing must also meet, on top of being allowed in scenarios.</param>
+        public static List<FloatMenuOption> GetItemCategoryOptions(Action<ThingDef> onSelected, Func<ThingDef, bool> filter = null)
         {
             var options = new List<FloatMenuOption>();
-            foreach (ThingCategoryDef category in GetRootCategories())
+            foreach (ThingCategoryDef category in GetRootCategories(filter))
             {
                 options.Add(new FloatMenuOption(category.LabelCap, () =>
                 {
                     SoundUtils.PlayClick();
-                    PlaywrightUtils.OpenFloatMenu(GetItemOptionsByCategory(category, onSelected));
+                    PlaywrightUtils.OpenFloatMenu(GetItemOptionsByCategory(category, onSelected, filter));
                 }));
             }
 
             options.Add(new FloatMenuOption("Playwright.CategoryAll".Translate(), () =>
             {
                 SoundUtils.PlayClick();
-                PlaywrightUtils.OpenFloatMenu(GetItemOptionsAll(onSelected));
+                PlaywrightUtils.OpenFloatMenu(GetItemOptionsAll(onSelected, filter));
             }));
 
             return options;
         }
 
-        public static List<FloatMenuOption> GetItemOptionsByCategory(ThingCategoryDef category, Action<ThingDef> onSelected)
+        public static List<FloatMenuOption> GetItemOptionsByCategory(ThingCategoryDef category, Action<ThingDef> onSelected, Func<ThingDef, bool> filter = null)
         {
             var options = new List<FloatMenuOption>();
-            foreach (ThingDef thing in GetThingDefsByCategory(category))
+            foreach (ThingDef thing in GetThingDefsByCategory(category, filter))
             {
                 options.Add(new FloatMenuOption(thing.LabelCap, () =>
                 {
@@ -67,10 +71,10 @@ namespace Rokk.Playwright.Utilities
             return options;
         }
 
-        public static List<FloatMenuOption> GetItemOptionsAll(Action<ThingDef> onSelected)
+        public static List<FloatMenuOption> GetItemOptionsAll(Action<ThingDef> onSelected, Func<ThingDef, bool> filter = null)
         {
             var options = new List<FloatMenuOption>();
-            foreach (ThingDef thing in GetItems())
+            foreach (ThingDef thing in GetItems(filter))
             {
                 options.Add(new FloatMenuOption(thing.LabelCap, () =>
                 {
@@ -80,6 +84,11 @@ namespace Rokk.Playwright.Utilities
             }
 
             return options;
+        }
+
+        private static bool IsAllowed(ThingDef thingDef, Func<ThingDef, bool> filter)
+        {
+            return IsThingAllowedInScenarios(thingDef) && (filter == null || filter(thingDef));
         }
 
         public static bool IsThingAllowedInScenarios(ThingDef thingDef)

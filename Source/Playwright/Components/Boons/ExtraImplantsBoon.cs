@@ -22,7 +22,7 @@ namespace Rokk.Playwright.Components.Boons
                 .Where(hediffDef => hediffDef.countsAsAddedPartOrImplant);
         }
 
-        private List<BodyPartDef> GetBodyPartsForHediff(HediffDef hediff)
+        private static List<BodyPartDef> GetBodyPartsForHediff(HediffDef hediff)
         {
             var list = new List<BodyPartDef>();
             if (hediff == null)
@@ -37,7 +37,28 @@ namespace Rokk.Playwright.Components.Boons
                 return list;
             }
 
-            return recipe.appliedOnFixedBodyParts;
+            return recipe.appliedOnFixedBodyParts ?? list;
+        }
+
+        /// <summary>
+        /// The body part an implant should go on: <paramref name="current"/> if the hediff can still be installed there,
+        /// otherwise the first body part it can be installed on. Null if the hediff isn't installed on a specific body part.
+        /// </summary>
+        /// <remarks>
+        /// A forced implant without a body part, for a hediff that needs one, is considered broken by the game and gets deleted when the scenario is loaded.
+        /// </remarks>
+        public static BodyPartDef GetValidBodyPart(HediffDef hediff, BodyPartDef current)
+        {
+            return GetValidBodyPart(GetBodyPartsForHediff(hediff), current);
+        }
+
+        private static BodyPartDef GetValidBodyPart(List<BodyPartDef> allowedBodyParts, BodyPartDef current)
+        {
+            if (current != null && allowedBodyParts.Contains(current))
+            {
+                return current;
+            }
+            return allowedBodyParts.FirstOrDefault();
         }
 
         private bool HasRightSide(BodyPartDef bodyPart)
@@ -94,11 +115,11 @@ namespace Rokk.Playwright.Components.Boons
                         // Still helpful I guess, probably better with dedicated mods that change icons.
                         if (hediffDef.spawnThingOnRemoved != null)
                         {
-                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.Hediff = hediffDef, hediffDef.spawnThingOnRemoved.uiIcon, hediffDef.spawnThingOnRemoved.uiIconColor));
+                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.SetHediff(hediffDef), hediffDef.spawnThingOnRemoved.uiIcon, hediffDef.spawnThingOnRemoved.uiIconColor));
                         }
                         else
                         {
-                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.Hediff = hediffDef));
+                            options.Add(new FloatMenuOption(hediffDef.LabelCap, () => implant.SetHediff(hediffDef)));
                         }
                     }
                     SoundUtils.PlayClick();
@@ -107,6 +128,8 @@ namespace Rokk.Playwright.Components.Boons
 
                 // Bodypart (only if the Hediff supports it)
                 var bodyParts = GetBodyPartsForHediff(implant.Hediff);
+                // Never leave the implant without a valid body part, the scenario part would be broken otherwise
+                implant.BodyPart = GetValidBodyPart(bodyParts, implant.BodyPart);
                 if (bodyParts.Count > 1)
                 {
                     Rect bodyPartRect = new Rect(rect);
@@ -122,10 +145,6 @@ namespace Rokk.Playwright.Components.Boons
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
                     }
-                }
-                else
-                {
-                    implant.BodyPart = bodyParts.FirstOrDefault();
                 }
 
                 // Side (only if the Bodypart is mirrored)
@@ -176,20 +195,21 @@ namespace Rokk.Playwright.Components.Boons
                     continue;
                 }
 
+                BodyPartDef bodyPart = GetValidBodyPart(implant.Hediff, implant.BodyPart);
                 switch (implant.Side)
                 {
                     case ExtraImplantEntry.ImplantSide.Left:
-                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, implant.BodyPart, ForcedImplant.ImplantSide.Left));
+                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, bodyPart, ForcedImplant.ImplantSide.Left));
                         break;
                     case ExtraImplantEntry.ImplantSide.Right:
-                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, implant.BodyPart, ForcedImplant.ImplantSide.Right));
+                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, bodyPart, ForcedImplant.ImplantSide.Right));
                         break;
                     case ExtraImplantEntry.ImplantSide.Random:
-                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, implant.BodyPart, ForcedImplant.ImplantSide.Random));
+                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, bodyPart, ForcedImplant.ImplantSide.Random));
                         break;
                     case ExtraImplantEntry.ImplantSide.Both:
-                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, implant.BodyPart, ForcedImplant.ImplantSide.Left));
-                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, implant.BodyPart, ForcedImplant.ImplantSide.Right));
+                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, bodyPart, ForcedImplant.ImplantSide.Left));
+                        scenarioParts.Add(ScenPartUtils.MakeForcedImplantPart(implant.Hediff, 1f, PawnGenerationContext.PlayerStarter, bodyPart, ForcedImplant.ImplantSide.Right));
                         break;
                 }
             }
@@ -211,11 +231,25 @@ namespace Rokk.Playwright.Components.Boons
             public string BodyPartLabel => BodyPart != null ? BodyPart.LabelCap.ToString() : "Playwright.Components.Boons.ExtraImplants.SelectBodyPart".Translate().ToString();
             public string SideLabel => $"Playwright.Components.Boons.ExtraImplants.Side.{Side}".Translate();
 
+            /// <summary>
+            /// Changes the hediff, keeping the current body part if the new hediff can be installed there too, otherwise picking the first valid one.
+            /// </summary>
+            public void SetHediff(HediffDef hediff)
+            {
+                Hediff = hediff;
+                BodyPart = GetValidBodyPart(hediff, BodyPart);
+            }
+
             public void ExposeData()
             {
                 Scribe_Defs.Look(ref Hediff, nameof(Hediff));
                 Scribe_Defs.Look(ref BodyPart, nameof(BodyPart));
                 Scribe_Values.Look(ref Side, nameof(Side));
+
+                if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                {
+                    BodyPart = GetValidBodyPart(Hediff, BodyPart);
+                }
             }
 
             public enum ImplantSide

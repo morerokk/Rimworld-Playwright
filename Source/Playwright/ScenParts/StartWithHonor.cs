@@ -106,6 +106,12 @@ namespace Rokk.Playwright.ScenParts
         private List<Faction> GetApplicableFactions()
         {
             List<Faction> factions = new List<Faction>();
+            if (FactionToStartWithHonorFor == null)
+            {
+                // Part was added (by hand or by scenario randomization) without picking a faction. Nothing to do.
+                return factions;
+            }
+
             foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
             {
                 if (faction.def == FactionToStartWithHonorFor)
@@ -119,6 +125,15 @@ namespace Rokk.Playwright.ScenParts
                 Log.Error($"[Playwright] {nameof(StartWithHonor)}: Failed to find selected faction to award honor for. Faction was {FactionToStartWithHonorFor.LabelCap}");
             }
             return factions;
+        }
+
+        public override void Randomize()
+        {
+            base.Randomize();
+            if (FactionToStartWithHonorFor == null)
+            {
+                GetAllowedFactions().TryRandomElement(out FactionToStartWithHonorFor);
+            }
         }
 
         public override void ExposeData()

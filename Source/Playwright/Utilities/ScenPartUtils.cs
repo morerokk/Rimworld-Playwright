@@ -124,6 +124,9 @@ namespace Rokk.Playwright.Utilities
             FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "count");
             countInfo.SetValue(startingAnimalPart, count);
 
+            FieldInfo bondChanceInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "bondToRandomPlayerPawnChance");
+            bondChanceInfo.SetValue(startingAnimalPart, bondToRandomPlayerPawnChance);
+
             return startingAnimalPart;
         }
 
@@ -204,7 +207,7 @@ namespace Rokk.Playwright.Utilities
             NoNeutralFactionsExcept part = (NoNeutralFactionsExcept)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.Playwright_NoNeutralFactionsExcept);
             if (factionsToKeep != null)
             {
-                part.ExceptFactions = factionsToKeep;
+                part.ExceptFactions = new List<FactionDef>(factionsToKeep);
             }
             return part;
         }
@@ -214,7 +217,7 @@ namespace Rokk.Playwright.Utilities
             NoHostileFactionsExcept part = (NoHostileFactionsExcept)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.Playwright_NoHostileFactionsExcept);
             if (factionsToKeep != null)
             {
-                part.ExceptFactions = factionsToKeep;
+                part.ExceptFactions = new List<FactionDef>(factionsToKeep);
             }
             return part;
         }
@@ -510,7 +513,7 @@ namespace Rokk.Playwright.Utilities
         {
             ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes part = (ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.ConfigurePawnsXenotypes);
             part.pawnChoiceCount = pawnChoiceCount;
-            part.xenotypeCounts = xenotypeCounts;
+            part.xenotypeCounts = CopyXenotypeCounts(xenotypeCounts);
             return part;
         }
 
@@ -518,7 +521,7 @@ namespace Rokk.Playwright.Utilities
         {
             ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs part = (ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.ConfigurePawnsKindDefs);
             part.pawnChoiceCount = pawnChoiceCount;
-            part.kindCounts = pawnKindCounts;
+            part.kindCounts = CopyPawnKindCounts(pawnKindCounts);
             return part;
         }
 
@@ -526,8 +529,94 @@ namespace Rokk.Playwright.Utilities
         {
             ScenPart_ConfigPage_ConfigureStartingPawns_Mutants part = (ScenPart_ConfigPage_ConfigureStartingPawns_Mutants)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.ConfigurePawnsMutants);
             part.pawnChoiceCount = pawnChoiceCount;
-            part.mutantCounts = mutantCounts;
+            part.mutantCounts = CopyMutantCounts(mutantCounts);
             return part;
+        }
+
+        /// <summary>
+        /// Returns the stuff a thing should be made of.
+        /// Null if the thing isn't made from stuff. Otherwise <paramref name="currentStuff"/> if it's still allowed for this thing,
+        /// or a sane default (the game's default stuff for the thing, or else the first allowed stuff alphabetically).
+        /// </summary>
+        /// <remarks>
+        /// Scenario parts for a stuffable thing without stuff are considered broken by the game and get deleted when the scenario is loaded.
+        /// </remarks>
+        public static ThingDef GetValidStuffFor(ThingDef thing, ThingDef currentStuff = null)
+        {
+            if (thing == null || !thing.MadeFromStuff)
+            {
+                return null;
+            }
+
+            List<ThingDef> allowedStuff = GenStuff.AllowedStuffsFor(thing).ToList();
+            if (currentStuff != null && allowedStuff.Contains(currentStuff))
+            {
+                return currentStuff;
+            }
+
+            ThingDef defaultStuff = GenStuff.DefaultStuffFor(thing);
+            if (defaultStuff != null && allowedStuff.Contains(defaultStuff))
+            {
+                return defaultStuff;
+            }
+
+            return allowedStuff.OrderBy(stuff => stuff.label).FirstOrDefault();
+        }
+
+        // The count lists below are deep-copied so that whatever is done to a generated part
+        // (boons adding/removing entries, changing counts) never leaks back into the source list,
+        // which may be a component's saved settings or a ScenarioDef's live data.
+
+        public static List<XenotypeCount> CopyXenotypeCounts(List<XenotypeCount> source)
+        {
+            if (source == null)
+            {
+                return new List<XenotypeCount>();
+            }
+
+            return source.Select(x => new XenotypeCount()
+            {
+                xenotype = x.xenotype,
+                count = x.count,
+                countBuffer = x.countBuffer,
+                requiredAtStart = x.requiredAtStart,
+                allowedDevelopmentalStages = x.allowedDevelopmentalStages,
+                description = x.description
+            }).ToList();
+        }
+
+        public static List<PawnKindCount> CopyPawnKindCounts(List<PawnKindCount> source)
+        {
+            if (source == null)
+            {
+                return new List<PawnKindCount>();
+            }
+
+            return source.Select(x => new PawnKindCount()
+            {
+                kindDef = x.kindDef,
+                count = x.count,
+                countBuffer = x.countBuffer,
+                requiredAtStart = x.requiredAtStart
+            }).ToList();
+        }
+
+        public static List<MutantCount> CopyMutantCounts(List<MutantCount> source)
+        {
+            if (source == null)
+            {
+                return new List<MutantCount>();
+            }
+
+            return source.Select(x => new MutantCount()
+            {
+                mutant = x.mutant,
+                count = x.count,
+                countBuffer = x.countBuffer,
+                requiredAtStart = x.requiredAtStart,
+                allowedDevelopmentalStages = x.allowedDevelopmentalStages,
+                description = x.description
+            }).ToList();
         }
 
         public static ScenPart_PlayerFaction MakePlayerFactionPart(FactionDef playerFaction = null)

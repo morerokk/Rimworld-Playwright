@@ -68,6 +68,7 @@ Check the log for more details.</Playwright.ErrorOpeningIdeoligionEditor>
  <Playwright.WarningComponentsUnavailable>One or more components are currently unavailable after loading the saved Playwright and have been removed:
 
 {0}</Playwright.WarningComponentsUnavailable>
+ <Playwright.WarningComponentsMissingMods>{0} component(s) from mods that are no longer active</Playwright.WarningComponentsMissingMods>
  <Playwright.CategoryAll>(All)</Playwright.CategoryAll>
  <Playwright.PleaseSelectFromFloatMenu>Select...</Playwright.PleaseSelectFromFloatMenu>
  <Playwright.SelectThing>Select item...</Playwright.SelectThing>
@@ -322,9 +323,11 @@ Consider these long-term goals to strive for during your playthrough.</Playwrigh
 
  <Playwright.Components.WinConditions.SellItems>Sell Items</Playwright.Components.WinConditions.SellItems>
  <Playwright.Components.WinConditions.SellItems.DescriptionShort>Sell the required items.</Playwright.Components.WinConditions.SellItems.DescriptionShort>
- <Playwright.Components.WinConditions.SellItems.Description>Sell the required item(s) to traders. You win when you have sold enough of at least one item type to traders across your playthrough.</Playwright.Components.WinConditions.SellItems.Description>
+ <Playwright.Components.WinConditions.SellItems.Description>Sell the required items or pawns to traders. You win when you have sold enough of at least one item type to traders across your playthrough.</Playwright.Components.WinConditions.SellItems.Description>
  <Playwright.Components.WinConditions.SellItems.Add>Add item</Playwright.Components.WinConditions.SellItems.Add>
  <Playwright.Components.WinConditions.SellItems.AnyFaction>Any Faction</Playwright.Components.WinConditions.SellItems.AnyFaction>
+ <Playwright.Components.WinConditions.SellItems.CategoryPeople>People (prisoners, slaves)</Playwright.Components.WinConditions.SellItems.CategoryPeople>
+ <Playwright.Components.WinConditions.SellItems.CategoryAnimals>Animals</Playwright.Components.WinConditions.SellItems.CategoryAnimals>
  
  <Playwright.Tabs.SpecialConditions.Welcome>Choose any special conditions to add to your scenario.</Playwright.Tabs.SpecialConditions.Welcome>
  <!-- Special conditions -->

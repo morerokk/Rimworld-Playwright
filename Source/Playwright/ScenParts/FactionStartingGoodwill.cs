@@ -8,7 +8,7 @@ namespace Rokk.Playwright.ScenParts
     {
         public override string Summary(Scenario scen)
         {
-            return "Playwright.ScenParts.FactionStartingGoodwill.Summary".Translate(FactionToAffect.label, Goodwill);
+            return "Playwright.ScenParts.FactionStartingGoodwill.Summary".Translate(FactionToAffect?.label ?? "-", Goodwill);
         }
 
         protected override void DoHelpButton()

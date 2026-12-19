@@ -308,7 +308,7 @@ namespace Rokk.Playwright.Components.Origins
 
             foreach (XenotypeCount xenotypeCount in PawnXenotypeCounts.ToList())
             {
-                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref xenotypeCount.count, ref xenotypeCount.countBuffer, PawnChoiceCount);
+                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref xenotypeCount.count, ref xenotypeCount.countBuffer, 1, PawnChoiceCount);
                 Rect deleteButtonRect = originContentListing.GetRect(0f);
                 deleteButtonRect.height = 25f;
                 if (originContentListing.ButtonText(xenotypeCount.xenotype.LabelCap, widthPct: 0.75f))
@@ -363,7 +363,7 @@ namespace Rokk.Playwright.Components.Origins
 
             foreach (PawnKindCount pawnKindCount in PawnKindCounts.ToList())
             {
-                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref pawnKindCount.count, ref pawnKindCount.countBuffer, PawnChoiceCount);
+                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref pawnKindCount.count, ref pawnKindCount.countBuffer, 1, PawnChoiceCount);
                 Rect deleteButtonRect = originContentListing.GetRect(0f);
                 deleteButtonRect.height = 25f;
                 if (originContentListing.ButtonText(pawnKindCount.kindDef.LabelCap, widthPct: 0.75f))
@@ -418,7 +418,7 @@ namespace Rokk.Playwright.Components.Origins
 
             foreach (MutantCount mutantCount in PawnMutantCounts.ToList())
             {
-                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref mutantCount.count, ref mutantCount.countBuffer, PawnChoiceCount);
+                originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref mutantCount.count, ref mutantCount.countBuffer, 1, PawnChoiceCount);
                 Rect deleteButtonRect = originContentListing.GetRect(0f);
                 deleteButtonRect.height = 25f;
                 if (originContentListing.ButtonText(GetMutantLabel(mutantCount.mutant), widthPct: 0.75f))
@@ -485,7 +485,7 @@ namespace Rokk.Playwright.Components.Origins
                 {
                     if (Core.Settings.CategorizeItemSelectors)
                     {
-                        List<FloatMenuOption> options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.Thing = thingDef);
+                        List<FloatMenuOption> options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.SetThing(thingDef));
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
                     }
@@ -494,7 +494,7 @@ namespace Rokk.Playwright.Components.Origins
                         var options = new List<FloatMenuOption>();
                         foreach (ThingDef thingDef in PossibleThingDefs())
                         {
-                            options.Add(new FloatMenuOption(thingDef.LabelCap, () => item.Thing = thingDef, thingDef.uiIcon, thingDef.uiIconColor));
+                            options.Add(new FloatMenuOption(thingDef.LabelCap, () => item.SetThing(thingDef), thingDef.uiIcon, thingDef.uiIconColor));
                         }
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
@@ -596,20 +596,20 @@ namespace Rokk.Playwright.Components.Origins
             // Set arrival method
             scenarioParts.Add(ScenPartUtils.MakePlayerPawnsArriveMethodPart(ArriveMethod));
 
-            // Add starting things
-            foreach (var startingThing in StartingThings)
+            // Add starting things. Entries where no thing was picked yet are skipped, the game would consider those parts broken.
+            foreach (var startingThing in StartingThings.Where(t => t.Thing != null))
             {
-                scenarioParts.Add(ScenPartUtils.MakeStartingThingDefinedPart(startingThing.Thing, startingThing.Stuff, startingThing.Count, startingThing.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeStartingThingDefinedPart(startingThing.Thing, ScenPartUtils.GetValidStuffFor(startingThing.Thing, startingThing.Stuff), startingThing.Count, startingThing.Quality));
             }
             // Add scattered nearby things
-            foreach (var scatteredNearbyThing in ScatteredNearbyThings)
+            foreach (var scatteredNearbyThing in ScatteredNearbyThings.Where(t => t.Thing != null))
             {
-                scenarioParts.Add(ScenPartUtils.MakeScatterThingsNearPlayerPart(scatteredNearbyThing.Thing, scatteredNearbyThing.Stuff, scatteredNearbyThing.Count, scatteredNearbyThing.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeScatterThingsNearPlayerPart(scatteredNearbyThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredNearbyThing.Thing, scatteredNearbyThing.Stuff), scatteredNearbyThing.Count, scatteredNearbyThing.Quality));
             }
             // Add scattered anywhere things
-            foreach (var scatteredAnywhereThing in ScatteredAnywhereThings)
+            foreach (var scatteredAnywhereThing in ScatteredAnywhereThings.Where(t => t.Thing != null))
             {
-                scenarioParts.Add(ScenPartUtils.MakeScatterThingsAnywherePart(scatteredAnywhereThing.Thing, scatteredAnywhereThing.Stuff, scatteredAnywhereThing.Count, scatteredAnywhereThing.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeScatterThingsAnywherePart(scatteredAnywhereThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredAnywhereThing.Thing, scatteredAnywhereThing.Stuff), scatteredAnywhereThing.Count, scatteredAnywhereThing.Quality));
             }
         }
 
@@ -638,19 +638,19 @@ namespace Rokk.Playwright.Components.Origins
                 {
                     var configPageXenotypes = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes;
                     ConfigPage = ConfigPageType.Xenotypes;
-                    PawnXenotypeCounts = configPageXenotypes.xenotypeCounts;
+                    PawnXenotypeCounts = ScenPartUtils.CopyXenotypeCounts(configPageXenotypes.xenotypeCounts);
                 }
                 else if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs)
                 {
                     var configPageKindDefs = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs;
                     ConfigPage = ConfigPageType.PawnKinds;
-                    PawnKindCounts = configPageKindDefs.kindCounts;
+                    PawnKindCounts = ScenPartUtils.CopyPawnKindCounts(configPageKindDefs.kindCounts);
                 }
                 else if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns_Mutants)
                 {
                     var configPageMutants = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_Mutants;
                     ConfigPage = ConfigPageType.Mutants;
-                    PawnMutantCounts = configPageMutants.mutantCounts;
+                    PawnMutantCounts = ScenPartUtils.CopyMutantCounts(configPageMutants.mutantCounts);
                 }
             }
 
@@ -771,6 +771,15 @@ namespace Rokk.Playwright.Components.Origins
 
             PawnChoiceCountBuffer = PawnChoiceCount.ToString();
             PawnCountBuffer = PawnCount.ToString();
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Xenotypes and pawn kinds from mods (or DLCs) that are no longer loaded come back as null.
+                // (A null mutant is valid, it means a regular colonist, so mutants are left alone.)
+                PawnXenotypeCounts?.RemoveAll(x => x == null || x.xenotype == null);
+                PawnKindCounts?.RemoveAll(x => x == null || x.kindDef == null);
+                PawnMutantCounts?.RemoveAll(x => x == null);
+            }
         }
 
         public enum ConfigPageType
@@ -799,6 +808,15 @@ namespace Rokk.Playwright.Components.Origins
             public string StuffLabel => Stuff != null ? Stuff.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectStuff".Translate().ToString();
             public string QualityLabel => Quality != null ? Quality.Value.GetLabel().CapitalizeFirst() : "Default".Translate().CapitalizeFirst().ToString();
 
+            /// <summary>
+            /// Changes the thing, keeping the current stuff if the new thing can still be made from it, otherwise picking a default stuff.
+            /// </summary>
+            public void SetThing(ThingDef thing)
+            {
+                Thing = thing;
+                Stuff = ScenPartUtils.GetValidStuffFor(thing, Stuff);
+            }
+
             public void ExposeData()
             {
                 Scribe_Defs.Look(ref Thing, nameof(Thing));
@@ -806,6 +824,12 @@ namespace Rokk.Playwright.Components.Origins
                 Scribe_Values.Look(ref Quality, nameof(Quality));
                 Scribe_Values.Look(ref Count, nameof(Count));
                 CountBuffer = Count.ToString();
+
+                if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                {
+                    // Older saves (or a removed stuff mod) can have a stuffable thing without valid stuff
+                    Stuff = ScenPartUtils.GetValidStuffFor(Thing, Stuff);
+                }
             }
         }
     }

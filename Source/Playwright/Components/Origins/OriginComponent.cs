@@ -178,7 +178,7 @@ namespace Rokk.Playwright.Components.Origins
                 StringBuilder sb = new StringBuilder("Playwright.DefaultAllies".Translate());
                 foreach (FactionComponent faction in defaultAllies)
                 {
-                    sb.Append(Environment.NewLine + "- " + faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated);
+                    sb.Append(Environment.NewLine + "- " + (faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated));
                 }
                 originContentListing.Label(sb.ToString());
             }
@@ -192,7 +192,7 @@ namespace Rokk.Playwright.Components.Origins
                 StringBuilder sb = new StringBuilder("Playwright.DefaultNeutrals".Translate());
                 foreach (FactionComponent faction in defaultNeutrals)
                 {
-                    sb.Append(Environment.NewLine + "- " + faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated);
+                    sb.Append(Environment.NewLine + "- " + (faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated));
                 }
                 originContentListing.Label(sb.ToString());
             }
@@ -206,7 +206,7 @@ namespace Rokk.Playwright.Components.Origins
                 StringBuilder sb = new StringBuilder("Playwright.DefaultEnemies".Translate());
                 foreach (FactionComponent faction in defaultEnemies)
                 {
-                    sb.Append(Environment.NewLine + "- " + faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated);
+                    sb.Append(Environment.NewLine + "- " + (faction.FactionDef?.LabelCap.ToString() ?? faction.NameTranslated));
                 }
                 originContentListing.Label(sb.ToString());
             }

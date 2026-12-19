@@ -7,6 +7,7 @@ namespace Rokk.Playwright.DefOfs
     public static class RoyalTitleDefOf
     {
         // Things that are in the base game but have not been added to a DefOf
+        [MayRequireRoyalty]
         public static RoyalTitleDef Yeoman; // Is actually novice
     }
 }

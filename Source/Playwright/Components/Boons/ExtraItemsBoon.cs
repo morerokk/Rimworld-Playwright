@@ -64,7 +64,7 @@ namespace Rokk.Playwright.Components.Boons
                 {
                     if (Core.Settings.CategorizeItemSelectors)
                     {
-                        var options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.Thing = thingDef);
+                        var options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.SetThing(thingDef));
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
                     }
@@ -73,7 +73,7 @@ namespace Rokk.Playwright.Components.Boons
                         var options = new List<FloatMenuOption>();
                         foreach (ThingDef thingDef in PossibleThingDefs())
                         {
-                            options.Add(new FloatMenuOption(thingDef.LabelCap, () => item.Thing = thingDef, thingDef.uiIcon, thingDef.uiIconColor));
+                            options.Add(new FloatMenuOption(thingDef.LabelCap, () => item.SetThing(thingDef), thingDef.uiIcon, thingDef.uiIconColor));
                         }
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
@@ -150,7 +150,7 @@ namespace Rokk.Playwright.Components.Boons
                     Log.WarningOnce("[Playwright] Extra items boon: item thing was null", 595001);
                     continue;
                 }
-                scenarioParts.Add(ScenPartUtils.MakeStartingThingDefinedPart(item.Thing, item.Stuff, item.Count, item.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeStartingThingDefinedPart(item.Thing, ScenPartUtils.GetValidStuffFor(item.Thing, item.Stuff), item.Count, item.Quality));
             }
         }
 
@@ -178,6 +178,15 @@ namespace Rokk.Playwright.Components.Boons
             public string StuffLabel => Stuff != null ? Stuff.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectStuff".Translate().ToString();
             public string QualityLabel => Quality != null ? Quality.Value.GetLabel().CapitalizeFirst() : "Default".Translate().CapitalizeFirst().ToString();
 
+            /// <summary>
+            /// Changes the thing, keeping the current stuff if the new thing can still be made from it, otherwise picking a default stuff.
+            /// </summary>
+            public void SetThing(ThingDef thing)
+            {
+                Thing = thing;
+                Stuff = ScenPartUtils.GetValidStuffFor(thing, Stuff);
+            }
+
             public void ExposeData()
             {
                 Scribe_Defs.Look(ref Thing, nameof(Thing));
@@ -185,6 +194,12 @@ namespace Rokk.Playwright.Components.Boons
                 Scribe_Values.Look(ref Quality, nameof(Quality));
                 Scribe_Values.Look(ref Count, nameof(Count));
                 CountBuffer = Count.ToString();
+
+                if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                {
+                    // Older saves (or a removed stuff mod) can have a stuffable thing without valid stuff
+                    Stuff = ScenPartUtils.GetValidStuffFor(Thing, Stuff);
+                }
             }
         }
     }

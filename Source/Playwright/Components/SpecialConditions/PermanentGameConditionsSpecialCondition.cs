@@ -57,6 +57,13 @@ namespace Rokk.Playwright.Components.SpecialConditions
         {
             base.ExposeData();
             Scribe_Collections.Look(ref PermanentGameConditions, nameof(PermanentGameConditions), LookMode.Def);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Defs from mods that are no longer loaded come back as null
+                PermanentGameConditions = PermanentGameConditions ?? new List<GameConditionDef>();
+                PermanentGameConditions.RemoveAll(def => def == null);
+            }
         }
     }
 }

@@ -9,14 +9,18 @@ namespace Rokk.Playwright.UI
     public class Dialog_PlaywrightList_Save : Dialog_PlaywrightFileList
     {
         private PlaywrightStructure Playwright;
+        private Action OnSaved;
 
         protected override bool ShouldDoTypeInField => true;
 
-        public Dialog_PlaywrightList_Save(PlaywrightStructure playwright)
+        /// <param name="onSaved">Called after the playwright has been successfully written to disk. Not called if the player cancels.</param>
+        public Dialog_PlaywrightList_Save(PlaywrightStructure playwright, Action onSaved = null)
         {
             this.Playwright = playwright;
+            this.OnSaved = onSaved;
             this.interactButLabel = "OverwriteButton".Translate();
-            this.typingName = this.Playwright.Origin.NameTranslated;
+            // Origin can be null after loading a playwright whose origin is unavailable
+            this.typingName = this.Playwright.Origin?.NameTranslated ?? this.Playwright.Name ?? string.Empty;
         }
 
         protected override void DoFileInteraction(string fileName)
@@ -31,6 +35,7 @@ namespace Rokk.Playwright.UI
             LongEventHandler.QueueLongEvent(() =>
             {
                 SaveFile(savePath);
+                OnSaved?.Invoke();
             }, "SavingLongEvent", false,
             (Exception e) =>
             {

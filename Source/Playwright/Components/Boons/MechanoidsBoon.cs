@@ -168,6 +168,13 @@ namespace Rokk.Playwright.Components.Boons
         {
             base.ExposeData();
             Scribe_Collections.Look(ref MechKinds, nameof(MechKinds), LookMode.Def);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Defs from mods that are no longer loaded come back as null
+                MechKinds = MechKinds ?? new List<PawnKindDef>();
+                MechKinds.RemoveAll(def => def == null);
+            }
             Scribe_Values.Look(ref StartWithResearch, nameof(StartWithResearch), true);
         }
     }

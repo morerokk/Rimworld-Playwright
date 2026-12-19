@@ -90,6 +90,12 @@ namespace Rokk.Playwright.Composer
         public virtual IEnumerable<FactionComponent> AllFactions => AllyFactions.Union(NeutralFactions).Union(EnemyFactions);
 
         /// <summary>
+        /// Number of components that could not be loaded at all, because their class no longer exists
+        /// (usually a compat component whose mod is no longer active). Not saved.
+        /// </summary>
+        public int MissingComponentsOnLoad;
+
+        /// <summary>
         /// Create a default Playwright (equivalent to Crashlanded scenario).
         /// Usually happens when the player opens the Playwright editor, or changes the Origin.
         /// </summary>
@@ -155,7 +161,7 @@ namespace Rokk.Playwright.Composer
         public virtual List<PlaywrightComponent> GetUnavailableComponents()
         {
             List<PlaywrightComponent> unavailableComponents = new List<PlaywrightComponent>();
-            if (!Origin.IsAvailable)
+            if (Origin != null && !Origin.IsAvailable)
             {
                 unavailableComponents.Add(Origin);
             }
@@ -175,7 +181,7 @@ namespace Rokk.Playwright.Composer
         /// </summary>
         public virtual void ClearUnavailableComponents()
         {
-            if (!Origin.IsAvailable)
+            if (Origin != null && !Origin.IsAvailable)
             {
                 Origin = null;
             }
@@ -218,12 +224,41 @@ namespace Rokk.Playwright.Composer
                     CustomScenParts = new List<ScenPart>();
                 }
 
+                // Components whose class can't be resolved anymore (e.g. a compat component whose mod was disabled)
+                // are loaded as null by Scribe. Strip them out so the rest of the code never sees a null component.
+                MissingComponentsOnLoad = 0;
+                if (Origin == null)
+                {
+                    MissingComponentsOnLoad++;
+                }
+                MissingComponentsOnLoad += RemoveNulls(ref Boons);
+                MissingComponentsOnLoad += RemoveNulls(ref AllyFactions);
+                MissingComponentsOnLoad += RemoveNulls(ref EnemyFactions);
+                MissingComponentsOnLoad += RemoveNulls(ref NeutralFactions);
+                MissingComponentsOnLoad += RemoveNulls(ref WinConditions);
+                MissingComponentsOnLoad += RemoveNulls(ref SpecialConditions);
+                if (MissingComponentsOnLoad > 0)
+                {
+                    Log.Warning($"[Playwright] Removed {MissingComponentsOnLoad} component(s) from the loaded Playwright, because they come from mods that are no longer loaded.");
+                }
+
                 int removedParts = CustomScenParts.RemoveAll(part => part == null || !part.Valid() || part.HasNullDefs());
                 if (removedParts > 0)
                 {
                     Log.Warning($"[Playwright] Removed {removedParts} custom scenario part(s) from the loaded Playwright, because they are missing content from mods that are no longer loaded.");
                 }
             }
+        }
+
+        private static int RemoveNulls<T>(ref List<T> list) where T : class
+        {
+            if (list == null)
+            {
+                list = new List<T>();
+                return 0;
+            }
+
+            return list.RemoveAll(item => item == null);
         }
     }
 }

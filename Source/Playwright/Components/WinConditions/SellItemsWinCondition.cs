@@ -17,8 +17,16 @@ namespace Rokk.Playwright.Components.WinConditions
         private IEnumerable<ThingDef> PossibleThingDefs()
         {
             return DefDatabase<ThingDef>.AllDefs
-                .Where(thingDef => (thingDef.category == ThingCategory.Item && thingDef.scatterableOnMapGen && !thingDef.destroyOnDrop) || (thingDef.category == ThingCategory.Building && thingDef.Minifiable))
+                .Where(thingDef => (CategorizedThingUtils.IsThingAllowedInScenarios(thingDef) && IsAllowedToSell(thingDef)) || SellItemsUtils.IsSellablePawnRace(thingDef))
                 .OrderBy(thingDef => thingDef.label);
+        }
+
+        /// <summary>
+        /// Extra filter for items: currency can't be sold.
+        /// </summary>
+        private static bool IsAllowedToSell(ThingDef thingDef)
+        {
+            return thingDef != ThingDefOf.Silver;
         }
 
         private IEnumerable<FactionDef> PossibleFactionDefs()
@@ -63,7 +71,9 @@ namespace Rokk.Playwright.Components.WinConditions
                 {
                     if (Core.Settings.CategorizeItemSelectors)
                     {
-                        var options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.Thing = thingDef);
+                        var options = CategorizedThingUtils.GetItemCategoryOptions((thingDef) => item.Thing = thingDef, IsAllowedToSell);
+                        // Pawns (prisoners, slaves, animals) can be sold too
+                        options.InsertRange(options.Count - 1, SellItemsUtils.GetPawnRaceCategoryOptions((thingDef) => item.Thing = thingDef));
                         SoundUtils.PlayClick();
                         PlaywrightUtils.OpenFloatMenu(options);
                     }

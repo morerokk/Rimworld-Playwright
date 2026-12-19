@@ -51,7 +51,7 @@ namespace Rokk.Playwright
             listingStandard.Gap();
             listingStandard.CheckboxLabeled("Playwright.Settings.HideReplacedFactions".Translate(), ref Settings.HideReplacedFactions, "Playwright.Settings.HideReplacedFactions.Help".Translate());
             listingStandard.Gap();
-            listingStandard.CheckboxLabeled("Playwright.Settings.HideDryadsInAnimals".Translate(), ref Settings.HideReplacedFactions, "Playwright.Settings.HideDryadsInAnimals.Help".Translate());
+            listingStandard.CheckboxLabeled("Playwright.Settings.HideDryadsInAnimals".Translate(), ref Settings.HideDryadsInAnimals, "Playwright.Settings.HideDryadsInAnimals.Help".Translate());
 
             // Make editor always accessible from options menu, in case the main menu playwright button is disabled or if some other mod completely redoes the main menu
             // Should ABSOLUTELY NOT be accessible from ingame mind you, there's an ideology editor in there that generates a new world

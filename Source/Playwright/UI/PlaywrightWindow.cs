@@ -1,4 +1,5 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
 using Rokk.Playwright.Addons;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Factions;
@@ -12,6 +13,7 @@ using Rokk.Playwright.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 using UnityEngine;
 using Verse;
@@ -70,6 +72,13 @@ namespace Rokk.Playwright.UI
         private Listing_AutoFitVertical AvailableSpecialConditionsListing;
         private Vector2 SelectedSpecialConditionsScrollPos = Vector2.zero;
         private Listing_AutoFitVertical SelectedSpecialConditionsListing;
+
+        private Vector2 CustomScenPartsScrollPos = Vector2.zero;
+        private float CustomScenPartsViewHeight = 0f;
+
+        // Dirty hack, this is a dummy scenario used to hold a scenario for the custom scenpart listing
+        private Scenario CustomScenPartsHolderScenario = new Scenario();
+        private static readonly FieldInfo ScenarioPartsField = AccessTools.Field(typeof(Scenario), "parts");
 
         private Listing_Standard SummaryListing = new Listing_Standard();
         private Listing_Standard SummaryContentListing = new Listing_Standard();
@@ -155,6 +164,11 @@ namespace Rokk.Playwright.UI
                     break;
                 case Tabs.SpecialConditions:
                     DrawSpecialConditionsTab(tabContentRect);
+                    break;
+                case Tabs.CustomScenParts:
+                    DrawCustomScenPartsTab(tabContentRect);
+                    // ScenParts can change their own settings, just assume that someone visiting the Custom tab may change something
+                    FormDirty = true;
                     break;
                 case Tabs.Summary:
                     DrawSummaryTab(tabContentRect);
@@ -771,6 +785,101 @@ namespace Rokk.Playwright.UI
             Widgets.EndScrollView();
         }
 
+        private void DrawCustomScenPartsTab(Rect contentRect)
+        {
+            List<ScenPart> customParts = PlaywrightStructure.CustomScenParts;
+            // Everything else that will be in the scenario, so custom parts can be checked against it
+            List<ScenPart> generatedParts = GetGeneratedScenParts();
+
+            Rect nextRect = PlaywrightDrawHelper.NextLabelTranslated(contentRect, "Playwright.Tabs.CustomScenParts.Welcome");
+            nextRect.y += Margin;
+            nextRect.height -= Margin;
+
+            Rect addButtonRect = new Rect(nextRect.x, nextRect.y, 200f, 35f);
+            if (Widgets.ButtonText(addButtonRect, "Playwright.Tabs.CustomScenParts.Add".Translate()))
+            {
+                DoCustomScenPartFloatMenu(generatedParts);
+                SoundUtils.PlayClick();
+            }
+
+            Rect partsRect = new Rect(nextRect);
+            partsRect.y += addButtonRect.height + Margin;
+            partsRect.height -= addButtonRect.height + Margin;
+            Widgets.DrawBoxSolidWithOutline(partsRect, PanelSelectionsBGColor, PanelOutlineColor, PanelOutlineWidth);
+            partsRect = PlaywrightDrawHelper.RectWithMargin(partsRect, Margin);
+
+            // Drawn the same way as vanilla's ScenarioUI.DrawScenarioEditInterface, letting ScenPart editors look and behave like they do there
+            ScenarioPartsField.SetValue(CustomScenPartsHolderScenario, customParts);
+            Rect viewRect = new Rect(0f, 0f, partsRect.width - 16f, CustomScenPartsViewHeight);
+            Widgets.BeginScrollView(partsRect, ref CustomScenPartsScrollPos, viewRect);
+            Listing_ScenEdit listing = new Listing_ScenEdit(CustomScenPartsHolderScenario);
+            listing.ColumnWidth = viewRect.width;
+            listing.Begin(new Rect(0f, 0f, viewRect.width, 99999f));
+
+            if (customParts.Count == 0)
+            {
+                listing.Label("Playwright.Tabs.CustomScenParts.NoneAdded".Translate());
+            }
+
+            foreach (ScenPart part in customParts.ToList())
+            {
+                float partY = listing.CurHeight;
+                part.DoEditInterface(listing);
+                if (!customParts.Contains(part))
+                {
+                    continue;
+                }
+
+                string conflict = CustomScenPartUtils.GetConflict(part, generatedParts.Concat(customParts));
+                if (conflict != null)
+                {
+                    GUI.color = Color.red;
+                    Widgets.DrawBox(new Rect(0f, partY, viewRect.width, listing.CurHeight - partY));
+                    listing.Label(conflict);
+                    listing.Gap(4f);
+                    GUI.color = Color.white;
+                }
+            }
+
+            listing.End();
+            CustomScenPartsViewHeight = listing.CurHeight;
+            Widgets.EndScrollView();
+        }
+
+        private void DoCustomScenPartFloatMenu(List<ScenPart> generatedParts)
+        {
+            List<ScenPart> existingParts = generatedParts.Concat(PlaywrightStructure.CustomScenParts).ToList();
+            List<FloatMenuOption> floatMenuOptions = CustomScenPartUtils.GetAddableScenPartDefs(existingParts)
+                .OrderBy(def => def.label)
+                .Select(def => new FloatMenuOption(def.LabelCap, () =>
+                {
+                    PlaywrightStructure.CustomScenParts.Add(CustomScenPartUtils.MakeCustomScenPart(def, existingParts));
+                    SoundUtils.PlayAdd();
+                    FormDirty = true;
+                }))
+                .ToList();
+            PlaywrightUtils.OpenFloatMenu(floatMenuOptions);
+        }
+
+        /// <summary>
+        /// Get every part that the Playwright generates by itself, without the custom parts.
+        /// Returns an empty list if the Playwright can't be built right now.
+        /// </summary>
+        private List<ScenPart> GetGeneratedScenParts()
+        {
+            try
+            {
+                return new PlaywrightBuilder()
+                    .MakeScenarioWithoutCustomScenParts(this.PlaywrightStructure, true)
+                    .AllParts
+                    .ToList();
+            }
+            catch (PlaywrightBuilderException)
+            {
+                return new List<ScenPart>();
+            }
+        }
+
         private void DrawSummaryTab(Rect contentRect)
         {
             // Summary heading
@@ -1060,6 +1169,7 @@ namespace Rokk.Playwright.UI
             Factions,
             WinConditions,
             SpecialConditions,
+            CustomScenParts,
             Summary,
             ReviewAndSave
         }

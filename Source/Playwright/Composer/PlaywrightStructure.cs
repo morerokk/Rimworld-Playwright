@@ -59,6 +59,11 @@ namespace Rokk.Playwright.Composer
         public List<SpecialConditionComponent> SpecialConditions = new List<SpecialConditionComponent>();
 
         /// <summary>
+        /// Arbitrary scenario parts the player added by hand in the custom tab.
+        /// </summary>
+        public List<ScenPart> CustomScenParts = new List<ScenPart>();
+
+        /// <summary>
         /// The name of the Playwright, which will end up being the scenario name as well.
         /// Example: "Lone Crashlander"
         /// </summary>
@@ -199,10 +204,26 @@ namespace Rokk.Playwright.Composer
             Scribe_Collections.Look(ref NeutralFactions, nameof(NeutralFactions), LookMode.Deep);
             Scribe_Collections.Look(ref WinConditions, nameof(WinConditions), LookMode.Deep);
             Scribe_Collections.Look(ref SpecialConditions, nameof(SpecialConditions), LookMode.Deep);
+            Scribe_Collections.Look(ref CustomScenParts, nameof(CustomScenParts), LookMode.Deep);
             Scribe_Values.Look(ref Name, nameof(Name));
             Scribe_Values.Look(ref DescriptionShort, nameof(DescriptionShort));
             Scribe_Values.Look(ref Description, nameof(Description));
             Scribe_Values.Look(ref GameStartDialogText, nameof(GameStartDialogText));
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Playwrights saved before custom ScenParts existed won't have the list
+                if (CustomScenParts == null)
+                {
+                    CustomScenParts = new List<ScenPart>();
+                }
+
+                int removedParts = CustomScenParts.RemoveAll(part => part == null || !part.Valid() || part.HasNullDefs());
+                if (removedParts > 0)
+                {
+                    Log.Warning($"[Playwright] Removed {removedParts} custom scenario part(s) from the loaded Playwright, because they are missing content from mods that are no longer loaded.");
+                }
+            }
         }
     }
 }

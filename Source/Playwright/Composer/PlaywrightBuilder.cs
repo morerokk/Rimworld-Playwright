@@ -22,7 +22,28 @@ namespace Rokk.Playwright.Composer
     /// </summary>
     public class PlaywrightBuilder
     {
+        /// <summary>
+        /// Compile a playwright into a scenario.
+        /// </summary>
+        /// <param name="dryRun">If true, this scenario is intended to only be used for preview or validation purposes, and is not a real scenario that is about to be saved to disk.</param>
+        /// <returns></returns>
         public virtual Scenario MakeScenario(PlaywrightStructure playwright, bool dryRun = false)
+        {
+            Scenario scenario = this.MakeScenarioWithoutCustomScenParts(playwright, dryRun);
+
+            FieldInfo partsInfo = AccessTools.Field(typeof(Scenario), "parts");
+            List<ScenPart> parts = partsInfo.GetValue(scenario) as List<ScenPart>;
+
+            this.ProcessCustomScenParts(playwright, scenario, parts);
+
+            return scenario;
+        }
+
+        /// <summary>
+        /// Compile a playwright into a scenario, minus the chosen custom scenparts.
+        /// </summary>
+        /// <param name="dryRun">If true, this scenario is intended to only be used for preview or validation purposes, and is not a real scenario that is about to be saved to disk.</param>
+        public virtual Scenario MakeScenarioWithoutCustomScenParts(PlaywrightStructure playwright, bool dryRun = false)
         {
             if (playwright == null)
             {
@@ -206,6 +227,28 @@ namespace Rokk.Playwright.Composer
             foreach (SpecialConditionComponent specialCondition in playwright.SpecialConditions)
             {
                 specialCondition.MutateScenario(scenario, parts);
+            }
+        }
+
+        /// <summary>
+        /// Adds the player's custom ScenParts, after everything else (including hooks).
+        /// This is intentionally done after most of the hooks because this is meant to be equivalent to modifying the scenario later by hand.
+        /// </summary>
+        protected virtual void ProcessCustomScenParts(PlaywrightStructure playwright, Scenario scenario, List<ScenPart> parts)
+        {
+            // Copies, so that editing the Playwright afterwards doesn't change a scenario that was already made
+            List<ScenPart> customParts = playwright.CustomScenParts
+                .Select(part => part.CopyForEditing())
+                .ToList();
+            parts.AddRange(customParts);
+
+            foreach (ScenPart customPart in customParts)
+            {
+                string conflict = CustomScenPartUtils.GetConflict(customPart, scenario.AllParts);
+                if (conflict != null)
+                {
+                    throw new PlaywrightBuilderException(conflict, playwright);
+                }
             }
         }
 

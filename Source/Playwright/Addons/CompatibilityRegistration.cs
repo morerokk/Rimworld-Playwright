@@ -12,6 +12,7 @@ namespace Rokk.Playwright.Addons
         /// Factions that Playwright's ScenParts will refuse to automatically deselect in the faction screen, pre-world generation.
         /// </summary>
         public static IEnumerable<string> UnremovableFactionDefNames => UnremovableFactionDefs.AsReadOnly();
+
         /// <summary>
         /// Register a faction as being "unremovable", meaning that they cannot be deselected by the player and therefore also not by Playwright's scenparts.
         /// </summary>
@@ -24,6 +25,36 @@ namespace Rokk.Playwright.Addons
         public static void RegisterUnremovableFaction(string factionDefName)
         {
             UnremovableFactionDefs.Add(factionDefName);
+        }
+
+        private static List<string> AllowedCustomScenPartDefs = new List<string>();
+        /// <summary>
+        /// Playwright's own ScenParts that may be added in the Custom Parts tab anyway.
+        /// </summary>
+        public static IEnumerable<string> AllowedCustomScenPartDefNames => AllowedCustomScenPartDefs.AsReadOnly();
+
+        /// <summary>
+        /// Allow one of Playwright's own ScenParts (including ones from its Compat folders) to be added in the Custom Parts tab.
+        /// </summary>
+        public static void RegisterAllowedCustomScenPart(string scenPartDefName)
+        {
+            AllowedCustomScenPartDefs.Add(scenPartDefName);
+        }
+
+        private static List<string> HiddenCustomScenPartDefs = new List<string>();
+
+        /// <summary>
+        /// ScenParts that may never be added in the Custom Parts tab.
+        /// </summary>
+        public static IEnumerable<string> HiddenCustomScenPartDefNames => HiddenCustomScenPartDefs.AsReadOnly();
+
+        /// <summary>
+        /// Hide a ScenPart from the Custom Parts tab.
+        /// Useful if your addon's components generate it and it would conflict with them if added by hand.
+        /// </summary>
+        public static void RegisterHiddenCustomScenPart(string scenPartDefName)
+        {
+            HiddenCustomScenPartDefs.Add(scenPartDefName);
         }
     }
 }

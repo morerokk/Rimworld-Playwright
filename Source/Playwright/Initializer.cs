@@ -1,4 +1,5 @@
-﻿using Verse;
+﻿using Rokk.Playwright.Addons;
+using Verse;
 
 namespace Rokk.Playwright
 {
@@ -13,6 +14,17 @@ namespace Rokk.Playwright
             Core.Harmony.PatchAllUncategorized();
             Core.Current = LoadedModManager.GetMod<Core>();
             Core.Settings = Core.Current.GetSettings<Settings>();
+
+            // Our own ScenParts that can do more by themselves than the components that use them
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_FactionStartingGoodwill");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_ForcedImplant");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_ReplaceXenotype");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_ReplaceXenotypeWithCustom");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_ForcedPsylinkLevel");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_StartWithHonor");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_AdditionalUnwaveringChance");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_WinCondition_RoyalTitles");
+            CompatibilityRegistration.RegisterAllowedCustomScenPart("Playwright_StartWithNonMinifiedThing");
         }
     }
 }

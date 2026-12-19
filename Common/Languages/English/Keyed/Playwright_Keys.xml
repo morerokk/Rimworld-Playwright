@@ -90,6 +90,7 @@ Check the log for more details.</Playwright.ErrorOpeningIdeoligionEditor>
  <Playwright.Tabs.Factions>Factions</Playwright.Tabs.Factions>
  <Playwright.Tabs.WinConditions>Win Conditions</Playwright.Tabs.WinConditions>
  <Playwright.Tabs.SpecialConditions>Special</Playwright.Tabs.SpecialConditions>
+ <Playwright.Tabs.CustomScenParts>Custom Parts</Playwright.Tabs.CustomScenParts>
  <Playwright.Tabs.Summary>Summary</Playwright.Tabs.Summary>
 
  <Playwright.Tabs.Summary.Intro>Optionally, type in a name, description and custom starting dialog text for your scenario.</Playwright.Tabs.Summary.Intro>
@@ -421,5 +422,12 @@ These raids will not start until you land a Gravship for the first time, and wil
  <Playwright.Components.SpecialConditions.ScheduledIncidents.Add>Add Scheduled Incident</Playwright.Components.SpecialConditions.ScheduledIncidents.Add>
  <Playwright.Components.SpecialConditions.ScheduledIncidents.Summary>{0} happens {1}-{2} day(s) after starting the game</Playwright.Components.SpecialConditions.ScheduledIncidents.Summary>
  <Playwright.Components.SpecialConditions.ScheduledIncidents.SummaryRepeat>{0} happens every {1}-{2} day(s)</Playwright.Components.SpecialConditions.ScheduledIncidents.SummaryRepeat>
+
+ <!-- Custom scenario parts -->
+ <Playwright.Tabs.CustomScenParts.Welcome>Optionally, you can add any other scenario parts that aren't covered by the Playwright editor here.</Playwright.Tabs.CustomScenParts.Welcome>
+ <Playwright.Tabs.CustomScenParts.Add>Add Part...</Playwright.Tabs.CustomScenParts.Add>
+ <Playwright.Tabs.CustomScenParts.NoneAdded>No custom parts added yet.</Playwright.Tabs.CustomScenParts.NoneAdded>
+ <Playwright.CustomScenParts.Incompatible>Custom part "{0}" can't be combined with "{1}".</Playwright.CustomScenParts.Incompatible>
+ <Playwright.CustomScenParts.TooMany>Custom part "{0}" can only be in a scenario {1} time(s).</Playwright.CustomScenParts.TooMany>
 
 </LanguageData>

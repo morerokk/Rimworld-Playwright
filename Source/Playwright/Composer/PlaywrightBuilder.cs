@@ -86,6 +86,39 @@ namespace Rokk.Playwright.Composer
             return scenario;
         }
 
+        /// <summary>
+        /// Generate the scenario that an origin makes by itself, without any other components or custom parts.
+        /// Used by the scenario importer to find out which parts belong to an origin.
+        /// </summary>
+        /// <remarks>
+        /// The "pre-mutated" hooks are run (as a dry run), just like in <see cref="MakeScenarioWithoutCustomScenParts"/>,
+        /// because they can change the origin's base scenario (for example, addons stripping parts that a component of theirs adds instead).
+        /// </remarks>
+        public virtual Scenario MakeOriginScenario(OriginComponent origin)
+        {
+            if (origin == null)
+            {
+                throw new ArgumentNullException(nameof(origin));
+            }
+
+            // Placeholder texts, so that no random scenario name has to be generated
+            var structure = new PlaywrightStructure()
+            {
+                Origin = origin,
+                Name = "-",
+                DescriptionShort = "-",
+                Description = "-"
+            };
+            Scenario scenario = this.GenerateDefaultScenario(structure);
+
+            FieldInfo partsInfo = AccessTools.Field(typeof(Scenario), "parts");
+            List<ScenPart> parts = partsInfo.GetValue(scenario) as List<ScenPart>;
+            HookRegistration.CallScenarioPreMutated(structure, scenario, parts, true);
+            origin.MutateScenario(scenario, parts);
+
+            return scenario;
+        }
+
         protected virtual void ProcessBoons(PlaywrightStructure playwright, Scenario scenario, List<ScenPart> parts)
         {
             foreach (BoonComponent boon in playwright.Boons)

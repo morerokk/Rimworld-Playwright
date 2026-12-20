@@ -31,6 +31,7 @@ namespace Rokk.Playwright.Addons
 
         private static List<Action<PlaywrightStructure>> PlaywrightDefaultStructureHooks = new List<Action<PlaywrightStructure>>();
         private static List<Action<PlaywrightStructure, OriginComponent>> PlaywrightChangeOriginHooks = new List<Action<PlaywrightStructure, OriginComponent>>();
+        private static List<Action<ScenarioImportContext>> ScenarioImportedHooks = new List<Action<ScenarioImportContext>>();
 
         /// <summary>
         /// Register something that should happen before the <see cref="PlaywrightBuilder"/> starts mutating the initial "blank" scenario.
@@ -210,6 +211,25 @@ namespace Rokk.Playwright.Addons
             foreach (var hook in PlaywrightChangeOriginHooks)
             {
                 hook(structure, newOrigin);
+            }
+        }
+
+        /// <summary>
+        /// Register a function to be executed when a scenario is imported into a Playwright,
+        /// after every component had its chance to claim parts, but before the remaining parts become custom parts.
+        /// Use this for imports that don't fit in a single component's <see cref="Components.PlaywrightComponent.TryImport(ScenarioImportContext)"/>.
+        /// Claim parts with <see cref="ScenarioImportContext.Consume(ScenPart)"/> and change <see cref="ScenarioImportContext.Structure"/> as needed.
+        /// </summary>
+        public static void RegisterScenarioImported(Action<ScenarioImportContext> hook)
+        {
+            ScenarioImportedHooks.Add(hook);
+        }
+
+        internal static void CallScenarioImported(ScenarioImportContext context)
+        {
+            foreach (var hook in ScenarioImportedHooks)
+            {
+                hook(context);
             }
         }
     }

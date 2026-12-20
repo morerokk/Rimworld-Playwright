@@ -9,6 +9,25 @@ namespace Rokk.Playwright.UI
 {
     public static class PlaywrightDrawHelper
     {
+        /// <summary>
+        /// Draws a button that can't be clicked right now, greyed out as a whole (background and label).
+        /// There's no hover highlight and no click, so pair it with a tooltip explaining why it's disabled.
+        /// </summary>
+        public static void DrawDisabledButton(Rect rect, string label)
+        {
+            Color oldColor = GUI.color;
+            TextAnchor oldAnchor = Text.Anchor;
+
+            // Widgets.InactiveColor is the game's own color for disabled controls
+            GUI.color = Widgets.InactiveColor;
+            Widgets.DrawAtlas(rect, Widgets.ButtonBGAtlas);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(rect, label);
+
+            Text.Anchor = oldAnchor;
+            GUI.color = oldColor;
+        }
+
         public static Rect RectWithMargin(Rect contentRect, float margin)
         {
             return new Rect(contentRect.x + margin, contentRect.y + margin, contentRect.width - (margin * 2), contentRect.height - (margin * 2));

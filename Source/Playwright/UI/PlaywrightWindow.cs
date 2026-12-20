@@ -870,6 +870,14 @@ namespace Rokk.Playwright.UI
                     continue;
                 }
 
+                // Parts that the game doesn't allow removing (usually from an imported scenario) can't be removed here either
+                if (!part.def.PlayerAddRemovable)
+                {
+                    GUI.color = Color.gray;
+                    listing.Label("Playwright.CustomScenParts.Locked".Translate());
+                    GUI.color = Color.white;
+                }
+
                 string conflict = CustomScenPartUtils.GetConflict(part, generatedParts.Concat(customParts));
                 if (conflict != null)
                 {
@@ -1065,14 +1073,78 @@ namespace Rokk.Playwright.UI
                 }));
             }
 
-            if (ActiveTab == Tabs.ReviewAndSave)
+            Rect importRect = new Rect(loadRect.xMax + ButtonMargin, buttonY, ButtonWidth, ButtonHeight);
+            if (Widgets.ButtonText(importRect, "Playwright.Import".Translate()))
             {
-                Rect generateRect = new Rect(contentRect.xMax - ButtonWidth - ButtonMargin, buttonY, ButtonWidth, ButtonHeight);
+                OpenImportSelector();
+            }
+            TooltipHandler.TipRegion(importRect, "Playwright.Import.Tooltip".Translate());
+
+            // Always shown, but only usable on the Review & Save tab, where the player can see what they're about to create
+            Rect generateRect = new Rect(contentRect.xMax - ButtonWidth - ButtonMargin, buttonY, ButtonWidth, ButtonHeight);
+            bool canCreate = ActiveTab == Tabs.ReviewAndSave;
+            if (canCreate)
+            {
                 if (Widgets.ButtonText(generateRect, "Playwright.CreateScenario".Translate()))
                 {
                     this.CompileScenario();
                 }
             }
+            else
+            {
+                PlaywrightDrawHelper.DrawDisabledButton(generateRect, "Playwright.CreateScenario".Translate());
+                TooltipHandler.TipRegion(generateRect, "Playwright.CreateScenario.WrongTab".Translate("Playwright.Tabs.ReviewAndSave".Translate()));
+            }
+        }
+
+        /// <summary>
+        /// Lets the player pick a scenario to import, replacing the current playwright with it.
+        /// </summary>
+        private void OpenImportSelector()
+        {
+            List<ScenarioImportUtils.ImportableScenario> scenarios = ScenarioImportUtils.GetImportableScenarios();
+            if (scenarios.Count == 0)
+            {
+                Find.WindowStack.Add(new InfoPopupWindow("Playwright.Import.NoScenarios".Translate()));
+                return;
+            }
+
+            SoundUtils.PlayClick();
+            Find.WindowStack.Add(new Dialog_ImportScenario(scenarios, ImportScenario));
+        }
+
+        /// <summary>
+        /// Imports a scenario, and (after asking to discard unsaved changes) replaces the current playwright with it.
+        /// If the import fails, the current playwright is left untouched.
+        /// </summary>
+        private void ImportScenario(Scenario scenario)
+        {
+            ScenarioImportResult result;
+            try
+            {
+                result = new ScenarioImporter().Import(scenario);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[Playwright] Error importing scenario {scenario?.name}: {ex}");
+                Find.WindowStack.Add(new InfoPopupWindow("Playwright.Import.Failed".Translate()));
+                return;
+            }
+
+            ConfirmReset(() =>
+            {
+                // Start every component from scratch, like when changing the origin
+                RefreshAvailableComponents();
+                // The "origin changed" hooks are intentionally not called: they add an origin's default components,
+                // but an imported playwright should only have what the scenario has. Addons use the scenario imported hook instead.
+                this.PlaywrightStructure = result.Structure;
+                // On the Intro tab nothing visibly changes after an import, so show the result
+                if (ActiveTab == Tabs.Intro)
+                {
+                    ActiveTab = Tabs.ReviewAndSave;
+                }
+                Find.WindowStack.Add(new ScenarioImportReportWindow(result));
+            });
         }
 
         private void ResetSummaryToOriginDefaults()

@@ -1,4 +1,6 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -51,6 +53,13 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 }
                 scenarioParts.Add(ScenPartUtils.MakePermaGameConditionPart(gameConditionDef));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            var gameConditionInfo = AccessTools.Field(typeof(ScenPart_PermaGameCondition), "gameCondition");
+            return context.TryClaimEntries(this, PermanentGameConditions, context.RemainingOfDef<ScenPart_PermaGameCondition>(DefOfs.ScenPartDefOf.PermanentGameCondition),
+                part => gameConditionInfo.GetValue(part) as GameConditionDef);
         }
 
         public override void ExposeData()

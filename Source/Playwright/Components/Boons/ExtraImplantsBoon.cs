@@ -1,5 +1,6 @@
 ﻿using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -213,6 +214,40 @@ namespace Rokk.Playwright.Components.Boons
                         break;
                 }
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            return context.TryClaimEntries(this, Implants, context.RemainingOfDef<ForcedImplant>(DefOfs.ScenPartDefOf.Playwright_ForcedImplant), part =>
+            {
+                if (part.Hediff == null)
+                {
+                    return null;
+                }
+
+                ExtraImplantEntry.ImplantSide side;
+                switch (part.Side)
+                {
+                    case ForcedImplant.ImplantSide.Left:
+                        side = ExtraImplantEntry.ImplantSide.Left;
+                        break;
+                    case ForcedImplant.ImplantSide.Right:
+                        side = ExtraImplantEntry.ImplantSide.Right;
+                        break;
+                    case ForcedImplant.ImplantSide.Random:
+                        side = ExtraImplantEntry.ImplantSide.Random;
+                        break;
+                    default:
+                        return null;
+                }
+
+                return new ExtraImplantEntry()
+                {
+                    Hediff = part.Hediff,
+                    BodyPart = part.BodyPart,
+                    Side = side
+                };
+            });
         }
 
         public override void ExposeData()

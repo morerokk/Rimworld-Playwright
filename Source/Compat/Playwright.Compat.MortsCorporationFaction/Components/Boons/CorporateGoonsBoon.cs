@@ -1,7 +1,9 @@
 ﻿using RimWorld;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Exceptions;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -63,6 +65,38 @@ namespace Rokk.Playwright.Compat.MortsCorporationFaction.Components.Boons
                 }
             }
             scenarioParts.Add(ScenPartUtils.MakeStartWithHonorPart(Faction, requiredHonor, 1f, PawnGenerationContext.PlayerStarter, true));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            foreach (StartWithHonor honorPart in context.RemainingOfDef<StartWithHonor>(Playwright.DefOfs.ScenPartDefOf.Playwright_StartWithHonor))
+            {
+                if (Faction == null || honorPart.FactionToStartWithHonorFor != Faction)
+                {
+                    continue;
+                }
+
+                // MutateScenario turns the title into the total honor needed to reach it, find the title back from that
+                int totalHonor = 0;
+                foreach (RoyalTitleDef title in GetAllowedRoyalTitles())
+                {
+                    totalHonor += title.favorCost;
+                    if (totalHonor == honorPart.StartingHonor)
+                    {
+                        RoyalTitle = title;
+                        if (context.TryClaim(this))
+                        {
+                            return true;
+                        }
+                        break;
+                    }
+                    if (totalHonor > honorPart.StartingHonor)
+                    {
+                        break;
+                    }
+                }
+            }
+            return false;
         }
 
         public override void ExposeData()

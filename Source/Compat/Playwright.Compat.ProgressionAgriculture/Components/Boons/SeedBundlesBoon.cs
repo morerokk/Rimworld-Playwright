@@ -3,6 +3,7 @@ using ProgressionAgriculture;
 using RimWorld;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -124,6 +125,21 @@ namespace Rokk.Playwright.Compat.ProgressionAgriculture.Components.Boons
             boon.RandomSeedBundlesBuffer = boon.RandomSeedBundles.ToString();
 
             return boon;
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            ScenPart randomPart = context.RemainingOfDef<ScenPart>(DefOfs.ScenPartDefOf.RandomSeedBundles).FirstOrDefault();
+            RandomSeedBundles = 0;
+            if (randomPart != null)
+            {
+                RandomSeedBundles = (int)AccessTools.Field(randomPart.GetType(), "_itemCount").GetValue(randomPart);
+            }
+            RandomSeedBundlesBuffer = RandomSeedBundles.ToString();
+
+            SeedBundles.Clear();
+            context.CollectEntries(this, SeedBundles, context.RemainingOfDef<ScenPart_StartingSeeds>(DefOfs.ScenPartDefOf.Ferny_StartingSeeds), part => part.thingDef);
+            return (SeedBundles.Count > 0 || RandomSeedBundles > 0) && context.TryClaim(this);
         }
 
         public override void ExposeData()

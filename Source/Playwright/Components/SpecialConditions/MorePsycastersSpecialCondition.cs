@@ -1,4 +1,7 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System;
@@ -36,6 +39,21 @@ namespace Rokk.Playwright.Components.SpecialConditions
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
             scenarioParts.Add(ScenPartUtils.MakeForcedPsylinkLevelPart(PsylinkLevelAsFloatRange, Chance, PawnGenerationContext.NonPlayer));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            var chanceInfo = AccessTools.Field(typeof(ScenPart_PawnModifier), "chance");
+            foreach (ForcedPsylinkLevel part in context.RemainingOfDef<ForcedPsylinkLevel>(DefOfs.ScenPartDefOf.Playwright_ForcedPsylinkLevel))
+            {
+                Chance = (float)chanceInfo.GetValue(part);
+                PsylinkLevelRange = new IntRange(Mathf.RoundToInt(part.SeverityRange.min), Mathf.RoundToInt(part.SeverityRange.max));
+                if (context.TryClaim(this))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public override void ExposeData()

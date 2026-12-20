@@ -1,4 +1,6 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -42,6 +44,25 @@ namespace Rokk.Playwright.Components.WinConditions
         {
             base.MutateScenario(scenario, scenarioParts);
             scenarioParts.Add(ScenPartUtils.MakeWinConditionRoyalTitlesPart(Colonists, FactionDefOf.Empire, Title));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            foreach (WinCondition_RoyalTitles part in context.RemainingOfDef<WinCondition_RoyalTitles>(DefOfs.ScenPartDefOf.Playwright_WinCondition_RoyalTitles))
+            {
+                if (part.Title == null)
+                {
+                    continue;
+                }
+                Colonists = part.Colonists;
+                ColonistsBuffer = Colonists.ToString();
+                Title = part.Title;
+                if (context.TryClaim(this))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public override void ExposeData()

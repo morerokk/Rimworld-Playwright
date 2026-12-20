@@ -1,7 +1,10 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 
 using Verse;
 
@@ -28,6 +31,18 @@ namespace Rokk.Playwright.Components.WinConditions
         {
             base.MutateScenario(scenario, scenarioParts);
             scenarioParts.Add(ScenPartUtils.MakeWinConditionConquestPart(AllowAllies, IgnoreOrbitalSettlements));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            WinCondition_Conquest part = context.RemainingOfDef<WinCondition_Conquest>(DefOfs.ScenPartDefOf.Playwright_WinCondition_Conquest).FirstOrDefault();
+            if (part == null)
+            {
+                return false;
+            }
+            AllowAllies = part.AllowAllies;
+            IgnoreOrbitalSettlements = part.IgnoreOrbitalSettlements;
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

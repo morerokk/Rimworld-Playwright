@@ -12,6 +12,10 @@ namespace Rokk.Playwright.Components.Origins
     /// <summary>
     /// Placeholder origin that lets the player select any scenario that is not covered by Playwright
     /// </summary>
+    /// <remarks>
+    /// No longer offered in the origin list, the Import button (<see cref="Composer.ScenarioImporter"/>) replaces it.
+    /// Kept so that saved Playwrights that use it can still be loaded.
+    /// </remarks>
     public class ImportOrigin : OriginComponent
     {
         public const string ComponentId = "Origins.Import";
@@ -56,19 +60,28 @@ namespace Rokk.Playwright.Components.Origins
             return result;
         }
 
+        /// <summary>
+        /// The defNames of every scenario that is already covered by an origin, from Playwright or an addon.
+        /// </summary>
+        public virtual List<string> GetCoveredScenarioDefNames()
+        {
+            List<string> defsToSkip = ScenarioDefsToSkip;
+            // If the scenario appears in an origin that's been registered by an addon, hide it, too
+            foreach (OriginComponent origin in ComponentRegistration.Origins)
+            {
+                if (origin.BasedOnScenario != null)
+                {
+                    defsToSkip.Add(origin.BasedOnScenario.defName);
+                }
+            }
+            return defsToSkip;
+        }
+
         public override void DoPreContents(Listing_AutoFitVertical originContentListing)
         {
             if (originContentListing.ButtonTextLabeled("Playwright.Components.Origins.Import.Scenario".Translate(), ScenarioLabel))
             {
-                List<string> defsToSkip = ScenarioDefsToSkip;
-                // If the scenario appears in an origin that's been registered by an addon, hide it, too
-                foreach (OriginComponent origin in ComponentRegistration.Origins)
-                {
-                    if (origin.BasedOnScenario != null)
-                    {
-                        defsToSkip.Add(origin.BasedOnScenario.defName);
-                    }
-                }
+                List<string> defsToSkip = GetCoveredScenarioDefNames();
 
                 var options = new List<FloatMenuOption>();
                 foreach (var scenarioDef in GetAvailableScenarios())

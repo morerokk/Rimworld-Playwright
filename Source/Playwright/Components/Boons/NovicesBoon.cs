@@ -1,6 +1,8 @@
 ﻿using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Exceptions;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -119,6 +121,57 @@ namespace Rokk.Playwright.Components.Boons
             {
                 scenarioParts.Add(ScenPartUtils.MakeForcedPsylinkLevelPart(new FloatRange(RoyalTitle.maxPsylinkLevel, RoyalTitle.maxPsylinkLevel), 1f, PawnGenerationContext.PlayerStarter));
             }
+        }
+
+        // Claims a psylink part too, before any other component can
+        public override int ImportPriority => 100;
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            List<FactionDef> allowedFactions = GetAllowedFactions().ToList();
+            foreach (StartWithHonor honorPart in context.RemainingOfDef<StartWithHonor>(DefOfs.ScenPartDefOf.Playwright_StartWithHonor))
+            {
+                // Factions that can't be picked here have their own boon (like Mort's Corporation)
+                if (honorPart.FactionToStartWithHonorFor == null || !allowedFactions.Contains(honorPart.FactionToStartWithHonorFor))
+                {
+                    continue;
+                }
+                Faction = honorPart.FactionToStartWithHonorFor;
+
+                // MutateScenario turns the title into the total honor needed to reach it, find the title back from that
+                RoyalTitleDef title = null;
+                int totalHonor = 0;
+                foreach (RoyalTitleDef candidate in GetAllowedRoyalTitles())
+                {
+                    totalHonor += candidate.favorCost;
+                    if (totalHonor == honorPart.StartingHonor)
+                    {
+                        title = candidate;
+                        break;
+                    }
+                    if (totalHonor > honorPart.StartingHonor)
+                    {
+                        break;
+                    }
+                }
+                if (title == null)
+                {
+                    continue;
+                }
+                RoyalTitle = title;
+
+                ApplyPsylinks = true;
+                if (context.TryClaim(this))
+                {
+                    return true;
+                }
+                ApplyPsylinks = false;
+                if (context.TryClaim(this))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public override void ExposeData()

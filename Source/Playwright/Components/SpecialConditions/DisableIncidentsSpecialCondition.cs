@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -57,6 +58,15 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 }
                 scenarioParts.Add(ScenPartUtils.MakeDisableIncidentPart(incidentDef));
             }
+        }
+
+        // Goes last, so that more specific components (like "disable stranger in black") get their incidents first
+        public override int ImportPriority => -100;
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            return context.TryClaimEntries(this, DisabledIncidents, context.RemainingOfDef<ScenPart_IncidentBase>(DefOfs.ScenPartDefOf.DisableIncident),
+                part => ScenarioImporter.GetIncident(part));
         }
 
         public override void ExposeData()

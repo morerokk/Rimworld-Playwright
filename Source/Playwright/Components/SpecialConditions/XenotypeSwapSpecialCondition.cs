@@ -1,4 +1,6 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -238,6 +240,27 @@ namespace Rokk.Playwright.Components.SpecialConditions
                     SoundUtils.PlayRemove();
                 }
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            XenotypeReplacements.Clear();
+            CustomXenotypeReplacements.Clear();
+
+            int found = context.CollectEntries(this, XenotypeReplacements, context.RemainingOfDef<ReplaceXenotype>(DefOfs.ScenPartDefOf.Playwright_ReplaceXenotype), part =>
+                part.FromXenotype == null || part.ToXenotype == null ? null : new XenotypeReplacement()
+                {
+                    From = part.FromXenotype,
+                    To = part.ToXenotype
+                });
+            found += context.CollectEntries(this, CustomXenotypeReplacements, context.RemainingOfDef<ReplaceXenotypeWithCustom>(DefOfs.ScenPartDefOf.Playwright_ReplaceXenotypeWithCustom), part =>
+                part.FromXenotype == null || part.ToCustomXenotype == null ? null : new CustomXenotypeReplacement()
+                {
+                    From = part.FromXenotype,
+                    ToCustom = part.ToCustomXenotype
+                });
+
+            return found > 0 && context.TryClaim(this);
         }
 
         public override void ExposeData()

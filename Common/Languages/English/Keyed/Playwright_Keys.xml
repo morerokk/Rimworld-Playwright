@@ -32,6 +32,7 @@
  <!-- Playwright window and tabs -->
  <Playwright.WindowTitle>Playwright</Playwright.WindowTitle>
  <Playwright.CreateScenario>Create Scenario</Playwright.CreateScenario>
+ <Playwright.CreateScenario.WrongTab>Go to the "{0}" tab to create the scenario.</Playwright.CreateScenario.WrongTab>
  <Playwright.ErrorSavingScenario>An error occurred while compiling your Playwright into a Scenario. Scenario has not been saved. Check the error logs for more details.</Playwright.ErrorSavingScenario>
  <Playwright.ScenarioSaved>Your Scenario has been saved successfully.</Playwright.ScenarioSaved>
  <Playwright.ScenarioSaved.1>Do you want to go to the New Colony screen now?</Playwright.ScenarioSaved.1>
@@ -154,6 +155,10 @@ When you're happy with your scenario, click "Create Scenario" to save it as a sc
  <Playwright.Components.Origins.Custom.AddStartingThing>Add starting item</Playwright.Components.Origins.Custom.AddStartingThing>
  <Playwright.Components.Origins.Custom.AddScatteredNearbyThing>Add scattered nearby thing</Playwright.Components.Origins.Custom.AddScatteredNearbyThing>
  <Playwright.Components.Origins.Custom.AddScatteredAnywhereThings>Add scattered anywhere thing</Playwright.Components.Origins.Custom.AddScatteredAnywhereThings>
+ <Playwright.Components.Origins.Custom.StartingAnimals>Starting animals:</Playwright.Components.Origins.Custom.StartingAnimals>
+ <Playwright.Components.Origins.Custom.AddStartingAnimal>Add starting animal</Playwright.Components.Origins.Custom.AddStartingAnimal>
+ <Playwright.Components.Origins.Custom.BondChance>Bond</Playwright.Components.Origins.Custom.BondChance>
+ <Playwright.Components.Origins.Custom.BondChance.Help>The chance for each of these animals to start out bonded to one of your colonists.</Playwright.Components.Origins.Custom.BondChance.Help>
  <Playwright.Components.Origins.Custom.ConfigPage>Starter colonist configuration type</Playwright.Components.Origins.Custom.ConfigPage>
  <Playwright.Components.Origins.Custom.ConfigPageType>Starter colonist configuration type</Playwright.Components.Origins.Custom.ConfigPageType>
  <Playwright.Components.Origins.Custom.ConfigPageType.Default>Default</Playwright.Components.Origins.Custom.ConfigPageType.Default>
@@ -432,5 +437,34 @@ These raids will not start until you land a Gravship for the first time, and wil
  <Playwright.Tabs.CustomScenParts.NoneAdded>No custom parts added yet.</Playwright.Tabs.CustomScenParts.NoneAdded>
  <Playwright.CustomScenParts.Incompatible>Custom part "{0}" can't be combined with "{1}".</Playwright.CustomScenParts.Incompatible>
  <Playwright.CustomScenParts.TooMany>Custom part "{0}" can only be in a scenario {1} time(s).</Playwright.CustomScenParts.TooMany>
+
+ <!-- Scenario import -->
+ <Playwright.Import>Import</Playwright.Import>
+ <Playwright.Import.Tooltip>Import an existing scenario into a Playwright.</Playwright.Import.Tooltip>
+ <Playwright.Import.NoScenarios>There are no scenarios to import. Scenarios from the base game and its expansions can't be imported, choose them as an origin instead.</Playwright.Import.NoScenarios>
+ <Playwright.Import.Failed>Something went wrong while importing this scenario. Check the log for details.</Playwright.Import.Failed>
+ <Playwright.Import.Note.UnknownConfigPage>The scenario uses a starting pawns configpage ("{0}") that the Custom origin can't use. It will stay as-is. To set up the starting pawns in Playwright instead, use the button in the origin's settings.</Playwright.Import.Note.UnknownConfigPage>
+ <Playwright.Import.Selector.Title>Import scenario</Playwright.Import.Selector.Title>
+ <Playwright.Import.Report.Title>Scenario imported</Playwright.Import.Report.Title>
+ <Playwright.Import.Report.Intro>"{0}" was imported into Playwright.</Playwright.Import.Report.Intro>
+ <Playwright.Import.Report.Origin>Origin: {0}</Playwright.Import.Report.Origin>
+ <Playwright.Import.Report.Boons>Boons: {0}</Playwright.Import.Report.Boons>
+ <Playwright.Import.Report.WinConditions>Win conditions: {0}</Playwright.Import.Report.WinConditions>
+ <Playwright.Import.Report.SpecialConditions>Special conditions: {0}</Playwright.Import.Report.SpecialConditions>
+ <Playwright.Import.Report.CustomParts>{0} part(s) were not turned into Playwright components. You can find them in the Custom Parts tab instead:</Playwright.Import.Report.CustomParts>
+ <Playwright.Import.Report.NoCustomParts>Every part of the scenario was successfully turned into Playwright components.</Playwright.Import.Report.NoCustomParts>
+ <Playwright.Import.Report.BuildError>This Playwright can't be turned into a scenario yet. Fix this first:\n{0}</Playwright.Import.Report.BuildError>
+ <Playwright.Import.Report.Roundtrip>Roundtrip check: {0}</Playwright.Import.Report.Roundtrip>
+ <Playwright.Import.Report.Roundtrip.Yes>Yes</Playwright.Import.Report.Roundtrip.Yes>
+ <Playwright.Import.Report.Roundtrip.No>No</Playwright.Import.Report.Roundtrip.No>
+ <Playwright.Import.Report.Identical>This Playwright would make the exact same scenario as the original when generated.</Playwright.Import.Report.Identical>
+ <Playwright.Import.Report.Different>This Playwright would not make the exact same scenario as the original when generated.</Playwright.Import.Report.Different>
+ <Playwright.Import.Report.Missing>These parts of the original scenario are not in the Playwright's scenario:</Playwright.Import.Report.Missing>
+ <Playwright.Import.Report.Added>These parts are in the Playwright's scenario, but were not in the original:</Playwright.Import.Report.Added>
+ <Playwright.CustomScenParts.Locked>This part is marked unremovable by the game or a mod, and can't be removed.</Playwright.CustomScenParts.Locked>
+ <Playwright.Components.Origins.Custom.ImportedPlanetLayers>Planet layers (from an imported scenario): {0}</Playwright.Components.Origins.Custom.ImportedPlanetLayers>
+ <Playwright.Components.Origins.Custom.ResetPlanetLayers>Use default layers</Playwright.Components.Origins.Custom.ResetPlanetLayers>
+ <Playwright.Components.Origins.Custom.ImportedConfigPage>Starting pawns: kept from the imported scenario ({0}).</Playwright.Components.Origins.Custom.ImportedConfigPage>
+ <Playwright.Components.Origins.Custom.ResetConfigPage>Set up in Playwright</Playwright.Components.Origins.Custom.ResetConfigPage>
 
 </LanguageData>

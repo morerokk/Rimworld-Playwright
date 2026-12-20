@@ -1,9 +1,12 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 using Verse;
 
@@ -15,7 +18,10 @@ namespace Rokk.Playwright.Components.Boons
 
         public List<ExtraAnimalEntry> Animals = new List<ExtraAnimalEntry>();
 
-        private IEnumerable<PawnKindDef> PossibleAnimals()
+        /// <summary>
+        /// Every animal that can be picked as a starting animal.
+        /// </summary>
+        public static IEnumerable<PawnKindDef> PossibleAnimals()
         {
             var result = DefDatabase<PawnKindDef>.AllDefs
                 .Where(pawnKindDef => pawnKindDef.RaceProps.Animal);
@@ -92,6 +98,30 @@ namespace Rokk.Playwright.Components.Boons
             {
                 scenarioParts.Add(ScenPartUtils.MakeStartingAnimalPart(animal.Animal, animal.Count, 1f));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            // A Custom origin takes the starting animals itself
+            if (context.Structure.Origin is CustomOrigin)
+            {
+                return false;
+            }
+
+            FieldInfo animalKindInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "animalKind");
+            FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "count");
+            return context.TryClaimEntries(this, Animals, context.RemainingOfDef<ScenPart_StartingAnimal>(DefOfs.ScenPartDefOf.StartingAnimal), part =>
+            {
+                // A null animal is a random pet. The bond chance isn't read: this boon always bonds, so other chances fail the regeneration check.
+                PawnKindDef animal = animalKindInfo.GetValue(part) as PawnKindDef;
+                int count = (int)countInfo.GetValue(part);
+                return new ExtraAnimalEntry()
+                {
+                    Animal = animal,
+                    Count = count,
+                    CountBuffer = count.ToString()
+                };
+            });
         }
 
         public override void ExposeData()

@@ -1,7 +1,10 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 
 using Verse;
 
@@ -29,6 +32,18 @@ namespace Rokk.Playwright.Components.WinConditions
         {
             base.MutateScenario(scenario, scenarioParts);
             scenarioParts.Add(ScenPartUtils.MakeWinConditionTimePart(Days));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            WinCondition_Time part = context.RemainingOfDef<WinCondition_Time>(DefOfs.ScenPartDefOf.Playwright_WinCondition_Time).FirstOrDefault();
+            if (part == null)
+            {
+                return false;
+            }
+            Days = part.Days;
+            DaysBuffer = Days.ToString();
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

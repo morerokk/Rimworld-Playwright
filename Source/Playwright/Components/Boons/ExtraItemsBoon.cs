@@ -1,9 +1,12 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using UnityEngine;
 using Verse;
 
@@ -152,6 +155,40 @@ namespace Rokk.Playwright.Components.Boons
                 }
                 scenarioParts.Add(ScenPartUtils.MakeStartingThingDefinedPart(item.Thing, ScenPartUtils.GetValidStuffFor(item.Thing, item.Stuff), item.Count, item.Quality));
             }
+        }
+
+        // Goes last, so that boons that come with specific items (like the shuttle's chemfuel) get them first
+        public override int ImportPriority => -100;
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            // A Custom origin takes the starting things itself
+            if (context.Structure.Origin is CustomOrigin)
+            {
+                return false;
+            }
+
+            FieldInfo thingDefInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "thingDef");
+            FieldInfo stuffInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "stuff");
+            FieldInfo qualityInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "quality");
+            FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "count");
+            return context.TryClaimEntries(this, Items, context.RemainingOfDef<ScenPart_StartingThing_Defined>(DefOfs.ScenPartDefOf.StartingThing_Defined), part =>
+            {
+                ThingDef thing = thingDefInfo.GetValue(part) as ThingDef;
+                if (thing == null)
+                {
+                    return null;
+                }
+                int count = (int)countInfo.GetValue(part);
+                return new ExtraItemEntry()
+                {
+                    Thing = thing,
+                    Stuff = stuffInfo.GetValue(part) as ThingDef,
+                    Quality = (QualityCategory?)qualityInfo.GetValue(part),
+                    Count = count,
+                    CountBuffer = count.ToString()
+                };
+            });
         }
 
         public override void ExposeData()

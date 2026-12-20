@@ -1,7 +1,10 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 
 using Verse;
 
@@ -47,6 +50,19 @@ namespace Rokk.Playwright.Components.SpecialConditions
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
             scenarioParts.Add(ScenPartUtils.MakeOnPawnDeathExplodePart(Damage, Radius));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            ScenPart_OnPawnDeathExplode part = context.RemainingOfDef<ScenPart_OnPawnDeathExplode>(DefOfs.ScenPartDefOf.OnPawnDeathExplode).FirstOrDefault();
+            if (part == null)
+            {
+                return false;
+            }
+            Damage = (DamageDef)AccessTools.Field(typeof(ScenPart_OnPawnDeathExplode), "damage").GetValue(part) ?? DamageDefOf.Bomb;
+            Radius = (float)AccessTools.Field(typeof(ScenPart_OnPawnDeathExplode), "radius").GetValue(part);
+            RadiusBuffer = Radius.ToString();
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

@@ -1,4 +1,6 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -110,6 +112,29 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 }
                 scenarioParts.Add(ScenPartUtils.MakeForcedTraitPart(traitEntry.Trait, traitEntry.Degree, traitEntry.Context, traitEntry.Chance));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            var traitInfo = AccessTools.Field(typeof(ScenPart_ForcedTrait), "trait");
+            var degreeInfo = AccessTools.Field(typeof(ScenPart_ForcedTrait), "degree");
+            var contextInfo = AccessTools.Field(typeof(ScenPart_PawnModifier), "context");
+            var chanceInfo = AccessTools.Field(typeof(ScenPart_PawnModifier), "chance");
+            return context.TryClaimEntries(this, Traits, context.RemainingOfDef<ScenPart_ForcedTrait>(DefOfs.ScenPartDefOf.ForcedTrait), part =>
+            {
+                TraitDef trait = traitInfo.GetValue(part) as TraitDef;
+                if (trait == null)
+                {
+                    return null;
+                }
+                return new TraitEntry()
+                {
+                    Trait = trait,
+                    Degree = (int)degreeInfo.GetValue(part),
+                    Context = (PawnGenerationContext)contextInfo.GetValue(part),
+                    Chance = (float)chanceInfo.GetValue(part)
+                };
+            });
         }
 
         public override void ExposeData()

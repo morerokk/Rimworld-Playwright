@@ -1,4 +1,6 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -135,6 +137,27 @@ namespace Rokk.Playwright.Components.WinConditions
                     scenarioParts.Add(ScenPartUtils.MakeWinConditionSellItemsPart(item.Thing, item.Count));
                 }
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            Items.Clear();
+            int found = context.CollectEntries(this, Items, context.RemainingOfDef<WinCondition_SellItems>(DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItems), part =>
+                part.Thing == null ? null : new ItemEntry()
+                {
+                    Thing = part.Thing,
+                    Count = part.Amount,
+                    CountBuffer = part.Amount.ToString()
+                });
+            found += context.CollectEntries(this, Items, context.RemainingOfDef<WinCondition_SellItemsToFaction>(DefOfs.ScenPartDefOf.Playwright_WinCondition_SellItemsToFaction), part =>
+                part.Thing == null || part.Faction == null ? null : new ItemEntry()
+                {
+                    Thing = part.Thing,
+                    Faction = part.Faction,
+                    Count = part.Amount,
+                    CountBuffer = part.Amount.ToString()
+                });
+            return found > 0 && context.TryClaim(this);
         }
 
         public override void ExposeData()

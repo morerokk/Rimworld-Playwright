@@ -1,8 +1,10 @@
 ﻿using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace Rokk.Playwright.Components.Boons
@@ -25,6 +27,17 @@ namespace Rokk.Playwright.Components.Boons
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
             scenarioParts.Add(ScenPartUtils.MakePawnFilterAgePart(AllowedAgeRange));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            ScenPart_PawnFilter_Age agePart = context.RemainingOfDef<ScenPart_PawnFilter_Age>(DefOfs.ScenPartDefOf.PawnFilter_Age).FirstOrDefault();
+            if (agePart == null)
+            {
+                return false;
+            }
+            AllowedAgeRange = agePart.allowedAgeRange;
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

@@ -1,7 +1,10 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
+using Rokk.Playwright.ScenParts;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 
 using Verse;
 
@@ -24,6 +27,18 @@ namespace Rokk.Playwright.Components.WinConditions
         {
             base.MutateScenario(scenario, scenarioParts);
             scenarioParts.Add(ScenPartUtils.MakeWinConditionColonyPart(Colonists));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            WinCondition_Colony part = context.RemainingOfDef<WinCondition_Colony>(DefOfs.ScenPartDefOf.Playwright_WinCondition_Colony).FirstOrDefault();
+            if (part == null)
+            {
+                return false;
+            }
+            Colonists = part.Colonists;
+            ColonistsBuffer = Colonists.ToString();
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

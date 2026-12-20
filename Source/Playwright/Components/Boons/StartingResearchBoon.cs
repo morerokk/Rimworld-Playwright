@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -92,6 +93,13 @@ namespace Rokk.Playwright.Components.Boons
                 }
                 scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(researchProject));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            FieldInfo projectInfo = AccessTools.Field(typeof(ScenPart_StartingResearch), "project");
+            return context.TryClaimEntries(this, ResearchProjects, context.RemainingOfDef<ScenPart_StartingResearch>(DefOfs.ScenPartDefOf.StartingResearch),
+                part => projectInfo.GetValue(part) as ResearchProjectDef);
         }
 
         public override void ExposeData()

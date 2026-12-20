@@ -1,4 +1,6 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -127,6 +129,33 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 }
                 scenarioParts.Add(ScenPartUtils.MakeCreateIncidentPart(scheduledIncidentEntry.Incident, scheduledIncidentEntry.MinDays, scheduledIncidentEntry.MaxDays, scheduledIncidentEntry.Repeat));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            // ScenPart_CreateIncident is internal
+            var minDaysInfo = AccessTools.Field("RimWorld.ScenPart_CreateIncident:minDays");
+            var maxDaysInfo = AccessTools.Field("RimWorld.ScenPart_CreateIncident:maxDays");
+            var repeatInfo = AccessTools.Field("RimWorld.ScenPart_CreateIncident:repeat");
+            return context.TryClaimEntries(this, ScheduledIncidents, context.RemainingOfDef<ScenPart_IncidentBase>(DefOfs.ScenPartDefOf.CreateIncident), part =>
+            {
+                IncidentDef incident = ScenarioImporter.GetIncident(part);
+                if (incident == null)
+                {
+                    return null;
+                }
+                float minDays = (float)minDaysInfo.GetValue(part);
+                float maxDays = (float)maxDaysInfo.GetValue(part);
+                return new ScheduledIncidentEntry()
+                {
+                    Incident = incident,
+                    MinDays = minDays,
+                    MinDaysBuffer = minDays.ToString(),
+                    MaxDays = maxDays,
+                    MaxDaysBuffer = maxDays.ToString(),
+                    Repeat = (bool)repeatInfo.GetValue(part)
+                };
+            });
         }
 
         public override void ExposeData()

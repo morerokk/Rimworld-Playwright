@@ -2,6 +2,7 @@
 using Rokk.Playwright.Compat.BSSapientAnimals.ScenParts;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -94,6 +95,17 @@ namespace Rokk.Playwright.Compat.BSSapientAnimals.Components.Boons
             {
                 scenarioParts.Add(StartingAnimalSapient.MakeStartingAnimalPart(animal.Animal, animal.Count));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            return context.TryClaimEntries(this, Animals, context.RemainingOfDef<StartingAnimalSapient>(DefOfs.ScenPartDefOf.Playwright_StartingAnimalSapient), part =>
+                part.AnimalKind == null ? null : new ExtraAnimalEntry()
+                {
+                    Animal = part.AnimalKind,
+                    Count = part.Count,
+                    CountBuffer = part.Count.ToString()
+                });
         }
 
         public override void ExposeData()

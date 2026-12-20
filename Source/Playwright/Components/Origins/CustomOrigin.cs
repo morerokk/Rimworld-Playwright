@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
+using Rokk.Playwright.Components.Boons;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -74,6 +76,27 @@ namespace Rokk.Playwright.Components.Origins
         public List<ExtraItemEntry> StartingThings = new List<ExtraItemEntry>();
         public List<ExtraItemEntry> ScatteredNearbyThings = new List<ExtraItemEntry>();
         public List<ExtraItemEntry> ScatteredAnywhereThings = new List<ExtraItemEntry>();
+
+        // Starting animals (pets)
+        public List<StartingAnimalEntry> StartingAnimals = new List<StartingAnimalEntry>();
+
+        private static readonly FieldInfo SurfaceLayerField = AccessTools.Field(typeof(Scenario), "surfaceLayer");
+
+        /// <summary>
+        /// The surface layer to start on, if an imported scenario uses different planet layers than the default ones.
+        /// Null means the default planet layers are used. Set together with <see cref="PlanetLayers"/>.
+        /// </summary>
+        public ScenPart_PlanetLayer SurfaceLayer;
+        /// <summary>
+        /// The other planet layers (such as orbit) of an imported scenario. Only used if <see cref="SurfaceLayer"/> is set.
+        /// </summary>
+        public List<ScenPart_PlanetLayer> PlanetLayers;
+
+        /// <summary>
+        /// A starting pawns config page from an imported scenario that this origin can't edit (usually one from a mod).
+        /// If set, it is used as-is instead of the config page from <see cref="ConfigPage"/>.
+        /// </summary>
+        public ScenPart_ConfigPage_ConfigureStartingPawnsBase ImportedConfigPage;
 
         private List<ConfigPageType> GetAllowedConfigPages()
         {
@@ -203,6 +226,126 @@ namespace Rokk.Playwright.Components.Origins
                 SoundUtils.PlayClick();
             }
 
+            // Planet layers, only when an imported scenario brought its own
+            if (SurfaceLayer != null)
+            {
+                string layerNames = string.Join(", ", new[] { SurfaceLayer }.Concat(PlanetLayers ?? new List<ScenPart_PlanetLayer>())
+                    .Select(layer => layer.layer?.LabelCap.ToString() ?? layer.tag));
+                originContentListing.Label("Playwright.Components.Origins.Custom.ImportedPlanetLayers".Translate(layerNames));
+                if (originContentListing.ButtonText("Playwright.Components.Origins.Custom.ResetPlanetLayers".Translate(), widthPct: 0.25f))
+                {
+                    SurfaceLayer = null;
+                    PlanetLayers = null;
+                    SoundUtils.PlayClick();
+                }
+            }
+
+            // A config page from an imported scenario that can't be edited here replaces all of the config page settings
+            if (ImportedConfigPage != null)
+            {
+                originContentListing.Label("Playwright.Components.Origins.Custom.ImportedConfigPage".Translate(ImportedConfigPage.Label));
+                if (originContentListing.ButtonText("Playwright.Components.Origins.Custom.ResetConfigPage".Translate(), widthPct: 0.25f))
+                {
+                    ImportedConfigPage = null;
+                    SoundUtils.PlayClick();
+                }
+                originContentListing.GapLine();
+            }
+            else
+            {
+                DoConfigPageSettings(originContentListing);
+            }
+
+            // Do lists of things started with/scattered nearby/scattered anywhere
+            originContentListing.Label("Playwright.Components.Origins.Custom.StartingThings".Translate());
+            DoItems(originContentListing, StartingThings, "Playwright.Components.Origins.Custom.AddStartingThing");
+            originContentListing.GapLine();
+            originContentListing.Label("Playwright.Components.Origins.Custom.ScatteredNearbyThings".Translate());
+            DoItems(originContentListing, ScatteredNearbyThings, "Playwright.Components.Origins.Custom.AddScatteredNearbyThing");
+            originContentListing.GapLine();
+            originContentListing.Label("Playwright.Components.Origins.Custom.ScatteredAnywhereThings".Translate());
+            DoItems(originContentListing, ScatteredAnywhereThings, "Playwright.Components.Origins.Custom.AddScatteredAnywhereThings");
+            originContentListing.GapLine();
+            originContentListing.Label("Playwright.Components.Origins.Custom.StartingAnimals".Translate());
+            DoAnimals(originContentListing);
+        }
+
+        private void DoAnimals(Listing_AutoFitVertical originContentListing)
+        {
+            if (originContentListing.ButtonText("Playwright.Components.Origins.Custom.AddStartingAnimal".Translate()))
+            {
+                StartingAnimals.Add(new StartingAnimalEntry());
+                SoundUtils.PlayAdd();
+            }
+
+            foreach (StartingAnimalEntry animal in StartingAnimals.ToList())
+            {
+                Rect rect = originContentListing.GetRect(35f);
+                // Same layout as the items: Count (Animal) (Bond chance) each 24% wide, then 24% empty, last 4% taken up by (DeleteButton)
+                float colWidth = rect.width * 0.24f;
+
+                // Count
+                Rect countRect = new Rect(rect)
+                {
+                    width = colWidth
+                };
+                Widgets.TextFieldNumericLabeled(countRect, "Playwright.Components.Boons.ExtraItems.Count".Translate(), ref animal.Count, ref animal.CountBuffer, 1);
+
+                // Animal
+                Rect animalRect = new Rect(rect)
+                {
+                    width = colWidth,
+                    x = rect.x + colWidth
+                };
+                if (Widgets.ButtonText(animalRect, animal.AnimalLabel))
+                {
+                    var options = new List<FloatMenuOption>()
+                    {
+                        new FloatMenuOption("RandomPet".Translate().CapitalizeFirst(), () => animal.Animal = null)
+                    };
+                    foreach (PawnKindDef animalDef in ExtraAnimalsBoon.PossibleAnimals())
+                    {
+                        options.Add(new FloatMenuOption(animalDef.LabelCap, () => animal.Animal = animalDef, animalDef.race.uiIcon, animalDef.race.uiIconColor));
+                    }
+                    SoundUtils.PlayClick();
+                    PlaywrightUtils.OpenFloatMenu(options);
+                }
+
+                // Chance to be bonded to one of the colonists
+                Rect bondRect = new Rect(rect)
+                {
+                    width = colWidth,
+                    x = rect.x + colWidth * 2
+                };
+                Rect bondLabelRect = new Rect(bondRect)
+                {
+                    width = bondRect.width * 0.5f
+                };
+                Rect bondFieldRect = new Rect(bondRect)
+                {
+                    width = bondRect.width * 0.5f,
+                    x = bondRect.x + bondRect.width * 0.5f
+                };
+                Widgets.Label(PlaywrightDrawHelper.GetVerticallyCenteredLabelRect(bondLabelRect, "Playwright.Components.Origins.Custom.BondChance".Translate()), "Playwright.Components.Origins.Custom.BondChance".Translate());
+                Widgets.TextFieldPercent(bondFieldRect, ref animal.BondChance, ref animal.BondChanceBuffer, 0f, 1f);
+                TooltipHandler.TipRegion(bondRect, "Playwright.Components.Origins.Custom.BondChance.Help".Translate());
+
+                // Delete button
+                Rect deleteButtonRect = new Rect(rect)
+                {
+                    width = rect.width * 0.04f,
+                    x = rect.x + colWidth * 4
+                };
+                if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, TextureUtils.DeleteButtonTex, 0f, 0.4f))
+                {
+                    StartingAnimals.Remove(animal);
+                    SoundUtils.PlayRemove();
+                }
+            }
+        }
+
+        private void DoConfigPageSettings(Listing_AutoFitVertical originContentListing)
+        {
             // Configpage selector
             EnsureValidConfigPage();
             var configPages = GetAllowedConfigPages();
@@ -241,16 +384,6 @@ namespace Rokk.Playwright.Components.Origins
                     DoMutantsConfigPage(originContentListing);
                     break;
             }
-
-            // Do lists of things started with/scattered nearby/scattered anywhere
-            originContentListing.Label("Playwright.Components.Origins.Custom.StartingThings".Translate());
-            DoItems(originContentListing, StartingThings, "Playwright.Components.Origins.Custom.AddStartingThing");
-            originContentListing.GapLine();
-            originContentListing.Label("Playwright.Components.Origins.Custom.ScatteredNearbyThings".Translate());
-            DoItems(originContentListing, ScatteredNearbyThings, "Playwright.Components.Origins.Custom.AddScatteredNearbyThing");
-            originContentListing.GapLine();
-            originContentListing.Label("Playwright.Components.Origins.Custom.ScatteredAnywhereThings".Translate());
-            DoItems(originContentListing, ScatteredAnywhereThings, "Playwright.Components.Origins.Custom.AddScatteredAnywhereThings");
         }
 
         private void DoDefaultConfigPage(Listing_AutoFitVertical originContentListing)
@@ -581,7 +714,11 @@ namespace Rokk.Playwright.Components.Origins
             // Set config page
             EnsureValidConfigPage();
             ScenPart_ConfigPage_ConfigureStartingPawnsBase configPagePart;
-            if (ConfigPage == ConfigPageType.Xenotypes)
+            if (ImportedConfigPage != null)
+            {
+                configPagePart = (ScenPart_ConfigPage_ConfigureStartingPawnsBase)(ScribeUtils.DeepCopy((ScenPart)ImportedConfigPage) ?? ImportedConfigPage.CopyForEditing());
+            }
+            else if (ConfigPage == ConfigPageType.Xenotypes)
             {
                 configPagePart = ScenPartUtils.MakeConfigureStartingPawnsXenotypesPart(PawnXenotypeCounts, PawnChoiceCount);
             }
@@ -606,6 +743,17 @@ namespace Rokk.Playwright.Components.Origins
             // Set arrival method
             scenarioParts.Add(ScenPartUtils.MakePlayerPawnsArriveMethodPart(ArriveMethod));
 
+            // Planet layers from an imported scenario replace the default ones
+            if (SurfaceLayer != null)
+            {
+                SurfaceLayerField.SetValue(scenario, (ScenPart_PlanetLayer)SurfaceLayer.CopyForEditing());
+                scenarioParts.RemoveAll(part => part is ScenPart_PlanetLayer);
+                foreach (ScenPart_PlanetLayer planetLayer in PlanetLayers ?? new List<ScenPart_PlanetLayer>())
+                {
+                    scenarioParts.Add(ScribeUtils.DeepCopy(planetLayer) ?? planetLayer.CopyForEditing());
+                }
+            }
+
             // Add starting things. Entries where no thing was picked yet are skipped, the game would consider those parts broken.
             foreach (var startingThing in StartingThings.Where(t => t.Thing != null))
             {
@@ -614,12 +762,17 @@ namespace Rokk.Playwright.Components.Origins
             // Add scattered nearby things
             foreach (var scatteredNearbyThing in ScatteredNearbyThings.Where(t => t.Thing != null))
             {
-                scenarioParts.Add(ScenPartUtils.MakeScatterThingsNearPlayerPart(scatteredNearbyThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredNearbyThing.Thing, scatteredNearbyThing.Stuff), scatteredNearbyThing.Count, scatteredNearbyThing.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeScatterThingsNearPlayerPart(scatteredNearbyThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredNearbyThing.Thing, scatteredNearbyThing.Stuff), scatteredNearbyThing.Count, scatteredNearbyThing.Quality, scatteredNearbyThing.AllowRoofed));
             }
             // Add scattered anywhere things
             foreach (var scatteredAnywhereThing in ScatteredAnywhereThings.Where(t => t.Thing != null))
             {
-                scenarioParts.Add(ScenPartUtils.MakeScatterThingsAnywherePart(scatteredAnywhereThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredAnywhereThing.Thing, scatteredAnywhereThing.Stuff), scatteredAnywhereThing.Count, scatteredAnywhereThing.Quality));
+                scenarioParts.Add(ScenPartUtils.MakeScatterThingsAnywherePart(scatteredAnywhereThing.Thing, ScenPartUtils.GetValidStuffFor(scatteredAnywhereThing.Thing, scatteredAnywhereThing.Stuff), scatteredAnywhereThing.Count, scatteredAnywhereThing.Quality, scatteredAnywhereThing.AllowRoofed));
+            }
+            // Add starting animals (a null animal is a random pet)
+            foreach (var startingAnimal in StartingAnimals)
+            {
+                scenarioParts.Add(ScenPartUtils.MakeStartingAnimalPart(startingAnimal.Animal, startingAnimal.Count, startingAnimal.BondChance));
             }
         }
 
@@ -629,139 +782,228 @@ namespace Rokk.Playwright.Components.Origins
                     .Where(def => def.scenario.showInUI);
         }
 
+        /// <summary>
+        /// Used by the "Import from scenario" button: copies the starting setup and items of a scenario into this origin.
+        /// </summary>
         protected virtual void ImportFromScenario(ScenarioDef scenarioDef)
         {
-            // Configpage
-            ScenPart_ConfigPage_ConfigureStartingPawnsBase configPage = ScenPartUtils.GetConfigureStartingPawnsPart(scenarioDef.scenario);
+            var context = new ScenarioImportContext(scenarioDef.scenario, new PlaywrightStructure() { Origin = this });
+            ImportStructure(context);
+            ImportItems(context);
+        }
+
+        /// <summary>
+        /// Takes the player faction, planet layers, starting pawns config page and arrival method from a scenario that is being imported.
+        /// </summary>
+        public virtual void ImportStructure(ScenarioImportContext context)
+        {
+            // Player faction (an internal field on the scenario, not in the list of parts)
+            ScenPart_PlayerFaction playerFactionPart = context.RemainingParts.OfType<ScenPart_PlayerFaction>().FirstOrDefault();
+            if (playerFactionPart != null)
+            {
+                FieldInfo factionDefInfo = AccessTools.Field(typeof(ScenPart_PlayerFaction), "factionDef");
+                FactionDef faction = factionDefInfo.GetValue(playerFactionPart) as FactionDef;
+                if (faction != null)
+                {
+                    this.Faction = faction;
+                }
+                context.Consume(playerFactionPart);
+            }
+
+            ImportPlanetLayers(context);
+
+            // Config page
+            ImportedConfigPage = null;
+            ScenPart_ConfigPage_ConfigureStartingPawnsBase configPage = ScenPartUtils.GetConfigureStartingPawnsPart(context.RemainingParts);
             if (configPage != null)
             {
-                PawnChoiceCount = configPage.pawnChoiceCount;
-                PawnChoiceCountBuffer = PawnChoiceCount.ToString();
-                if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns)
+                bool imported = true;
+                // Exact type checks: the base type check in GetConfigureStartingPawnsPart can also find config pages from mods, those stay custom parts
+                if (configPage.GetType() == typeof(ScenPart_ConfigPage_ConfigureStartingPawns))
                 {
-                    var configPagePawns = configPage as ScenPart_ConfigPage_ConfigureStartingPawns;
+                    var configPagePawns = (ScenPart_ConfigPage_ConfigureStartingPawns)configPage;
                     ConfigPage = ConfigPageType.Default;
                     PawnCount = configPagePawns.pawnCount;
                     PawnCountBuffer = PawnCount.ToString();
                 }
-                else if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes)
+                else if (configPage.GetType() == typeof(ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes))
                 {
-                    var configPageXenotypes = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes;
+                    var configPageXenotypes = (ScenPart_ConfigPage_ConfigureStartingPawns_Xenotypes)configPage;
                     ConfigPage = ConfigPageType.Xenotypes;
                     PawnXenotypeCounts = ScenPartUtils.CopyXenotypeCounts(configPageXenotypes.xenotypeCounts);
                 }
-                else if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs)
+                else if (configPage.GetType() == typeof(ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs))
                 {
-                    var configPageKindDefs = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs;
+                    var configPageKindDefs = (ScenPart_ConfigPage_ConfigureStartingPawns_KindDefs)configPage;
                     ConfigPage = ConfigPageType.PawnKinds;
                     PawnKindCounts = ScenPartUtils.CopyPawnKindCounts(configPageKindDefs.kindCounts);
                 }
-                else if (configPage is ScenPart_ConfigPage_ConfigureStartingPawns_Mutants)
+                else if (configPage.GetType() == typeof(ScenPart_ConfigPage_ConfigureStartingPawns_Mutants))
                 {
-                    var configPageMutants = configPage as ScenPart_ConfigPage_ConfigureStartingPawns_Mutants;
+                    var configPageMutants = (ScenPart_ConfigPage_ConfigureStartingPawns_Mutants)configPage;
                     ConfigPage = ConfigPageType.Mutants;
                     PawnMutantCounts = ScenPartUtils.CopyMutantCounts(configPageMutants.mutantCounts);
                 }
-            }
+                else
+                {
+                    // A config page this origin can't edit (usually from a mod): keep it as it is, instead of adding a second one
+                    imported = false;
+                    ImportedConfigPage = ScribeUtils.DeepCopy(configPage);
+                    if (ImportedConfigPage != null)
+                    {
+                        context.AddNote("Playwright.Import.Note.UnknownConfigPage".Translate(configPage.Label));
+                        context.Consume(configPage);
+                    }
+                }
 
-            // Player faction
-            // Is an internal field, not in the list of parts
-            FieldInfo playerFactionInfo = AccessTools.Field(typeof(Scenario), "playerFaction");
-            ScenPart_PlayerFaction playerFaction = playerFactionInfo.GetValue(scenarioDef.scenario) as ScenPart_PlayerFaction;
-            if (playerFaction != null)
-            {
-                FieldInfo factionDefInfo = AccessTools.Field(typeof(ScenPart_PlayerFaction), "factionDef");
-                this.Faction = (FactionDef)factionDefInfo.GetValue(playerFaction);
+                if (imported)
+                {
+                    PawnChoiceCount = configPage.pawnChoiceCount;
+                    PawnChoiceCountBuffer = PawnChoiceCount.ToString();
+                    EnsureValidConfigPage();
+                    context.Consume(configPage);
+                }
             }
 
             // Arrival method
-            ScenPart_PlayerPawnsArriveMethod arriveMethod = scenarioDef.scenario.AllParts
-                .Where(part => part.def == RimWorld.ScenPartDefOf.PlayerPawnsArriveMethod)
-                .Cast<ScenPart_PlayerPawnsArriveMethod>()
-                .FirstOrDefault();
+            ScenPart_PlayerPawnsArriveMethod arriveMethod = context.RemainingOfDef<ScenPart_PlayerPawnsArriveMethod>(RimWorld.ScenPartDefOf.PlayerPawnsArriveMethod).FirstOrDefault();
             if (arriveMethod != null)
             {
                 FieldInfo arrivalMethodInfo = AccessTools.Field(typeof(ScenPart_PlayerPawnsArriveMethod), "method");
                 this.ArriveMethod = (PlayerPawnsArriveMethod)arrivalMethodInfo.GetValue(arriveMethod);
+                context.Consume(arriveMethod);
             }
 
-            // Starting things
-            FieldInfo thingDefInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "thingDef");
-            FieldInfo stuffInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "stuff");
-            FieldInfo qualityInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "quality");
-            FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_StartingThing_Defined), "count");
-            List<ScenPart_StartingThing_Defined> startingThings = scenarioDef.scenario.AllParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.StartingThing_Defined)
-                .Cast<ScenPart_StartingThing_Defined>()
-                .ToList();
-            this.StartingThings.Clear();
-            foreach (var part in startingThings)
+            context.InvalidateOriginScenario();
+        }
+
+        /// <summary>
+        /// Takes over the scenario's planet layers, if they differ from the default ones.
+        /// </summary>
+        protected virtual void ImportPlanetLayers(ScenarioImportContext context)
+        {
+            List<ScenPart_PlanetLayer> layers = context.RemainingParts.OfType<ScenPart_PlanetLayer>().ToList();
+            ScenPart_PlanetLayer surfaceLayer = (ScenPart_PlanetLayer)SurfaceLayerField.GetValue(context.Source);
+            if (surfaceLayer == null || !layers.Contains(surfaceLayer))
+            {
+                // Nothing usable, keep the defaults. The other layers can't work without a surface layer, so they go too.
+                SurfaceLayer = null;
+                PlanetLayers = null;
+                context.Consume(layers.Cast<ScenPart>());
+                return;
+            }
+
+            List<ScenPart_PlanetLayer> defaultLayers = BasedOnScenario.scenario.AllParts.OfType<ScenPart_PlanetLayer>().ToList();
+            if (ScenPartFingerprint.SameParts(layers.Cast<ScenPart>(), defaultLayers.Cast<ScenPart>()))
+            {
+                SurfaceLayer = null;
+                PlanetLayers = null;
+            }
+            else
+            {
+                // Deep copies, the copied scenario's parts share their connection lists with the original scenario
+                SurfaceLayer = ScribeUtils.DeepCopy(surfaceLayer);
+                PlanetLayers = layers
+                    .Where(layer => layer != surfaceLayer)
+                    .Select(layer => ScribeUtils.DeepCopy(layer))
+                    .Where(layer => layer != null)
+                    .ToList();
+                if (SurfaceLayer == null)
+                {
+                    // Couldn't be copied, fall back to the default layers
+                    PlanetLayers = null;
+                }
+            }
+            context.Consume(layers.Cast<ScenPart>());
+        }
+
+        /// <summary>
+        /// Takes the starting, scattered nearby and scattered anywhere things from a scenario that is being imported.
+        /// Only parts that this origin generates exactly the same are taken, others stay for custom parts.
+        /// </summary>
+        public virtual void ImportItems(ScenarioImportContext context)
+        {
+            StartingThings = ImportItemParts<ScenPart_StartingThing_Defined>(context, DefOfs.ScenPartDefOf.StartingThing_Defined,
+                (thing, stuff, count, quality, allowRoofed) => ScenPartUtils.MakeStartingThingDefinedPart(thing, stuff, count, quality));
+            ScatteredNearbyThings = ImportItemParts<ScenPart_ScatterThingsNearPlayerStart>(context, DefOfs.ScenPartDefOf.ScatterThingsNearPlayerStart,
+                (thing, stuff, count, quality, allowRoofed) => ScenPartUtils.MakeScatterThingsNearPlayerPart(thing, stuff, count, quality, allowRoofed));
+            ScatteredAnywhereThings = ImportItemParts<ScenPart_ScatterThingsAnywhere>(context, DefOfs.ScenPartDefOf.ScatterThingsAnywhere,
+                (thing, stuff, count, quality, allowRoofed) => ScenPartUtils.MakeScatterThingsAnywherePart(thing, stuff, count, quality, allowRoofed));
+            StartingAnimals = ImportAnimalParts(context);
+            context.InvalidateOriginScenario();
+        }
+
+        private List<StartingAnimalEntry> ImportAnimalParts(ScenarioImportContext context)
+        {
+            FieldInfo animalKindInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "animalKind");
+            FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "count");
+            FieldInfo bondChanceInfo = AccessTools.Field(typeof(ScenPart_StartingAnimal), "bondToRandomPlayerPawnChance");
+
+            var result = new List<StartingAnimalEntry>();
+            foreach (ScenPart_StartingAnimal part in context.RemainingOfDef<ScenPart_StartingAnimal>(DefOfs.ScenPartDefOf.StartingAnimal))
+            {
+                var entry = new StartingAnimalEntry()
+                {
+                    Animal = animalKindInfo.GetValue(part) as PawnKindDef,
+                    Count = (int)countInfo.GetValue(part),
+                    BondChance = (float)bondChanceInfo.GetValue(part)
+                };
+                entry.CountBuffer = entry.Count.ToString();
+                entry.BondChanceBuffer = null;
+
+                // Same as what MutateScenario generates for this entry
+                ScenPart generated = ScenPartUtils.MakeStartingAnimalPart(entry.Animal, entry.Count, entry.BondChance);
+                if (context.Fingerprint(part) != ScenPartFingerprint.Of(generated))
+                {
+                    continue;
+                }
+
+                result.Add(entry);
+                context.Consume(part);
+            }
+            return result;
+        }
+
+        private List<ExtraItemEntry> ImportItemParts<T>(ScenarioImportContext context, ScenPartDef def, Func<ThingDef, ThingDef, int, QualityCategory?, bool, ScenPart> makePart)
+            where T : ScenPart
+        {
+            FieldInfo thingDefInfo = AccessTools.Field(typeof(T), "thingDef");
+            FieldInfo stuffInfo = AccessTools.Field(typeof(T), "stuff");
+            FieldInfo qualityInfo = AccessTools.Field(typeof(T), "quality");
+            FieldInfo countInfo = AccessTools.Field(typeof(T), "count");
+
+            var result = new List<ExtraItemEntry>();
+            foreach (T part in context.RemainingOfDef<T>(def))
             {
                 ThingDef thingDef = (ThingDef)thingDefInfo.GetValue(part);
+                if (thingDef == null)
+                {
+                    continue;
+                }
                 ThingDef stuff = (ThingDef)stuffInfo.GetValue(part);
                 QualityCategory? quality = (QualityCategory?)qualityInfo.GetValue(part);
                 int count = (int)countInfo.GetValue(part);
-                this.StartingThings.Add(new ExtraItemEntry()
+                bool allowRoofed = part is ScenPart_ScatterThings scatterPart && scatterPart.allowRoofed;
+
+                // Same as what MutateScenario generates for this entry
+                ScenPart generated = makePart(thingDef, ScenPartUtils.GetValidStuffFor(thingDef, stuff), count, quality, allowRoofed);
+                if (context.Fingerprint(part) != ScenPartFingerprint.Of(generated))
+                {
+                    continue;
+                }
+
+                result.Add(new ExtraItemEntry()
                 {
                     Count = count,
                     CountBuffer = count.ToString(),
                     Thing = thingDef,
                     Stuff = stuff,
-                    Quality = quality
+                    Quality = quality,
+                    AllowRoofed = allowRoofed
                 });
+                context.Consume(part);
             }
-
-            // Scattered nearby things
-            thingDefInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsNearPlayerStart), "thingDef");
-            stuffInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsNearPlayerStart), "stuff");
-            qualityInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsNearPlayerStart), "quality");
-            countInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsNearPlayerStart), "count");
-            List<ScenPart_ScatterThingsNearPlayerStart> scatteredThingsNearby = scenarioDef.scenario.AllParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.ScatterThingsNearPlayerStart)
-                .Cast<ScenPart_ScatterThingsNearPlayerStart>()
-                .ToList();
-            this.ScatteredNearbyThings.Clear();
-            foreach (var part in scatteredThingsNearby)
-            {
-                ThingDef thingDef = (ThingDef)thingDefInfo.GetValue(part);
-                ThingDef stuff = (ThingDef)stuffInfo.GetValue(part);
-                QualityCategory? quality = (QualityCategory?)qualityInfo.GetValue(part);
-                int count = (int)countInfo.GetValue(part);
-                this.ScatteredNearbyThings.Add(new ExtraItemEntry()
-                {
-                    Count = count,
-                    CountBuffer = count.ToString(),
-                    Thing = thingDef,
-                    Stuff = stuff,
-                    Quality = quality
-                });
-            }
-
-            // Scattered anywhere things
-            thingDefInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsAnywhere), "thingDef");
-            stuffInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsAnywhere), "stuff");
-            qualityInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsAnywhere), "quality");
-            countInfo = AccessTools.Field(typeof(ScenPart_ScatterThingsAnywhere), "count");
-            List<ScenPart_ScatterThingsAnywhere> scatteredThingsAnywhere = scenarioDef.scenario.AllParts
-                .Where(part => part.def == DefOfs.ScenPartDefOf.ScatterThingsAnywhere)
-                .Cast<ScenPart_ScatterThingsAnywhere>()
-                .ToList();
-            this.ScatteredAnywhereThings.Clear();
-            foreach (var part in scatteredThingsAnywhere)
-            {
-                ThingDef thingDef = (ThingDef)thingDefInfo.GetValue(part);
-                ThingDef stuff = (ThingDef)stuffInfo.GetValue(part);
-                QualityCategory? quality = (QualityCategory?)qualityInfo.GetValue(part);
-                int count = (int)countInfo.GetValue(part);
-                this.ScatteredAnywhereThings.Add(new ExtraItemEntry()
-                {
-                    Count = count,
-                    CountBuffer = count.ToString(),
-                    Thing = thingDef,
-                    Stuff = stuff,
-                    Quality = quality
-                });
-            }
+            return result;
         }
 
         public override void ExposeData()
@@ -778,6 +1020,10 @@ namespace Rokk.Playwright.Components.Origins
             Scribe_Collections.Look(ref StartingThings, nameof(StartingThings), LookMode.Deep);
             Scribe_Collections.Look(ref ScatteredNearbyThings, nameof(ScatteredNearbyThings), LookMode.Deep);
             Scribe_Collections.Look(ref ScatteredAnywhereThings, nameof(ScatteredAnywhereThings), LookMode.Deep);
+            Scribe_Collections.Look(ref StartingAnimals, nameof(StartingAnimals), LookMode.Deep);
+            Scribe_Deep.Look(ref SurfaceLayer, nameof(SurfaceLayer));
+            Scribe_Collections.Look(ref PlanetLayers, nameof(PlanetLayers), LookMode.Deep);
+            Scribe_Deep.Look(ref ImportedConfigPage, nameof(ImportedConfigPage));
 
             PawnChoiceCountBuffer = PawnChoiceCount.ToString();
             PawnCountBuffer = PawnCount.ToString();
@@ -789,8 +1035,29 @@ namespace Rokk.Playwright.Components.Origins
                 PawnXenotypeCounts?.RemoveAll(x => x == null || x.xenotype == null);
                 PawnKindCounts?.RemoveAll(x => x == null || x.kindDef == null);
                 PawnMutantCounts?.RemoveAll(x => x == null);
+                // Playwrights saved before starting animals existed won't have the list
+                if (StartingAnimals == null)
+                {
+                    StartingAnimals = new List<StartingAnimalEntry>();
+                }
+                StartingAnimals.RemoveAll(x => x == null);
 
                 EnsureValidConfigPage();
+
+                // An imported config page from a mod that is no longer loaded: fall back to this origin's own config page
+                if (ImportedConfigPage != null && (!ImportedConfigPage.Valid() || ImportedConfigPage.HasNullDefs()))
+                {
+                    Log.Warning("[Playwright] The starting pawns page of an imported scenario is missing content from mods that are no longer loaded, using the Custom origin's own starting pawns page instead.");
+                    ImportedConfigPage = null;
+                }
+
+                // Planet layers from a mod that is no longer loaded: fall back to the default layers
+                if (SurfaceLayer != null && (SurfaceLayer.HasNullDefs() || PlanetLayers == null || PlanetLayers.Any(layer => layer == null || layer.HasNullDefs())))
+                {
+                    Log.Warning("[Playwright] The planet layers of an imported scenario are missing content from mods that are no longer loaded, using the default planet layers instead.");
+                    SurfaceLayer = null;
+                    PlanetLayers = null;
+                }
             }
         }
 
@@ -800,6 +1067,35 @@ namespace Rokk.Playwright.Components.Origins
             Xenotypes,
             PawnKinds,
             Mutants
+        }
+
+        public class StartingAnimalEntry : IExposable
+        {
+            /// <summary>
+            /// The animal to start with. Null means a random pet.
+            /// </summary>
+            public PawnKindDef Animal;
+            /// <summary>
+            /// If constructing an instance of this manually, set <see cref="CountBuffer"/> to <see cref="Count"/>.ToString() for the editor to work properly.
+            /// </summary>
+            public int Count = 1;
+            public string CountBuffer = "1";
+            /// <summary>
+            /// Chance (0-1) for each animal to be bonded to a random starting colonist.
+            /// </summary>
+            public float BondChance = 1f;
+            public string BondChanceBuffer;
+
+            public string AnimalLabel => Animal != null ? Animal.LabelCap.ToString() : "RandomPet".Translate().CapitalizeFirst().ToString();
+
+            public void ExposeData()
+            {
+                Scribe_Defs.Look(ref Animal, nameof(Animal));
+                Scribe_Values.Look(ref Count, nameof(Count), 1);
+                Scribe_Values.Look(ref BondChance, nameof(BondChance), 1f);
+                CountBuffer = Count.ToString();
+                BondChanceBuffer = null;
+            }
         }
 
         public class ExtraItemEntry : IExposable
@@ -815,6 +1111,11 @@ namespace Rokk.Playwright.Components.Origins
             /// If constructing an instance of this manually, set this to <see cref="Count"/>.ToString() for the editor to work properly.
             /// </summary>
             public string CountBuffer = "1";
+            /// <summary>
+            /// Only for scattered things: whether they may be placed under a roof.
+            /// Not shown in the editor, it's only set when a scenario is imported, to keep its things exactly the same.
+            /// </summary>
+            public bool AllowRoofed = false;
 
             public string ThingLabel => Thing != null ? Thing.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectThing".Translate().ToString();
             public string StuffLabel => Stuff != null ? Stuff.LabelCap.ToString() : "Playwright.Components.Boons.ExtraItems.SelectStuff".Translate().ToString();
@@ -835,6 +1136,7 @@ namespace Rokk.Playwright.Components.Origins
                 Scribe_Defs.Look(ref Stuff, nameof(Stuff));
                 Scribe_Values.Look(ref Quality, nameof(Quality));
                 Scribe_Values.Look(ref Count, nameof(Count));
+                Scribe_Values.Look(ref AllowRoofed, nameof(AllowRoofed), false);
                 CountBuffer = Count.ToString();
 
                 if (Scribe.mode == LoadSaveMode.PostLoadInit)

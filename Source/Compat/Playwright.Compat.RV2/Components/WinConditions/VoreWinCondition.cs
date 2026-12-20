@@ -1,6 +1,7 @@
 using RimWorld;
 using Rokk.Playwright.Compat.RV2.ScenParts;
 using Rokk.Playwright.Components.WinConditions;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -100,6 +101,18 @@ namespace Rokk.Playwright.Compat.RV2.Components.WinConditions
                 }
                 scenarioParts.Add(WinCondition_Vore.MakeWinConditionVorePart(entry.Filter, entry.Count));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            return context.TryClaimEntries(this, Goals, context.RemainingOfDef<WinCondition_Vore>(DefOfs.ScenPartDefOf.Playwright_RV2_WinCondition_Vore), part =>
+                part.Filter == null ? null : new VoreGoalEntry()
+                {
+                    // Copied, the imported part's filter may be shared with the original scenario
+                    Filter = ScribeUtils.DeepCopy(part.Filter) ?? part.Filter,
+                    Count = part.Amount,
+                    CountBuffer = part.Amount.ToString()
+                });
         }
 
         public override void ExposeData()

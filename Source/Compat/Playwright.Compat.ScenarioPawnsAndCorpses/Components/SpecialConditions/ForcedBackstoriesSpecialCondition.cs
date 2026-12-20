@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Rokk.Playwright.Components.SpecialConditions;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -138,6 +139,33 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.SpecialCondi
 
                 scenarioParts.Add(part);
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            FieldInfo backstoryDefInfo = AccessTools.Field(typeof(ScenPart_ForcedBackstoryInterface), "backstoryDef");
+            FieldInfo chanceInfo = AccessTools.Field(typeof(ScenPart_ForcedBackstoryInterface), "chance");
+            FieldInfo contextInfo = AccessTools.Field(typeof(ScenPart_ForcedBackstoryInterface), "context");
+            Func<BackstorySlot, Func<ScenPart_ForcedBackstoryInterface, BackstoryEntry>> toEntry = slot => part =>
+            {
+                BackstoryDef backstory = backstoryDefInfo.GetValue(part) as BackstoryDef;
+                if (backstory == null)
+                {
+                    return null;
+                }
+                return new BackstoryEntry()
+                {
+                    Backstory = backstory,
+                    BackstorySlot = slot,
+                    Chance = (float)chanceInfo.GetValue(part),
+                    Context = (PawnGenerationContext)contextInfo.GetValue(part)
+                };
+            };
+
+            Backstories.Clear();
+            int found = context.CollectEntries(this, Backstories, context.RemainingOfDef<ScenPart_ForcedBackstoryInterface>(ScenarioPawnsAndCorpsesDefOf.ScenPart_ForcedChildhoodBackstory), toEntry(BackstorySlot.Childhood));
+            found += context.CollectEntries(this, Backstories, context.RemainingOfDef<ScenPart_ForcedBackstoryInterface>(ScenarioPawnsAndCorpsesDefOf.ScenPart_ForcedAdultBackstory), toEntry(BackstorySlot.Adulthood));
+            return found > 0 && context.TryClaim(this);
         }
 
         public override void ExposeData()

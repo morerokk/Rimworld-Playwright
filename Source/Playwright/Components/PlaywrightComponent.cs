@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Composer;
 using System.Collections.Generic;
 using Verse;
 
@@ -44,6 +45,30 @@ namespace Rokk.Playwright.Components
         public virtual void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
 
+        }
+
+        /// <summary>
+        /// The order in which components get to claim parts when a scenario is imported. Higher goes first.
+        /// Give components that claim several parts at once (or parts another component would also want) a higher priority,
+        /// and catch-all components (like "disable incidents") a lower one.
+        /// </summary>
+        public virtual int ImportPriority => 0;
+
+        /// <summary>
+        /// Called on a fresh instance of this component when a scenario is imported.
+        /// If the scenario contains parts that this component would generate, configure this component from them,
+        /// claim the parts through <paramref name="context"/> and return true. The component is then added to the imported Playwright.
+        /// Any part that no component claims ends up in the Custom Parts tab.
+        /// </summary>
+        /// <remarks>
+        /// By default, claims the parts this component generates with its current (default) settings, if all of them are in the scenario.
+        /// That's all a component without settings needs. Components with settings should override this,
+        /// typically by setting themselves up from the parts and calling <see cref="ScenarioImportContext.TryClaim(PlaywrightComponent)"/>
+        /// or <see cref="ScenarioImportContext.TryClaimEntries"/>, which only claim parts if the component generates them exactly.
+        /// </remarks>
+        public virtual bool TryImport(ScenarioImportContext context)
+        {
+            return context.TryClaim(this);
         }
 
         /// <summary>

@@ -1,6 +1,9 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -100,6 +103,28 @@ namespace Rokk.Playwright.Components.SpecialConditions
                 }
                 scenarioParts.Add(ScenPartUtils.MakeStatFactorPart(statEntry.Stat, statEntry.Multiplier * 0.01f));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            var statInfo = AccessTools.Field(typeof(ScenPart_StatFactor), "stat");
+            var factorInfo = AccessTools.Field(typeof(ScenPart_StatFactor), "factor");
+            return context.TryClaimEntries(this, StatMultipliers, context.RemainingOfDef<ScenPart_StatFactor>(DefOfs.ScenPartDefOf.StatFactor), part =>
+            {
+                StatDef stat = statInfo.GetValue(part) as StatDef;
+                if (stat == null)
+                {
+                    return null;
+                }
+                // Multipliers are stored as percentages
+                float multiplier = (float)Math.Round((float)factorInfo.GetValue(part) * 100f, 2);
+                return new StatMultiplierEntry()
+                {
+                    Stat = stat,
+                    Multiplier = multiplier,
+                    MultiplierBuffer = multiplier.ToString()
+                };
+            });
         }
 
         public override void ExposeData()

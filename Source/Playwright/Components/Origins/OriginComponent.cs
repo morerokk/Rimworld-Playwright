@@ -5,6 +5,7 @@ using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Factions;
 using Rokk.Playwright.Components.SpecialConditions;
 using Rokk.Playwright.Components.WinConditions;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -249,6 +250,46 @@ namespace Rokk.Playwright.Components.Origins
 
         }
 
+        /// <summary>
+        /// Checks whether a scenario that is being imported was made from this origin.
+        /// Returns the remaining parts that belong to this origin, or null if it doesn't match.
+        /// The origin with the largest match is used, if none match, the scenario is imported into a <see cref="CustomOrigin"/>.
+        /// </summary>
+        /// <remarks>
+        /// By default, matches if every part this origin generates (with its default settings) is in the scenario, unchanged,
+        /// and the scenario has the exact same planet layers. Extra parts are fine, other components or custom parts take those.
+        /// Origins that aren't based on a scenario never match by default.
+        /// If your origin has settings, you can override this (and <see cref="FinishImport(ScenarioImportContext)"/>) to match other settings too.
+        /// </remarks>
+        public virtual List<ScenPart> MatchImport(ScenarioImportContext context)
+        {
+            if (BasedOnScenario?.scenario == null)
+            {
+                return null;
+            }
+
+            Scenario originScenario = new PlaywrightBuilder().MakeOriginScenario(this);
+            List<ScenPart> originParts = originScenario.AllParts
+                .Where(part => part != null && part.def != DefOfs.ScenPartDefOf.GameStartDialog)
+                .ToList();
+
+            // Planet layers have to match exactly: any extra layer would need the whole layer setup to change
+            if (!ScenPartFingerprint.SameParts(originParts.Where(part => part is ScenPart_PlanetLayer), context.RemainingParts.Where(part => part is ScenPart_PlanetLayer)))
+            {
+                return null;
+            }
+
+            return context.FindRemaining(originParts);
+        }
+
+        /// <summary>
+        /// Called after this origin was chosen for an imported scenario and its parts from <see cref="MatchImport(ScenarioImportContext)"/> were claimed.
+        /// </summary>
+        public virtual void FinishImport(ScenarioImportContext context)
+        {
+
+        }
+
         // These static getter methods are kind of beans
         public static List<OriginComponent> GetAvailableOrigins()
         {
@@ -290,11 +331,11 @@ namespace Rokk.Playwright.Components.Origins
                 }
             }
 
-            // Custom origin
+            // Custom origin, should always be at the bottom
             result.Add(new CustomOrigin());
 
-            // Placeholder origin, selected from scenario, should always be at the bottom
-            result.Add(new ImportOrigin());
+            // The old Import origin is no longer offered, the Import button replaces it.
+            // Saved Playwrights that use it can still be loaded and edited.
 
             return result;
         }

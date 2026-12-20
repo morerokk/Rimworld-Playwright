@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Exceptions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
@@ -168,6 +169,29 @@ namespace Rokk.Playwright.Components.Boons
                     scenarioParts.Add(ScenPartUtils.MakeStartingResearchPart(ResearchProjectDefOf.BasicMechtech));
                 }
             }
+        }
+
+        // Claims starting research too, before the starting research boon can
+        public override int ImportPriority => 100;
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            // Only works if the origin already starts with a mechanitor: otherwise this boon would change the starting pawns,
+            // and the scenario's pawns would have to be "un-changed" first, which can't be done reliably.
+            FieldInfo mechKindInfo = AccessTools.Field(typeof(ScenPart_StartingMech), "mechKind");
+            List<ScenPart_StartingMech> mechParts = context.RemainingOfDef<ScenPart_StartingMech>(DefOfs.ScenPartDefOf.StartingMech);
+            if (mechParts.Count == 0)
+            {
+                return false;
+            }
+
+            StartWithResearch = true;
+            if (context.TryClaimEntries(this, MechKinds, mechParts, part => mechKindInfo.GetValue(part) as PawnKindDef))
+            {
+                return true;
+            }
+            StartWithResearch = false;
+            return context.TryClaimEntries(this, MechKinds, mechParts, part => mechKindInfo.GetValue(part) as PawnKindDef);
         }
 
         public override void ExposeData()

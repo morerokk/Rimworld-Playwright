@@ -2,6 +2,7 @@
 using RimWorld;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
@@ -68,6 +69,13 @@ namespace Rokk.Playwright.Compat.VehicleFramework.Components.Boons
                 vehicleDefInfo.SetValue(part, vehicleDef);
                 scenarioParts.Add(part);
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            FieldInfo vehicleDefInfo = AccessTools.Field(typeof(ScenPart_StartingVehicle), "vehicleDef");
+            return context.TryClaimEntries(this, Vehicles, context.RemainingOfDef<ScenPart_StartingVehicle>(DefOfs.ScenPartDefOf.StartingVehicle),
+                part => vehicleDefInfo.GetValue(part) as VehicleDef);
         }
 
         public override void ExposeData()

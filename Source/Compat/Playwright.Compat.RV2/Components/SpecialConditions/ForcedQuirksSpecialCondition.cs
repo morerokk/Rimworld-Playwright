@@ -1,7 +1,9 @@
+using HarmonyLib;
 using RimVore2;
 using RimWorld;
 using Rokk.Playwright.Compat.RV2.ScenParts;
 using Rokk.Playwright.Components.SpecialConditions;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Exceptions;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
@@ -147,6 +149,19 @@ namespace Rokk.Playwright.Compat.RV2.Components.SpecialConditions
                 }
                 scenarioParts.Add(ForcedQuirk.MakeForcedQuirkPart(quirkEntry.Quirk, quirkEntry.Context, quirkEntry.Chance));
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            var contextInfo = AccessTools.Field(typeof(ScenPart_PawnModifier), "context");
+            var chanceInfo = AccessTools.Field(typeof(ScenPart_PawnModifier), "chance");
+            return context.TryClaimEntries(this, Quirks, context.RemainingOfDef<ForcedQuirk>(DefOfs.ScenPartDefOf.Playwright_RV2_ForcedQuirk), part =>
+                part.Quirk == null ? null : new QuirkEntry()
+                {
+                    Quirk = part.Quirk,
+                    Context = (PawnGenerationContext)contextInfo.GetValue(part),
+                    Chance = (float)chanceInfo.GetValue(part)
+                });
         }
 
         public override void ExposeData()

@@ -1,7 +1,11 @@
-﻿using RimWorld;
+﻿using HarmonyLib;
+using RimWorld;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 using Verse;
 
 namespace Rokk.Playwright.Components.SpecialConditions
@@ -27,6 +31,18 @@ namespace Rokk.Playwright.Components.SpecialConditions
             int years = Days / 60;
             int days = Days % 60;
             specialConditionContentListing.Label("Playwright.Components.SpecialConditions.Planetkiller.YearsAndDays".Translate(years, days));
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            ScenPart_GameCondition part = context.RemainingOfDef<ScenPart_GameCondition>(DefOfs.ScenPartDefOf.GameCondition_Planetkiller).FirstOrDefault();
+            if (part == null)
+            {
+                return false;
+            }
+            Days = Mathf.RoundToInt((float)AccessTools.Field(typeof(ScenPart_GameCondition), "durationDays").GetValue(part));
+            DaysBuffer = Days.ToString();
+            return context.TryClaim(this);
         }
 
         public override void ExposeData()

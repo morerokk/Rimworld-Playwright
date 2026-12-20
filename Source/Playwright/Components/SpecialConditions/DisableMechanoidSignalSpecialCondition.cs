@@ -8,6 +8,9 @@ namespace Rokk.Playwright.Components.SpecialConditions
     public class DisableMechanoidSignalSpecialCondition : SpecialConditionComponent
     {
         public override string Id => "SpecialConditions.DisableMechanoidSignal";
+
+        // Claims its parts before any generic component (like "disable incidents") can
+        public override int ImportPriority => 100;
         public override bool IsAvailable => ModsConfig.OdysseyActive;
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)

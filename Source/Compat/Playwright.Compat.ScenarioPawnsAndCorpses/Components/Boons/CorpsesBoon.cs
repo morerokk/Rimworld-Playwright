@@ -2,10 +2,12 @@
 using RimWorld;
 using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Origins;
+using Rokk.Playwright.Composer;
 using Rokk.Playwright.Extensions;
 using Rokk.Playwright.UI;
 using Rokk.Playwright.Utilities;
 using ScenarioPawnsAndCorpses;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -126,6 +128,34 @@ namespace Rokk.Playwright.Compat.ScenarioPawnsAndCorpses.Components.Boons
 
                 scenarioParts.Add(part);
             }
+        }
+
+        public override bool TryImport(ScenarioImportContext context)
+        {
+            FieldInfo pawnKindDefInfo = AccessTools.Field(typeof(ScenPart_CorpseyCorpseyCorpseCorpse), "pawnKindDef");
+            FieldInfo countInfo = AccessTools.Field(typeof(ScenPart_CorpseyCorpseyCorpseCorpse), "count");
+            Func<ScatterType, Func<ScenPart_CorpseyCorpseyCorpseCorpse, CorpseEntry>> toEntry = scatterType => part =>
+            {
+                PawnKindDef pawnKind = pawnKindDefInfo.GetValue(part) as PawnKindDef;
+                if (pawnKind == null)
+                {
+                    return null;
+                }
+                int count = (int)countInfo.GetValue(part);
+                return new CorpseEntry()
+                {
+                    PawnKind = pawnKind,
+                    Count = count,
+                    CountBuffer = count.ToString(),
+                    ScatterType = scatterType
+                };
+            };
+
+            Corpses.Clear();
+            int found = context.CollectEntries(this, Corpses, context.RemainingOfDef<ScenPart_CorpseyCorpseyCorpseCorpse>(ScenarioPawnsAndCorpsesDefOf.ScenPart_StartingCorpse), toEntry(ScatterType.Start));
+            found += context.CollectEntries(this, Corpses, context.RemainingOfDef<ScenPart_CorpseyCorpseyCorpseCorpse>(ScenarioPawnsAndCorpsesDefOf.ScenPart_ScatteredCorpseNearPlayerStart), toEntry(ScatterType.NearStart));
+            found += context.CollectEntries(this, Corpses, context.RemainingOfDef<ScenPart_CorpseyCorpseyCorpseCorpse>(ScenarioPawnsAndCorpsesDefOf.ScenPart_ScatteredCorpseAnywhere), toEntry(ScatterType.Anywhere));
+            return found > 0 && context.TryClaim(this);
         }
 
         public override void ExposeData()

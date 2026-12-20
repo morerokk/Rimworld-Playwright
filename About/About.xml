@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
 	<packageId>rokk.playwright</packageId>
-	<name>Playwright</name>
+	<name>Playwright (Scenario Editor)</name>
 	<author>Rokk</author>
 	<modVersion>0.9.5.0</modVersion>
 	<supportedVersions>

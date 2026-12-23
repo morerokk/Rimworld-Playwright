@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Origins.Compat_RimCities_TaskForce>Task Force</Playwright.Components.Origins.Compat_RimCities_TaskForce>
+ <Playwright.Components.Origins.Compat_RimCities_TaskForce.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_RimCities_TaskForce.SuggestedIdeo>
+
+ <Playwright.Components.Boons.Compat_RimCities_EliteColonists>Elite Colonists</Playwright.Components.Boons.Compat_RimCities_EliteColonists>
+ <Playwright.Components.Boons.Compat_RimCities_EliteColonists.DescriptionShort>Your colonists are highly skilled at everything.</Playwright.Components.Boons.Compat_RimCities_EliteColonists.DescriptionShort>
+ <Playwright.Components.Boons.Compat_RimCities_EliteColonists.Description>All of your starting colonists have a level between 15 and 20 in every skill.</Playwright.Components.Boons.Compat_RimCities_EliteColonists.Description>
+
+ <Playwright.Components.Boons.Compat_RimCities_StandardEquipment>Standard Equipment</Playwright.Components.Boons.Compat_RimCities_StandardEquipment>
+ <Playwright.Components.Boons.Compat_RimCities_StandardEquipment.DescriptionShort>Give every colonist the same equipment.</Playwright.Components.Boons.Compat_RimCities_StandardEquipment.DescriptionShort>
+ <Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Description>Each of your starting colonists has the chosen equipment.</Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Description>
+ <Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Help>Each of your starting colonists wears or wields the chosen equipment. You can only choose one weapon.\n\nNote: if you choose a weapon, all of your colonists will have at least 1 Shooting and 1 Melee.</Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Help>
+ <Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Add>Add equipment</Playwright.Components.Boons.Compat_RimCities_StandardEquipment.Add>
+
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity>Start in a City</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.DescriptionShort>Your starting location is a city.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Description>Your starting location is a city from RimCities.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Description>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Help>Cities with inhabitants need a matching faction in your world that is more advanced than Neolithic. Without one, the city will be empty.\n\nA citadel always requires a permanently hostile faction, such as pirates.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Help>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType>City type</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Citadel>Citadel</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.Citadel>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Abandoned>The ruins of a once-great civilization.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Abandoned>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Ghost>A mysteriously empty city.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Ghost>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Friendly>Inhabited by a faction that is not hostile to you.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Friendly>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Hostile>Inhabited by a faction that is hostile to you, but can be befriended.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Hostile>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Pirate>Inhabited by a permanently hostile faction.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Pirate>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Compromised>A dangerous, lawless, gang-controlled city.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Compromised>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Citadel>The heavily defended capital of a permanently hostile faction.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.CityType.Citadel>
+ <Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.ErrorNoCitadelFaction>Starting in a citadel requires a permanently hostile faction that is more advanced than Neolithic (such as pirates). Add one to your enemy factions, or choose a different city type.</Playwright.Components.SpecialConditions.Compat_RimCities_StartInCity.ErrorNoCitadelFaction>
+
+</LanguageData>

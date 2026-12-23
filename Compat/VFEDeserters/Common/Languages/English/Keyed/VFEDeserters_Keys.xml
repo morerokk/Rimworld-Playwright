@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Origins.Compat_VFED_NewSafehaven>New Safehaven</Playwright.Components.Origins.Compat_VFED_NewSafehaven>
+ <Playwright.Components.Origins.Compat_VFED_NewSafehaven.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_VFED_NewSafehaven.SuggestedIdeo>
+
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters>Deserters</Playwright.Components.SpecialConditions.Compat_VFED_Deserters>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.DescriptionShort>Start as a member of the Deserters.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Description>You start joined with the Deserters. The Empire is your enemy, and the Deserters are your allies.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Description>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Help>This requires the Empire to exist in your world, and they can't be one of your allies.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Help>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Visibility>Starting visibility: {0}%</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Visibility>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Visibility.Help>How much the Empire knows about you at the start of the game. By default, this slowly goes down over time.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.Visibility.Help>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.VisibilityLevel>Visibility level: {0}</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.VisibilityLevel>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.DivineInfernoWarning>Warning: starting at 100% visibility will trigger Divine Inferno.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.DivineInfernoWarning>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.ErrorEmpireAllied>The Deserters special condition can't be combined with the Empire as an ally. Remove the Deserters special condition or don't set the Shattered Empire as allied.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.ErrorEmpireAllied>
+ <Playwright.Components.SpecialConditions.Compat_VFED_Deserters.ErrorEmpireRemoved>The Deserters special condition requires the Empire. Add the Empire to your (enemy) factions, or remove the special condition.</Playwright.Components.SpecialConditions.Compat_VFED_Deserters.ErrorEmpireRemoved>
+
+</LanguageData>

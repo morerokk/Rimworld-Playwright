@@ -43,5 +43,9 @@
 	<li IfModActive="vanillaexpanded.gravship,vanillaexpanded.gravship_steam">Compat/VanillaGravshipExpanded/1.7</li>
 	<li IfModActive="vanillaexpanded.gravship2,vanillaexpanded.gravship2_steam">Compat/VanillaGravshipExpanded2/Common</li>
 	<li IfModActive="vanillaexpanded.gravship2,vanillaexpanded.gravship2_steam">Compat/VanillaGravshipExpanded2/1.7</li>
+	<li IfModActive="OskarPotocki.VFE.Deserters,OskarPotocki.VFE.Deserters_steam">Compat/VFEDeserters/Common</li>
+	<li IfModActive="OskarPotocki.VFE.Deserters,OskarPotocki.VFE.Deserters_steam">Compat/VFEDeserters/1.7</li>
+	<li IfModActive="Cabbage.RimCities,Cabbage.RimCities_steam">Compat/RimCities/Common</li>
+	<li IfModActive="Cabbage.RimCities,Cabbage.RimCities_steam">Compat/RimCities/1.7</li>
   </v1.7>
 </loadFolders>

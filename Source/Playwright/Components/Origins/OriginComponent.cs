@@ -47,6 +47,15 @@ namespace Rokk.Playwright.Components.Origins
         /// </summary>
         public virtual PlayerPawnsArriveMethod? ArrivalMethod => null;
         /// <summary>
+        /// How your colonists will actually arrive: <see cref="ArrivalMethod"/> if set, otherwise the one from <see cref="BasedOnScenario"/>.
+        /// Null if neither of them has one.
+        /// </summary>
+        public virtual PlayerPawnsArriveMethod? EffectiveArrivalMethod => ArrivalMethod ?? ScenPartUtils.GetArrivalMethod(BasedOnScenario?.scenario?.AllParts);
+        /// <summary>
+        /// Whether the starting map is in space (such as in orbit). By default, checks the forced map of <see cref="BasedOnScenario"/>.
+        /// </summary>
+        public virtual bool StartsInSpace => ScenPartUtils.StartsInSpace(BasedOnScenario?.scenario?.AllParts);
+        /// <summary>
         /// What the starting faction of the player is when they start the scenario (new arrivals, new tribe etc).
         /// If null, uses the one from <see cref="BasedOnScenario"/>.
         /// Recommended to be <see cref="FactionDefOf.PlayerColony"/> in most cases.

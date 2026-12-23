@@ -417,7 +417,7 @@ namespace Rokk.Playwright.UI
         {
             List<BoonComponent> allBoons = this.AvailableBoonComponents;
             List<BoonComponent> selectedBoons = PlaywrightStructure.Boons;
-            List<BoonComponent> availableBoons = allBoons.Where(b => !selectedBoons.Any(sb => sb.Id == b.Id)).ToList();
+            List<BoonComponent> availableBoons = allBoons.Where(b => b.IsAvailableFor(PlaywrightStructure) && !selectedBoons.Any(sb => sb.Id == b.Id)).ToList();
             Texture2D plusTex = TextureUtils.AddButtonTex;
             Texture2D deleteTex = TextureUtils.DeleteButtonTex;
             Texture2D infoTex = TextureUtils.HelpButtonTex;
@@ -643,7 +643,7 @@ namespace Rokk.Playwright.UI
         {
             List<WinConditionComponent> allWinConditions = this.AvailableWinConditionComponents;
             List<WinConditionComponent> selectedWinConditions = PlaywrightStructure.WinConditions;
-            List<WinConditionComponent> availableWinConditions = allWinConditions.Where(b => !selectedWinConditions.Any(sb => sb.Id == b.Id)).ToList();
+            List<WinConditionComponent> availableWinConditions = allWinConditions.Where(b => b.IsAvailableFor(PlaywrightStructure) && !selectedWinConditions.Any(sb => sb.Id == b.Id)).ToList();
             Texture2D plusTex = TextureUtils.AddButtonTex;
             Texture2D deleteTex = TextureUtils.DeleteButtonTex;
             Texture2D infoTex = TextureUtils.HelpButtonTex;
@@ -736,7 +736,7 @@ namespace Rokk.Playwright.UI
         {
             List<SpecialConditionComponent> allSpecialConditions = this.AvailableSpecialConditionComponents;
             List<SpecialConditionComponent> selectedSpecialConditions = PlaywrightStructure.SpecialConditions;
-            List<SpecialConditionComponent> availableSpecialConditions = allSpecialConditions.Where(b => !selectedSpecialConditions.Any(sb => sb.Id == b.Id)).ToList();
+            List<SpecialConditionComponent> availableSpecialConditions = allSpecialConditions.Where(b => b.IsAvailableFor(PlaywrightStructure) && !selectedSpecialConditions.Any(sb => sb.Id == b.Id)).ToList();
             Texture2D plusTex = TextureUtils.AddButtonTex;
             Texture2D deleteTex = TextureUtils.DeleteButtonTex;
             Texture2D infoTex = TextureUtils.HelpButtonTex;

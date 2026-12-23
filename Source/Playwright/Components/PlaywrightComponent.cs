@@ -28,6 +28,19 @@ namespace Rokk.Playwright.Components
         /// </summary>
         public virtual bool IsAvailable => true;
 
+        /// <summary>
+        /// Whether this component can do anything for the current Playwright, usually depending on its Origin
+        /// (for example, a component that changes your starting Gravship is useless if you don't start with one).
+        /// If false, this component isn't offered in the Playwright designer. If it was already chosen, it stays until the player removes it.
+        /// </summary>
+        /// <remarks>
+        /// This is checked every frame, because some origins have settings that can change the outcome (like the arrival method of the Custom origin).
+        /// </remarks>
+        public virtual bool IsAvailableFor(PlaywrightStructure playwright)
+        {
+            return true;
+        }
+
         public virtual string Name => "Playwright.Components." + this.Id;
         public virtual string Description => "Playwright.Components." + this.Id + ".Description";
         public virtual string NameTranslated => Name.Translate();

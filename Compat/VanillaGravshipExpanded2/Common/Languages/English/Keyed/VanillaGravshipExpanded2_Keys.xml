@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Origins.Compat_VGE2_StrandedGravship>Stranded Gravship</Playwright.Components.Origins.Compat_VGE2_StrandedGravship>
+ <Playwright.Components.Origins.Compat_VGE2_StrandedGravship.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_VGE2_StrandedGravship.SuggestedIdeo>
+
+ <Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding>Enemy Boarding</Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding>
+ <Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.DescriptionShort>An enemy gravship will board you while your engine cools down.</Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.Description>Your Grav Engine starts overheated, needing 9 hours to cool down before you can launch. An enemy gravship arrives to board you after 8 hours.</Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.Description>
+ <Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.Help>Your Grav Engine starts overheated, needing 9 hours to cool down before you can launch. An enemy gravship arrives to board you after 8 hours.</Playwright.Components.SpecialConditions.Compat_VGE2_EnemyBoarding.Help>
+
+ <Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew>Injured Crew</Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew>
+ <Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew.DescriptionShort>Most of your colonists start with an injury.</Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew.Description>Each of your colonists has a 75% chance to start with an injury to a non-vital body part.</Playwright.Components.SpecialConditions.Compat_VGE2_InjuredCrew.Description>
+
+</LanguageData>

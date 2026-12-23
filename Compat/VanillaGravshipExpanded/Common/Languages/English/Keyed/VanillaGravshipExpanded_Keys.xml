@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship>Starting Gravship</Playwright.Components.Boons.Compat_VGE_StartingGravship>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.DescriptionShort>Change which gravships you can start with.</Playwright.Components.Boons.Compat_VGE_StartingGravship.DescriptionShort>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Description>Change which gravships from Vanilla Gravships Expanded you can start with.</Playwright.Components.Boons.Compat_VGE_StartingGravship.Description>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Help>The specific ship can be chosen when starting a new colony with this scenario.\n\nOnly works if your colonists arrive by Gravship.</Playwright.Components.Boons.Compat_VGE_StartingGravship.Help>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass>Ship class</Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass.Gravjumper>Gravjumper</Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass.Gravjumper>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass.Gravship>Gravship</Playwright.Components.Boons.Compat_VGE_StartingGravship.ShipClass.Gravship>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Ships>Available ships: {0}</Playwright.Components.Boons.Compat_VGE_StartingGravship.Ships>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Astrofuel>Starting astrofuel</Playwright.Components.Boons.Compat_VGE_StartingGravship.Astrofuel>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Astrofuel.Help>How much astrofuel your ship starts with. Any astrofuel that doesn't fit in the ship's tanks is dropped on the floor instead.</Playwright.Components.Boons.Compat_VGE_StartingGravship.Astrofuel.Help>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Oxygen>Starting oxygen</Playwright.Components.Boons.Compat_VGE_StartingGravship.Oxygen>
+ <Playwright.Components.Boons.Compat_VGE_StartingGravship.Oxygen.Help>How much oxygen your ship starts with. Any oxygen that doesn't fit in the ship's tanks is lost.</Playwright.Components.Boons.Compat_VGE_StartingGravship.Oxygen.Help>
+
+ <Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers>Mech Destroyers</Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers>
+ <Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.DescriptionShort>Mechanoid ships surround your starting location in space.</Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.Description>Up to four dormant Mechanoid destroyers surround your starting location. They wake up after half a day.</Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.Description>
+ <Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.Help>Up to four dormant Mechanoid destroyers surround your starting location. They wake up after half a day.\n\nThey only appear if you start in space.\n\nThis requires the Mechanoid Hive faction to not be disabled, otherwise it won't do anything.</Playwright.Components.SpecialConditions.Compat_VGE_MechDestroyers.Help>
+
+</LanguageData>

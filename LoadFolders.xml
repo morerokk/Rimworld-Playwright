@@ -39,5 +39,9 @@
 	<li IfModActive="ferny.progressionagriculture,ferny.progressionagriculture_steam">Compat/ProgressionAgriculture/1.7</li>
 	<li IfModActive="Nabber.RimVore2">Compat/RV2/Common</li>
 	<li IfModActive="Nabber.RimVore2">Compat/RV2/1.7</li>
+	<li IfModActive="vanillaexpanded.gravship,vanillaexpanded.gravship_steam">Compat/VanillaGravshipExpanded/Common</li>
+	<li IfModActive="vanillaexpanded.gravship,vanillaexpanded.gravship_steam">Compat/VanillaGravshipExpanded/1.7</li>
+	<li IfModActive="vanillaexpanded.gravship2,vanillaexpanded.gravship2_steam">Compat/VanillaGravshipExpanded2/Common</li>
+	<li IfModActive="vanillaexpanded.gravship2,vanillaexpanded.gravship2_steam">Compat/VanillaGravshipExpanded2/1.7</li>
   </v1.7>
 </loadFolders>

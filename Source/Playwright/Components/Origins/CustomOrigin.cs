@@ -25,6 +25,7 @@ namespace Rokk.Playwright.Components.Origins
 
         public FactionDef Faction = RimWorld.FactionDefOf.PlayerColony;
         public PlayerPawnsArriveMethod ArriveMethod = PlayerPawnsArriveMethod.DropPods;
+        public override PlayerPawnsArriveMethod? EffectiveArrivalMethod => ArriveMethod;
         public string FactionLabel => Faction != null ? Faction.LabelCap.ToString() : "-";
 
         public int PawnChoiceCount = 8;
@@ -153,6 +154,19 @@ namespace Rokk.Playwright.Components.Origins
         {
             return DefDatabase<PawnKindDef>.AllDefs
                 .Where(kindDef => kindDef.RaceProps.Humanlike && kindDef.defaultFactionDef != null && kindDef.defaultFactionDef.isPlayer);
+        }
+
+        /// <summary>
+        /// Pawn kinds of modded races are often just called "colonist", so include the race if the label doesn't mention it.
+        /// </summary>
+        private static string GetPawnKindLabel(PawnKindDef kindDef)
+        {
+            string label = kindDef.LabelCap;
+            if (kindDef.race == ThingDefOf.Human || label.IndexOf(kindDef.race.label, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return label;
+            }
+            return $"{label} ({kindDef.race.LabelCap})";
         }
 
         private IEnumerable<MutantDef> PossiblePlayerMutants()
@@ -508,12 +522,12 @@ namespace Rokk.Playwright.Components.Origins
                 originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref pawnKindCount.count, ref pawnKindCount.countBuffer, 1, PawnChoiceCount);
                 Rect deleteButtonRect = originContentListing.GetRect(0f);
                 deleteButtonRect.height = 25f;
-                if (originContentListing.ButtonText(pawnKindCount.kindDef.LabelCap, widthPct: 0.75f))
+                if (originContentListing.ButtonText(GetPawnKindLabel(pawnKindCount.kindDef), widthPct: 0.75f))
                 {
                     var options = new List<FloatMenuOption>();
                     foreach (var pawnKindDef in PossiblePlayerPawnKinds())
                     {
-                        options.Add(new FloatMenuOption(pawnKindDef.LabelCap, () =>
+                        options.Add(new FloatMenuOption(GetPawnKindLabel(pawnKindDef), () =>
                         {
                             pawnKindCount.kindDef = pawnKindDef;
                         }));

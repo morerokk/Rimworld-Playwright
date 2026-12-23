@@ -681,6 +681,28 @@ namespace Rokk.Playwright.Utilities
             return part;
         }
 
+        /// <summary>
+        /// How the colonists arrive according to the given parts, or null if there is no part for it (or no parts at all).
+        /// </summary>
+        public static PlayerPawnsArriveMethod? GetArrivalMethod(IEnumerable<ScenPart> parts)
+        {
+            ScenPart_PlayerPawnsArriveMethod part = parts?.OfType<ScenPart_PlayerPawnsArriveMethod>().FirstOrDefault();
+            if (part == null)
+            {
+                return null;
+            }
+            return (PlayerPawnsArriveMethod)AccessTools.Field(typeof(ScenPart_PlayerPawnsArriveMethod), "method").GetValue(part);
+        }
+
+        /// <summary>
+        /// Whether the given parts force the starting map to be in space (such as in orbit).
+        /// Without a forced map, the player always picks a starting site on the surface.
+        /// </summary>
+        public static bool StartsInSpace(IEnumerable<ScenPart> parts)
+        {
+            return parts?.OfType<ScenPart_ForcedMap>().Any(part => part.layerDef?.isSpace == true) == true;
+        }
+
         public static ScenPart_PawnFilter_Age MakePawnFilterAgePart(IntRange allowedAgeRange)
         {
             ScenPart_PawnFilter_Age part = (ScenPart_PawnFilter_Age)ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.PawnFilter_Age);

@@ -19,10 +19,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
         public override bool HasHelp => true;
         public override bool ReplacesStartingMap => true;
 
-        /// <summary>
-        /// Either <see cref="ShipStartFlags.Ship"/> or <see cref="ShipStartFlags.Station"/>.
-        /// </summary>
-        public ShipStartFlags StartType = ShipStartFlags.Ship;
+        public SpaceStartType StartType = SpaceStartType.Ship;
         /// <summary>
         /// The ship or station to start on, null for a random one.
         /// </summary>
@@ -37,7 +34,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
             return !playwright.ReplacesStartingMap && playwright.Origin?.EffectiveArrivalMethod != PlayerPawnsArriveMethod.Gravship;
         }
 
-        private static string GetStartTypeLabel(ShipStartFlags startType)
+        private static string GetStartTypeLabel(SpaceStartType startType)
         {
             return ("Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType." + startType).Translate();
         }
@@ -53,7 +50,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
             if (specialConditionContentListing.ButtonTextLabeled("Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType".Translate(), GetStartTypeLabel(StartType)))
             {
                 var options = new List<FloatMenuOption>();
-                foreach (ShipStartFlags startType in new[] { ShipStartFlags.Ship, ShipStartFlags.Station })
+                foreach (SpaceStartType startType in new[] { SpaceStartType.Ship, SpaceStartType.Station })
                 {
                     options.Add(new FloatMenuOption(GetStartTypeLabel(startType), () =>
                     {
@@ -89,7 +86,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
                 SoundUtils.PlayClick();
             }
 
-            if (StartType == ShipStartFlags.Ship)
+            if (StartType == SpaceStartType.Ship)
             {
                 specialConditionContentListing.CheckboxLabeled("Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged".Translate(), ref Damaged, "Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged.Help".Translate());
             }
@@ -97,7 +94,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
-            scenarioParts.Add(StartInSpaceUtils.MakePart(StartType, Ship, StartType == ShipStartFlags.Ship && Damaged));
+            scenarioParts.Add(StartInSpaceUtils.MakePart(StartType, Ship, StartType == SpaceStartType.Ship && Damaged));
         }
 
         public override bool TryImport(ScenarioImportContext context)
@@ -108,11 +105,12 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
                 return false;
             }
 
-            StartType = StartInSpaceUtils.GetStartType(part);
-            if (StartType != ShipStartFlags.Ship && StartType != ShipStartFlags.Station)
+            SpaceStartType? startType = StartInSpaceUtils.GetStartType(part);
+            if (startType == null)
             {
                 return false;
             }
+            StartType = startType.Value;
             Ship = StartInSpaceUtils.GetShip(part);
             Damaged = StartInSpaceUtils.GetDamaged(part);
             return context.TryClaim(this);
@@ -121,7 +119,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref StartType, nameof(StartType), ShipStartFlags.Ship);
+            Scribe_Values.Look(ref StartType, nameof(StartType), SpaceStartType.Ship);
             Scribe_Defs.Look(ref Ship, nameof(Ship));
             Scribe_Values.Look(ref Damaged, nameof(Damaged), true);
         }

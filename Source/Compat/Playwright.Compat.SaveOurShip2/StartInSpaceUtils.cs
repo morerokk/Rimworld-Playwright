@@ -28,12 +28,12 @@ namespace Rokk.Playwright.Compat.SaveOurShip2
         /// <summary>
         /// The ships or stations that the player can choose, by the same rules as SoS2's own scenario part. Doesn't include <see cref="RandomShip"/>.
         /// </summary>
-        public static List<ShipDef> GetShips(ShipStartFlags startType)
+        public static List<ShipDef> GetShips(SpaceStartType startType)
         {
             ScenPart part = ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.StartInSpace);
             ShipDef randomShip = RandomShip;
             return DefDatabase<ShipDef>.AllDefs
-                .Where(shipDef => shipDef != randomShip && (bool)IsShipUnlockedMethod.Invoke(part, new object[] { shipDef, startType }))
+                .Where(shipDef => shipDef != randomShip && (bool)IsShipUnlockedMethod.Invoke(part, new object[] { shipDef, ToShipStartFlags(startType) }))
                 .OrderBy(shipDef => shipDef.label)
                 .ToList();
         }
@@ -43,18 +43,34 @@ namespace Rokk.Playwright.Compat.SaveOurShip2
             return parts.FirstOrDefault(part => part.def == DefOfs.ScenPartDefOf.StartInSpace);
         }
 
-        public static ScenPart MakePart(ShipStartFlags startType, ShipDef ship, bool damaged)
+        public static ScenPart MakePart(SpaceStartType startType, ShipDef ship, bool damaged)
         {
             ScenPart part = ScenarioMaker.MakeScenPart(DefOfs.ScenPartDefOf.StartInSpace);
-            StartTypeField.SetValue(part, startType);
+            StartTypeField.SetValue(part, ToShipStartFlags(startType));
             ShipField.SetValue(part, ship ?? RandomShip);
             DamagedField.SetValue(part, damaged);
             return part;
         }
 
-        public static ShipStartFlags GetStartType(ScenPart part)
+        /// <summary>
+        /// Returns null if the part has no valid start type.
+        /// </summary>
+        public static SpaceStartType? GetStartType(ScenPart part)
         {
-            return (ShipStartFlags)StartTypeField.GetValue(part);
+            switch ((ShipStartFlags)StartTypeField.GetValue(part))
+            {
+                case ShipStartFlags.Ship:
+                    return SpaceStartType.Ship;
+                case ShipStartFlags.Station:
+                    return SpaceStartType.Station;
+                default:
+                    return null;
+            }
+        }
+
+        private static ShipStartFlags ToShipStartFlags(SpaceStartType startType)
+        {
+            return startType == SpaceStartType.Station ? ShipStartFlags.Station : ShipStartFlags.Ship;
         }
 
         public static ShipDef GetShip(ScenPart part)

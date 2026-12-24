@@ -3,7 +3,6 @@ using Rokk.Playwright.Compat.SaveOurShip2.Components.SpecialConditions;
 using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.Components.SpecialConditions;
 using Rokk.Playwright.Composer;
-using SaveOurShip2;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
@@ -17,7 +16,7 @@ namespace Rokk.Playwright.Compat.SaveOurShip2.Components.Origins
         // SoS2's descriptions start with "*Use scenario editor, edit mode to select (...)*", which doesn't apply to Playwright
         private static readonly Regex EditorNoteRegex = new Regex(@"^\s*\*[^*]*\*\s*", RegexOptions.Compiled);
 
-        protected abstract ShipStartFlags StartType { get; }
+        protected abstract SpaceStartType StartType { get; }
 
         public override string DescriptionTranslated => EditorNoteRegex.Replace(base.DescriptionTranslated, "");
 

@@ -695,6 +695,14 @@ namespace Rokk.Playwright.Utilities
         }
 
         /// <summary>
+        /// Whether the given parts have their own starting map, instead of letting the player pick a starting site.
+        /// </summary>
+        public static bool HasForcedMap(IEnumerable<ScenPart> parts)
+        {
+            return parts?.Any(part => part is ScenPart_ForcedMap) == true;
+        }
+
+        /// <summary>
         /// Whether the given parts force the starting map to be in space (such as in orbit).
         /// Without a forced map, the player always picks a starting site on the surface.
         /// </summary>

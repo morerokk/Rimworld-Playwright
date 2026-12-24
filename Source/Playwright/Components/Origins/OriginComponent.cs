@@ -87,6 +87,11 @@ namespace Rokk.Playwright.Components.Origins
         /// </summary>
         public virtual List<SpecialConditionComponent> DefaultSpecialConditions => new List<SpecialConditionComponent>();
 
+        /// <summary>
+        /// By default, true if <see cref="BasedOnScenario"/> has a forced map.
+        /// </summary>
+        public override bool ReplacesStartingMap => ScenPartUtils.HasForcedMap(BasedOnScenario?.scenario?.AllParts);
+
         public override string Description => BasedOnScenario != null ? "-" : base.Description;
         public override string DescriptionTranslated => BasedOnScenario != null ? BasedOnScenario.scenario.description : base.DescriptionTranslated;
 

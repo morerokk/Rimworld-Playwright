@@ -26,6 +26,7 @@ namespace Rokk.Playwright.Compat.RimCities.Components.SpecialConditions
 
         public override string Id => "SpecialConditions.Compat_RimCities_StartInCity";
         public override bool HasHelp => true;
+        public override bool ReplacesStartingMap => true;
 
         /// <summary>
         /// The name of one of RimCities' inhabitant kinds, or <see cref="Citadel"/>.
@@ -35,12 +36,7 @@ namespace Rokk.Playwright.Compat.RimCities.Components.SpecialConditions
         public override bool IsAvailableFor(PlaywrightStructure playwright)
         {
             // The city replaces the starting site, which conflicts with scenarios that bring their own map (such as starting in orbit)
-            return !HasForcedMap(playwright.Origin?.BasedOnScenario?.scenario?.AllParts) && !HasForcedMap(playwright.CustomScenParts);
-        }
-
-        private static bool HasForcedMap(IEnumerable<ScenPart> parts)
-        {
-            return parts?.Any(part => part is ScenPart_ForcedMap) == true;
+            return !playwright.ReplacesStartingMap;
         }
 
         private static IEnumerable<string> GetCityTypes()
@@ -84,7 +80,7 @@ namespace Rokk.Playwright.Compat.RimCities.Components.SpecialConditions
 
         public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
         {
-            if (HasForcedMap(scenarioParts))
+            if (ScenPartUtils.HasForcedMap(scenarioParts))
             {
                 return;
             }

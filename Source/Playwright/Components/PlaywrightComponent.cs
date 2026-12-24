@@ -41,6 +41,13 @@ namespace Rokk.Playwright.Components
             return true;
         }
 
+        /// <summary>
+        /// Whether this component replaces the map that the player starts on (for example, with a city or a space ship).
+        /// Only one thing can do that, so use <see cref="PlaywrightStructure.ReplacesStartingMap"/> in <see cref="IsAvailableFor(PlaywrightStructure)"/>
+        /// to not offer your component if something else already does.
+        /// </summary>
+        public virtual bool ReplacesStartingMap => false;
+
         public virtual string Name => "Playwright.Components." + this.Id;
         public virtual string Description => "Playwright.Components." + this.Id + ".Description";
         public virtual string NameTranslated => Name.Translate();

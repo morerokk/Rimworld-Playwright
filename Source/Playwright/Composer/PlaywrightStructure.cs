@@ -6,6 +6,7 @@ using Rokk.Playwright.Components.Factions;
 using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.Components.SpecialConditions;
 using Rokk.Playwright.Components.WinConditions;
+using Rokk.Playwright.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -88,6 +89,14 @@ namespace Rokk.Playwright.Composer
         /// Every selected faction component, across allies/neutrals/enemies
         /// </summary>
         public virtual IEnumerable<FactionComponent> AllFactions => AllyFactions.Union(NeutralFactions).Union(EnemyFactions);
+
+        /// <summary>
+        /// Whether the map that the player starts on is already replaced by the origin, a chosen component or a custom part.
+        /// </summary>
+        public virtual bool ReplacesStartingMap => Origin?.ReplacesStartingMap == true
+            || Boons.Any(boon => boon.ReplacesStartingMap)
+            || SpecialConditions.Any(specialCondition => specialCondition.ReplacesStartingMap)
+            || ScenPartUtils.HasForcedMap(CustomScenParts);
 
         /// <summary>
         /// Number of components that could not be loaded at all, because their class no longer exists

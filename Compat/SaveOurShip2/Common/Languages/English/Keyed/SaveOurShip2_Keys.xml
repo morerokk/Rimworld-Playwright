@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Origins.Compat_SoS2_DerelictShip>Derelict Ship</Playwright.Components.Origins.Compat_SoS2_DerelictShip>
+ <Playwright.Components.Origins.Compat_SoS2_DerelictShip.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_SoS2_DerelictShip.SuggestedIdeo>
+ <Playwright.Components.Origins.Compat_SoS2_SpaceStation>Space Station</Playwright.Components.Origins.Compat_SoS2_SpaceStation>
+ <Playwright.Components.Origins.Compat_SoS2_SpaceStation.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_SoS2_SpaceStation.SuggestedIdeo>
+ <Playwright.Components.Origins.Compat_SoS2_AfterlifeVault>Afterlife Vault</Playwright.Components.Origins.Compat_SoS2_AfterlifeVault>
+ <Playwright.Components.Origins.Compat_SoS2_AfterlifeVault.SuggestedIdeo>(None)</Playwright.Components.Origins.Compat_SoS2_AfterlifeVault.SuggestedIdeo>
+
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace>Start in Space</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.DescriptionShort>Start on a space ship, space station or moon base.</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.DescriptionShort>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Description>Your colonists start in space, on a ship or station from Save Our Ship 2.</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Description>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Help>The regular starting map is not generated. This means that your scenario's arrival method, scattered items, starting structures and starting animals won't do anything. Items that you start with and starting mechanoids still work.\n\nBoons that place things on the starting map (such as the Shuttle) won't work either.</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Help>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType>Start on</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType.Ship>Ship</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType.Ship>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType.Station>Station</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.StartType.Station>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Ship>Location</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Ship>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged>Ship starts damaged</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged>
+ <Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged.Help>If enabled, the ship starts with holes in its hull.</Playwright.Components.SpecialConditions.Compat_SoS2_StartInSpace.Damaged.Help>
+
+</LanguageData>

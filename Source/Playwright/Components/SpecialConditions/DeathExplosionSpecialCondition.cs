@@ -67,6 +67,7 @@ namespace Rokk.Playwright.Components.SpecialConditions
 
         public override void ExposeData()
         {
+            base.ExposeData();
             Scribe_Values.Look(ref Radius, nameof(Radius), 5.9f);
             Scribe_Defs.Look(ref Damage, nameof(Damage));
         }

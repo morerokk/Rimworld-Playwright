@@ -134,12 +134,21 @@ namespace Rokk.Playwright.Composer
                 context.Structure.Origin = bestOrigin;
                 context.Consume(bestMatch);
                 bestOrigin.FinishImport(context);
+                ImportOriginExtensions(context);
                 return;
             }
 
             var customOrigin = new CustomOrigin();
             context.Structure.Origin = customOrigin;
             customOrigin.ImportStructure(context);
+            ImportOriginExtensions(context);
+        }
+
+        private static void ImportOriginExtensions(ScenarioImportContext context)
+        {
+            context.Structure.Origin.ImportExtensions(context);
+            // Extensions can change what the origin generates
+            context.InvalidateOriginScenario();
         }
 
         /// <summary>
@@ -241,6 +250,7 @@ namespace Rokk.Playwright.Composer
 
                 targetList.Add(factionComponent);
                 context.Consume(goodwillPart);
+                factionComponent.ImportExtensions(context);
             }
 
             // "All others" left out of a group removes every faction of that group that wasn't chosen.
@@ -360,6 +370,7 @@ namespace Rokk.Playwright.Composer
 
                 if (imported)
                 {
+                    candidate.Component.ImportExtensions(context);
                     candidate.Add();
                 }
             }

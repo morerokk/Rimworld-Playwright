@@ -1,9 +1,12 @@
-﻿using Rokk.Playwright.Components.Boons;
+﻿using Rokk.Playwright.Components;
+using Rokk.Playwright.Components.Boons;
 using Rokk.Playwright.Components.Factions;
 using Rokk.Playwright.Components.Origins;
 using Rokk.Playwright.Components.SpecialConditions;
 using Rokk.Playwright.Components.WinConditions;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Rokk.Playwright.Addons
 {
@@ -62,6 +65,28 @@ namespace Rokk.Playwright.Addons
         public static void RegisterSpecialCondition(SpecialConditionComponent specialCondition)
         {
             RegisteredSpecialConditions.Add(specialCondition);
+        }
+
+        private static readonly List<Func<ComponentExtension>> RegisteredExtensions = new List<Func<ComponentExtension>>();
+
+        /// <summary>
+        /// Register an extension, which adds extra settings to an existing component. Works for any type of component.
+        /// See <see cref="ComponentExtension{TComponent}"/>.
+        /// </summary>
+        public static void RegisterExtension<TExtension>() where TExtension : ComponentExtension, new()
+        {
+            RegisteredExtensions.Add(() => new TExtension());
+        }
+
+        /// <summary>
+        /// Create a new instance of every registered extension that can extend the given component.
+        /// </summary>
+        internal static List<ComponentExtension> CreateExtensionsFor(PlaywrightComponent component)
+        {
+            return RegisteredExtensions
+                .Select(createExtension => createExtension())
+                .Where(extension => extension.CanExtend(component))
+                .ToList();
         }
     }
 }

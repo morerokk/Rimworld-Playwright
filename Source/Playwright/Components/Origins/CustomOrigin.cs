@@ -156,19 +156,6 @@ namespace Rokk.Playwright.Components.Origins
                 .Where(kindDef => kindDef.RaceProps.Humanlike && kindDef.defaultFactionDef != null && kindDef.defaultFactionDef.isPlayer);
         }
 
-        /// <summary>
-        /// Pawn kinds of modded races are often just called "colonist", so include the race if the label doesn't mention it.
-        /// </summary>
-        private static string GetPawnKindLabel(PawnKindDef kindDef)
-        {
-            string label = kindDef.LabelCap;
-            if (kindDef.race == ThingDefOf.Human || label.IndexOf(kindDef.race.label, StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                return label;
-            }
-            return $"{label} ({kindDef.race.LabelCap})";
-        }
-
         private IEnumerable<MutantDef> PossiblePlayerMutants()
         {
             return DefDatabase<MutantDef>.AllDefs
@@ -522,12 +509,12 @@ namespace Rokk.Playwright.Components.Origins
                 originContentListing.TextFieldNumericLabeled("Playwright.Count".Translate(), ref pawnKindCount.count, ref pawnKindCount.countBuffer, 1, PawnChoiceCount);
                 Rect deleteButtonRect = originContentListing.GetRect(0f);
                 deleteButtonRect.height = 25f;
-                if (originContentListing.ButtonText(GetPawnKindLabel(pawnKindCount.kindDef), widthPct: 0.75f))
+                if (originContentListing.ButtonText(PlaywrightUtils.GetPawnKindLabel(pawnKindCount.kindDef), widthPct: 0.75f))
                 {
                     var options = new List<FloatMenuOption>();
                     foreach (var pawnKindDef in PossiblePlayerPawnKinds())
                     {
-                        options.Add(new FloatMenuOption(GetPawnKindLabel(pawnKindDef), () =>
+                        options.Add(new FloatMenuOption(PlaywrightUtils.GetPawnKindLabel(pawnKindDef), () =>
                         {
                             pawnKindCount.kindDef = pawnKindDef;
                         }));

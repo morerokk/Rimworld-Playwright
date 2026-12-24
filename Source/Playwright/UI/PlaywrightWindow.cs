@@ -378,6 +378,7 @@ namespace Rokk.Playwright.UI
             OriginContentListing.Label(selectedOrigin.DescriptionTranslated);
             OriginContentListing.Gap();
             selectedOrigin.DoSettingsContents(OriginContentListing);
+            selectedOrigin.DoExtensionsContents(OriginContentListing);
             OriginContentListing.Label(selectedOrigin.SummaryTranslated);
 
             OriginContentListing.Gap();
@@ -482,6 +483,7 @@ namespace Rokk.Playwright.UI
                 deleteButtonRect.height = 50f;
                 deleteButtonRect = PlaywrightDrawHelper.RectWithMargin(deleteButtonRect, 5f);
                 boon.DoBoonContents(SelectedBoonsListing, PlaywrightStructure.Origin);
+                boon.DoExtensionsContents(SelectedBoonsListing);
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 2f, 0.4f))
                 {
                     selectedBoons.Remove(boon);
@@ -628,6 +630,7 @@ namespace Rokk.Playwright.UI
                 Rect deleteButtonRect = factionListing.GetRect(0f);
                 deleteButtonRect.height = 50f;
                 faction.DoFactionContents(factionListing, relationKind, this.PlaywrightStructure);
+                faction.DoExtensionsContents(factionListing);
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0, 0.4f))
                 {
                     selectedFactions.Remove(faction);
@@ -708,6 +711,7 @@ namespace Rokk.Playwright.UI
                 deleteButtonRect.height = 50f;
                 deleteButtonRect = PlaywrightDrawHelper.RectWithMargin(deleteButtonRect, 5f);
                 winCondition.DoWinConditionContents(SelectedWinConditionsListing);
+                winCondition.DoExtensionsContents(SelectedWinConditionsListing);
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 2f, 0.4f))
                 {
                     selectedWinConditions.Remove(winCondition);
@@ -801,6 +805,7 @@ namespace Rokk.Playwright.UI
                 deleteButtonRect.height = 50f;
                 deleteButtonRect = PlaywrightDrawHelper.RectWithMargin(deleteButtonRect, 5f);
                 specialCondition.DoSpecialConditionContents(SelectedSpecialConditionsListing);
+                specialCondition.DoExtensionsContents(SelectedSpecialConditionsListing);
                 if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 2f, 0.4f))
                 {
                     selectedSpecialConditions.Remove(specialCondition);

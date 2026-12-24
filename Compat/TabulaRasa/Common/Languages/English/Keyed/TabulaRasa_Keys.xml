@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements>Reinforcements</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.DescriptionShort>New colonists join you over time.</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.DescriptionShort>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Description>New colonists of your choice join you over time.</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Description>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Help>If the number of days is 0, the colonist joins you right at the start.\n\nIf a colonist limit is set, nobody joins while your colony has that many colonists or more. 0 means no limit.</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Help>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Add>Add reinforcement</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Add>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Days>Days</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Days>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Repeat>Repeat</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Repeat>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Repeat.Help>If enabled, another colonist joins every time this many days have passed. Otherwise, only one colonist joins.</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.Repeat.Help>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.MaxColonists>Colonist limit</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.MaxColonists>
+ <Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.ArrivalMethod>Arrival method</Playwright.Components.Boons.Compat_TabulaRasa_Reinforcements.ArrivalMethod>
+
+</LanguageData>

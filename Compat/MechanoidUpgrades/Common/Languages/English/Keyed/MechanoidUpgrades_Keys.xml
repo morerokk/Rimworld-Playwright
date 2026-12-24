@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades>Upgrades</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades>
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Help>Upgrades from Mechanoid Upgrades. These apply to every starting Mechanoid of the same type.</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Help>
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Mech>{0} (x{1}): {2}/{3} points</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Mech>
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.TooManyPoints>These upgrades use more points than this Mechanoid normally supports.</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.TooManyPoints>
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Add>Add upgrade...</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Add>
+ <Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Upgrade>{0} ({1})</Playwright.Components.Boons.Mechanoids.Compat_MU_Upgrades.Upgrade>
+
+</LanguageData>

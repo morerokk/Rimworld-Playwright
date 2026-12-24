@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using RimWorld.Planet;
 using Rokk.Playwright.UI;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -129,6 +130,19 @@ namespace Rokk.Playwright.Utilities
             var window = new PlaywrightWindow(canGoToNewColonyScreenAfterwards);
             Find.WindowStack.Add(window);
             return window;
+        }
+
+        /// <summary>
+        /// Pawn kinds of modded races are often just called "colonist", so include the race if the label doesn't mention it.
+        /// </summary>
+        public static string GetPawnKindLabel(PawnKindDef kindDef)
+        {
+            string label = kindDef.LabelCap;
+            if (kindDef.race == ThingDefOf.Human || label.IndexOf(kindDef.race.label, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return label;
+            }
+            return $"{label} ({kindDef.race.LabelCap})";
         }
 
         public static bool IsModActive(string modIdentifier)

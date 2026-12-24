@@ -63,7 +63,7 @@ namespace Rokk.Playwright.Composer
             HookRegistration.CallScenarioPreMutated(playwright, scenario, parts, dryRun);
 
             // Origin
-            playwright.Origin.MutateScenario(scenario, parts);
+            playwright.Origin.MutateScenarioWithExtensions(scenario, parts);
 
             // Boons
             this.ProcessBoons(playwright, scenario, parts);
@@ -114,7 +114,7 @@ namespace Rokk.Playwright.Composer
             FieldInfo partsInfo = AccessTools.Field(typeof(Scenario), "parts");
             List<ScenPart> parts = partsInfo.GetValue(scenario) as List<ScenPart>;
             HookRegistration.CallScenarioPreMutated(structure, scenario, parts, true);
-            origin.MutateScenario(scenario, parts);
+            origin.MutateScenarioWithExtensions(scenario, parts);
 
             return scenario;
         }
@@ -123,7 +123,7 @@ namespace Rokk.Playwright.Composer
         {
             foreach (BoonComponent boon in playwright.Boons)
             {
-                boon.MutateScenario(scenario, parts);
+                boon.MutateScenarioWithExtensions(scenario, parts);
             }
         }
 
@@ -181,7 +181,7 @@ namespace Rokk.Playwright.Composer
                 {
                     parts.Add(ScenPartUtils.MakeFactionNaturalGoodwillPart(allyFaction.FactionDef, 80));
                 }
-                allyFaction.MutateScenario(scenario, parts);
+                allyFaction.MutateScenarioWithExtensions(scenario, parts);
             }
 
             // Neutral
@@ -200,7 +200,7 @@ namespace Rokk.Playwright.Composer
                 {
                     parts.Add(ScenPartUtils.MakeFactionNaturalGoodwillPart(neutralFaction.FactionDef, 0));
                 }
-                neutralFaction.MutateScenario(scenario, parts);
+                neutralFaction.MutateScenarioWithExtensions(scenario, parts);
             }
 
             // Hostile
@@ -219,7 +219,7 @@ namespace Rokk.Playwright.Composer
                 {
                     parts.Add(ScenPartUtils.MakeFactionNaturalGoodwillPart(enemyFaction.FactionDef, -80));
                 }
-                enemyFaction.MutateScenario(scenario, parts);
+                enemyFaction.MutateScenarioWithExtensions(scenario, parts);
             }
         }
 
@@ -251,7 +251,7 @@ namespace Rokk.Playwright.Composer
             // Process all other win conditions
             foreach (WinConditionComponent winCondition in playwright.WinConditions)
             {
-                winCondition.MutateScenario(scenario, parts);
+                winCondition.MutateScenarioWithExtensions(scenario, parts);
             }
         }
 
@@ -259,7 +259,7 @@ namespace Rokk.Playwright.Composer
         {
             foreach (SpecialConditionComponent specialCondition in playwright.SpecialConditions)
             {
-                specialCondition.MutateScenario(scenario, parts);
+                specialCondition.MutateScenarioWithExtensions(scenario, parts);
             }
         }
 

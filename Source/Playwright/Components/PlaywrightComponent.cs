@@ -1,5 +1,8 @@
 ﻿using RimWorld;
+using Rokk.Playwright.Addons;
 using Rokk.Playwright.Composer;
+using Rokk.Playwright.UI;
+using System;
 using System.Collections.Generic;
 using Verse;
 
@@ -94,11 +97,93 @@ namespace Rokk.Playwright.Components
         /// <summary>
         /// <see cref="IExposable"/>, needed to serialize the Playwright structure with Scribe.
         /// If your component doesn't have any extra settings, you don't have to override this.
+        /// If you do override this, always call the base method, or the component's extensions won't be saved.
         /// If your component has settings, ensure you call <see cref="Scribe_Values.Look{T}(ref T, string, T, bool)"/> etc. on them.
         /// </summary>
         public virtual void ExposeData()
         {
+            if (Scribe.mode != LoadSaveMode.Saving)
+            {
+                HasCreatedExtensions = false;
+            }
+            if (Scribe.mode != LoadSaveMode.Saving || ComponentExtensions.Count > 0)
+            {
+                Scribe_Collections.Look(ref LoadedExtensions, "ComponentExtensions", LookMode.Deep);
+            }
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // Extensions from mods that are no longer active are loaded as null
+                LoadedExtensions?.RemoveAll(extension => extension == null);
+            }
+        }
 
+        private List<ComponentExtension> LoadedExtensions;
+        private bool HasCreatedExtensions;
+
+        /// <summary>
+        /// The extensions that addons have registered for this component. Created when they're first needed.
+        /// </summary>
+        public IReadOnlyList<ComponentExtension> ComponentExtensions
+        {
+            get
+            {
+                if (!HasCreatedExtensions)
+                {
+                    HasCreatedExtensions = true;
+                    LoadedExtensions = LoadedExtensions ?? new List<ComponentExtension>();
+                    // Keep the ones that were loaded from a save, and add any that are new since then
+                    foreach (ComponentExtension extension in ComponentRegistration.CreateExtensionsFor(this))
+                    {
+                        if (!LoadedExtensions.Any(loaded => loaded?.GetType() == extension.GetType()))
+                        {
+                            LoadedExtensions.Add(extension);
+                        }
+                    }
+                    foreach (ComponentExtension extension in LoadedExtensions)
+                    {
+                        if (extension != null)
+                        {
+                            extension.Owner = this;
+                        }
+                    }
+                }
+                return LoadedExtensions;
+            }
+        }
+
+        internal void DoExtensionsContents(Listing_AutoFitVertical listing)
+        {
+            foreach (ComponentExtension extension in ComponentExtensions)
+            {
+                extension.DoSettingsContents(listing);
+            }
+        }
+
+        /// <summary>
+        /// Calls <see cref="MutateScenario(Scenario, List{ScenPart})"/> on this component, and then on each of its extensions.
+        /// </summary>
+        public void MutateScenarioWithExtensions(Scenario scenario, List<ScenPart> scenarioParts)
+        {
+            MutateScenario(scenario, scenarioParts);
+            foreach (ComponentExtension extension in ComponentExtensions)
+            {
+                extension.MutateScenario(scenario, scenarioParts);
+            }
+        }
+
+        internal void ImportExtensions(ScenarioImportContext context)
+        {
+            foreach (ComponentExtension extension in ComponentExtensions)
+            {
+                try
+                {
+                    extension.Import(context);
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning($"[Playwright] Extension {extension.GetType().Name} of component {Id} threw an error while importing a scenario: {ex}");
+                }
+            }
         }
     }
 }
